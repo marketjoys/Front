@@ -1,0 +1,528 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    @*<title>Dashboard &mdash; InfoJoy</title>*@
+    <script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <!-- General CSS Files -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+
+
+
+    <!-- Template CSS -->
+    <link rel="stylesheet" href="~/assets/css/style.css">
+    <link rel="stylesheet" href="~/assets/css/components.css">
+    <link rel="stylesheet" href="~/assets/css/rightSidebar.css">
+
+    @RenderSection("scripts", required: false)
+</head>
+
+<body class="sidebar-mini">
+    <div id="app">
+        <div class="main-wrapper">
+            <!--<div class="navbar-bg"></div>-->
+            <nav class="navbar navbar-expand-lg main-navbar">
+                <form class="form-inline mr-auto">
+                    <ul class="navbar-nav mr-3">
+                        <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg"><i class="fas fa-bars" style="color:#000;"></i></a></li>
+                        <li><a href="#" data-toggle="search" class="nav-link nav-link-lg d-sm-none"><i class="fas fa-search"></i></a></li>
+                    </ul>
+                    @*<div class="search-element">
+                <input class="form-control" type="search" placeholder="Search" aria-label="Search" data-width="250">
+                <button class="btn" type="submit"><i class="fas fa-search"></i></button>
+                <div class="search-backdrop"></div>
+                <div class="search-result">
+                    <div class="search-header">
+                        History
+                    </div>
+                    <div class="search-item">
+                        <a href="#">John</a>
+                        <a href="#" class="search-close"><i class="fas fa-times"></i></a>
+                    </div>
+                    <div class="search-item">
+                        <a href="#">Manufacturing</a>
+                        <a href="#" class="search-close"><i class="fas fa-times"></i></a>
+                    </div>
+                    <div class="search-item">
+                        <a href="#">#tech</a>
+                        <a href="#" class="search-close"><i class="fas fa-times"></i></a>
+                    </div>
+                    <div class="search-header">
+                        Result
+                    </div>
+                    <div class="search-item">
+                        <a href="#">
+                            <img class="mr-3 rounded" width="30" src="../assets/img/products/product-3-50.png" alt="product">
+                            General Motors
+                        </a>
+                    </div>
+                    <div class="search-item">
+                        <a href="#">
+                            <img class="mr-3 rounded" width="30" src="../assets/img/products/product-2-50.png" alt="product">
+                            Techno
+                        </a>
+                    </div>
+                    <div class="search-item">
+                        <a href="#">
+                            <img class="mr-3 rounded" width="30" src="../assets/img/products/product-1-50.png" alt="product">
+                            MarketJoy
+                        </a>
+                    </div>
+                    <div class="search-header">
+                        Company Accounts
+                    </div>
+                    <div class="search-item">
+                        <a href="#">
+                            <div class="search-icon bg-danger text-white mr-3">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            Johnson & Johnson
+                        </a>
+                    </div>
+                    <div class="search-item">
+                        <a href="#">
+                            <div class="search-icon bg-primary text-white mr-3">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            Jones
+                        </a>
+                    </div>
+                </div>
+            </div>*@
+                </form>
+               
+                <ul class="navbar-nav navbar-right">
+                    <li>
+                    <a href="~/Notification/NotificationView" data-toggle="dropdown" class="nav-link notification-toggle nav-link-lg beep" onclick="NotificationView()"><i class="far fa-bell" style="color:#e2e2e2;"></i></a>
+                        </li>
+                    <!--<li class="dropdown dropdown-list-toggle">
+        <a href="~/Notification/NotificationView" data-toggle="dropdown" class="nav-link notification-toggle nav-link-lg beep" onclick="move()"><i class="far fa-bell"></i></a>
+        <div class="dropdown-menu dropdown-list dropdown-menu-right">
+            <div class="dropdown-header">
+                Notifications
+
+            </div>
+            <div class="dropdown-list-content dropdown-list-icons" id="notiId">-->
+                    @*<a href="#" class="dropdown-item dropdown-item-unread">
+            <div class="dropdown-item-icon bg-primary text-white">
+                <i class="fas fa-code"></i>
+            </div>
+            <div class="dropdown-item-desc">
+                Template update is available now!
+                <div class="time text-primary">2 Min Ago</div>
+            </div>
+        </a>
+        <a href="#" class="dropdown-item">
+            <div class="dropdown-item-icon bg-info text-white">
+                <i class="far fa-user"></i>
+            </div>
+            <div class="dropdown-item-desc">
+                <b>You</b> and <b>Dedik Sugiharto</b> are now friends
+                <div class="time">10 Hours Ago</div>
+            </div>
+        </a>
+        <a href="#" class="dropdown-item">
+            <div class="dropdown-item-icon bg-success text-white">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="dropdown-item-desc">
+                <b>Kusnaedi</b> has moved task <b>Fix bug header</b> to <b>Done</b>
+                <div class="time">12 Hours Ago</div>
+            </div>
+        </a>
+        <a href="#" class="dropdown-item">
+            <div class="dropdown-item-icon bg-danger text-white">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="dropdown-item-desc">
+                Low disk space. Let's clean it!
+                <div class="time">17 Hours Ago</div>
+            </div>
+        </a>
+        <a href="#" class="dropdown-item">
+            <div class="dropdown-item-icon bg-info text-white">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="dropdown-item-desc">
+                Welcome
+                <div class="time">Yesterday</div>
+            </div>
+        </a>*@
+                    <!--</div>
+            <div class="dropdown-footer text-center">
+                <a href="~/Notification/NotificationView">View All <i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </li>-->
+                    <div class="dropdown">
+                        <a href="#" data-toggle="dropdown" class="nav-link dropdown-toggle nav-link-lg nav-link-user">
+                            <img alt="image" src="~/assets/img/avatar/avatar-1.png" class="rounded-circle mr-1">
+                            <!-- <div class="d-sm-none d-lg-inline-block">Hi, Ujang Maman</div>-->
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right">
+                            <div class="sidebar">
+                                <!--<div class="closeBtn" id="closeBtn" style="margin:15px;width:20px;height:20px;" onclick="myFunction()">
+                  <h4>X</h4>
+                </div>-->
+                                <!--- User right side bar section -->
+                                <div style="margin-top:100px;padding-left:20px;">
+                                    <img src="~/assets/img/web/user.png" style="float:right;margin-right:30px;" />
+                                    <h3 style="color:#bfbfbf;">Hello</h3>
+                                    <h2> @HttpContext.Current.Session["UserName"].ToString()</h2>
+                                </div>
+                                <div style="margin-top:20px;padding-left:20px;">
+                                    <span>Plan - <h4>@HttpContext.Current.Session["UserPlan"].ToString()</h4></span>
+                                </div>
+                                <div class="pricing" style="text-align:left;margin-left:20px;">
+                                    <div class="pricing-details">
+                                        <div class="pricing-item">
+                                            <div class="pricing-item-icon"><i class="fas fa-wallet" aria-hidden="true"></i></div>
+                                            <div class="pricing-item-label">Available Credits - @HttpContext.Current.Session["AvailableCredit"].ToString()</div>
+                                        </div>
+                                        <div class="pricing-item">
+                                            <div class="pricing-item-icon"><i class="fas fa-calendar-day" aria-hidden="true"></i></div>
+                                            <div class="pricing-item-label">End Date - @HttpContext.Current.Session["PlanEndDate"].ToString()</div>
+                                        </div>
+                                        <div class="pricing-item">
+                                            <div class="pricing-item-icon"><i class="fas fa-user" aria-hidden="true"></i></div>
+                                            <div class="pricing-item-label"><a href="~/UserProfileUser/UserProfile" style="color:#000;padding:0px;">User Profile</a></div>
+                                        </div>
+                                        @if (@HttpContext.Current.Session["IsOwner"].ToString() == "true") { 
+                                    <div class="pricing-item">
+                                        <div class="pricing-item-icon"><i class="fas fa-dollar-sign" aria-hidden="true"></i></div>
+                                        <div><a href="~/updatePlan/updatePlan" style="color:#000;padding:0px;">Billing</a></div>
+
+
+                                    </div>
+                                        }
+                                        
+
+                                    </div>
+                                </div>
+
+
+
+
+                                <div style="margin-top:10px;padding-left:20px;">
+                                    <a href="@Url.Action("updatePlan","updatePlan")">
+                                        <img src="~/assets/img/web/upgrade.png" />
+                                    </a>
+                                </div>
+
+                                <!--<div style="margin-top:20px;padding-left:20px;">
+                    <a href="@Url.Action("NotificationView","Notification")">
+                        <span style="float:right;color:#FFA101;margin-right:40px;">View All ></span>
+                    </a>
+                    <h5>Notifications</h5>
+
+                    <a href="javascript:document.getElementById('logoutForm').submit()" class="nav-link">
+                        @using Microsoft.AspNet.Identity
+                        @if (Request.IsAuthenticated)
+                        {
+                            using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <i class="fas fa-sign-out-alt" style="color:red;"></i><span>Logout</span>
+                            }
+                        }
+                    </a>-->
+                                @*<ul class="" style="list-style:none;margin-top:30px;">
+                        <li style="margin-left:-20px;width:350px;">
+                            <img src="../assets/img/web/exclamation.png" style="float:left;">
+                            <div style="float:left;margin-left:10px;height:100px;">
+                                <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                                <p>10,000 contacts updated to new list</p>
+                            </div>
+
+                        </li>
+                        <li style="margin-left:-20px;width:350px;">
+                            <img src="../assets/img/web/exclamation.png" style="float:left;">
+                            <div style="float:left;margin-left:10px;height:100px;">
+                                <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                                <p>10,000 contacts updated to new list</p>
+                            </div>
+
+                        </li>
+                        <li style="margin-left:-20px;width:350px;">
+                            <img src="../assets/img/web/exclamation.png" style="float:left;">
+                            <div style="float:left;margin-left:10px;height:100px;">
+                                <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                                <p>10,000 contacts updated to new list</p>
+                            </div>
+
+                        </li>
+                    </ul>*@
+                                <!--</div>-->
+
+                            </div>
+                            <!--<div class="dropdown-title">Logged in 5 min ago</div>
+            <a href="features-profile.html" class="dropdown-item has-icon">
+              <i class="far fa-user"></i> Profile
+            </a>
+            <a href="features-activities.html" class="dropdown-item has-icon">
+              <i class="fas fa-bolt"></i> Activities
+            </a>
+            <a href="features-settings.html" class="dropdown-item has-icon">
+              <i class="fas fa-cog"></i> Settings
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item has-icon text-danger">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </a>-->
+                        </div>
+                        </link>
+                </ul>
+            </nav>
+            <!-- Main side bar -->
+            <div class="main-sidebar " style="overflow:hidden;">
+                <aside id="sidebar-wrapper">
+                    <div class="sidebar-brand">
+                        <a href="~/DashboardUser/UserDashboardView"><img src="~/assets/img/web/logo.png"></a>
+                    </div>
+                    <div class="sidebar-brand sidebar-brand-sm">
+                        <a href="~/DashboardUser/UserDashboardView"><img src="~/assets/img/web/logoS.png"></a>
+                    </div>
+                    <ul class="sidebar-menu" style="margin-top:50px;">
+
+                        <li class="nav-item" id="User-Dashboard">
+                            <a class="nav-link" href="~/DashboardUser/UserDashboardView"><i class="fas fa-th"></i><span>Dashboard</span></a>
+
+                        </li>
+
+                        <li class="nav-item" id="User-Contacts">
+                            <a class="nav-link" href="~/UserSearch/UserSearchView"><i class="fas fa-user"></i><span>Contact</span></a>
+                        </li>
+                        <li class="nav-item" id="User-Accounts">
+                            <a class="nav-link" href="~/UserSearch/AccountUserSearchView"><i class="fas fa-building"></i><span>Account</span></a>
+                        </li>
+                        <li class="nav-item" id="User-Exchange">
+                            <a class="nav-link" href="~/ExchangeData/UserExchangeData"><i class="fas fa-people-carry"></i><span>Exchange</span></a>
+                        </li>
+                        <li class="nav-item" id="User-SuppressionUpload">
+                            <a class="nav-link" href="~/Suppression/UploadSuppression"><i class="fas fa-cloud-upload-alt"></i><span>Upload Suppression</span></a>
+                        </li>
+
+                        <li class="nav-item" id="User-SuppressionList">
+                            <a class="nav-link" href="~/Suppression/DisplaySuppression"><i class="fas fa-list-alt"></i><span>Suppression List</span></a>
+                        </li>
+
+                        <li class="nav-item" id="User-Mylist">
+                            <a class="nav-link" href="~/MyList/ListView"><i class="fas fa-list-ol"></i><span>My List</span></a>
+                        </li>
+
+                        @*<li class="nav-item">
+                                <a class="nav-link" href="contact.html"><i class="fas fa-file-alt"></i><span>File History</span></a>
+
+                            </li>*@
+                        <li class="nav-item" id="User-Mysearch">
+                            <a class="nav-link" href="~/MySearch/Searches"><i class="fas fa-search"></i><span>My Searches</span></a>
+
+                        </li>
+                        <li class="nav-item" id="User-Download">
+                            <a class="nav-link" href="~/DownloadHistory/GetDownloadHistory"><i class="fas fa-download"></i><span>My Downloads</span></a>
+
+                        </li>
+                       
+
+                        @*<li class="nav-item">
+                                <a class="nav-link" href="contact.html"><i class="fas fa-stream"></i><span>Sequencing</span></a>
+
+                            </li>*@
+                        @*<li class="nav-item" style="margin-top:20px;">
+                                <a class="nav-link" href="contact.html"><i class="fas fa-cog"></i><span>Setting</span></a>
+
+                            </li>
+                            <li class="nav-item" style="bottom:100px;position:absolute;">
+                                <a class="nav-link" href="contact.html"><i class="fas fa-adjust"></i><span>Theme</span></a>
+
+                            </li>*@
+
+
+
+                        <li class="nav-item" style="bottom:20px;">
+
+                            <a href="javascript:document.getElementById('logoutForm').submit()" class="nav-link">
+                                @using Microsoft.AspNet.Identity
+                                @if (Request.IsAuthenticated)
+                                {
+                                    using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <i class="fas fa-sign-out-alt" style="color:red;"></i><span>Logout</span>
+                                    }
+                                }
+                            </a>
+
+
+                            @*<hr />
+                                <div class="footer-left" style="font-size:8pt;">
+                                    Copyright &copy; 2021 <div class="bullet"> </div> 1.0.0
+                                </div>*@
+
+                        </li>
+
+
+                    </ul>
+                </aside>
+            </div>
+
+            <!-- Main Content -->
+            <!--- right side bar-->
+            @*<div class="nav-right visible-xs">
+                    <div class="button1" id="btn">
+                        <div class="bar top"></div>
+                        <div class="bar middle"></div>
+                        <div class="bar bottom"></div>
+                    </div>
+                </div>*@
+            <!-- nav-right -->
+
+
+
+
+            <div>
+                @RenderBody()
+
+            </div>
+            @*<div>
+
+                    <hr />
+                    <footer class="main-footer">
+                        <div class="footer-left">
+                            Copyright &copy; 2021 <div class="bullet"></div>
+                        </div>
+                        <div class="footer-right">
+                            1.0.0
+                        </div>
+                    </footer>
+                </div>*@
+
+
+            @*<footer class="main-footer">
+                    <div class="footer-left">
+                        Copyright &copy; 2021 <div class="bullet"></div>
+                    </div>
+                    <div class="footer-right">
+                        1.0.0
+                    </div>
+                </footer>*@
+        </div>
+    </div>
+
+    <!-- General JS Scripts -->
+    @*integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"*@
+    @*<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>*@
+    @*<script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.5.1.js"></script>*@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.nicescroll/3.7.6/jquery.nicescroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+    <script src="~/assets/js/stisla.js"></script>
+    @*<script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.5.1.js"></script>*@
+
+    @*<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>*@
+
+    <!-- Template JS File -->
+    <script src="~/assets/js/scripts.js"></script>
+    <script src="~/assets/js/custom.js"></script>
+    <script src="~/assets/js/sidebar.js"></script>
+
+    <!-- Page Specific JS File -->
+    <!--<script src="../assets/js/page/index-0.js"></script>-->
+
+</body>
+</html>
+<script>
+    $(window).on("load", function () {
+        var url = window.location.href;
+        if (url.includes("UserDashboardView")) {
+            $('.nav-item').removeClass("active");
+            $('#User-Dashboard').addClass("active");
+
+        }
+        else if (url.includes("UserSearch/UserSearchView")) {
+
+            $('.nav-item').removeClass("active");
+            $('#User-Contacts').addClass("active");
+        }
+        else if (url.includes("UserSearch/AccountUserSearchView")) {
+            $('.nav-item').removeClass("active");
+            $('#User-Accounts').addClass("active");
+        }
+        else if (url.includes("ExchangeData/UserExchangeData")) {
+            $('.nav-item').removeClass("active");
+            $('#User-Exchange').addClass("active");
+        }
+        else if (url.includes("UploadSuppression")) {
+            $('.nav-item').removeClass("active");
+            $('#User-SuppressionUpload').addClass("active");
+        }
+        else if (url.includes("DisplaySuppression")) {
+            $('.nav-item').removeClass("active");
+            $('#User-SuppressionList').addClass("active");
+        }
+        else if (url.includes("MyList")) {
+            $('.nav-item').removeClass("active");
+            $('#User-Mylist').addClass("active");
+        }
+        else if (url.includes("MySearch")) {
+            $('.nav-item').removeClass("active");
+            $('#User-Mysearch').addClass("active");
+        }
+        else if (url.includes("DownloadHistory")) {
+            $('.nav-item').removeClass("active");
+            $('#User-Download').addClass("active");
+        }
+        else if (url.includes("UserProfile")) {
+            $('.nav-item').removeClass("active");
+            $('#User-UserProfile').addClass("active");
+        }
+        else if (url.includes("updatePlan")) {
+            $('.nav-item').removeClass("active");
+            $('#User-updatePlan').addClass("active");
+        }
+    });
+    function NotificationView()
+    {
+        window.location.href='/Notification/NotificationView';
+    }
+
+     function GetNotifications() {
+        $.ajax({
+             type: "Post",
+             url: '@Url.Action("GetNotifications", "Notification")',
+            success: function (resp) {
+                var json = $.parseJSON(resp);
+                var arr = []; var str = "";
+                $.each(json, function (index, val) {
+                    if (val != null) {
+                        var splitDesc = val.ActivityDescription.split(',');
+                        str = '<li><div class=""><div class="notify-icon"><i class="fas fa-file"></i></div><div class="notify-desc"><p><strong>' + splitDesc[0] + '</strong>' + splitDesc[1]  + '</p><p class="text-muted small text-right"><i class="fas fa-calendar-check-o text-primary"></i>' + val.CreatedOnUtc + ' </p></div></div></li>';
+                        var divider = '<li class="divider"></li>';
+                        arr.push(str);
+                    }
+                });
+                $("#notiId").html(arr);
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                        alert('Requested JSON parse failed.');
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                }
+        });
+    }
+</script>

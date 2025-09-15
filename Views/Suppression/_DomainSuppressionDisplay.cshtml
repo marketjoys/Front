@@ -1,0 +1,177 @@
+﻿<h4 style="float:left;">Domain</h4>
+@*<div class="form-group col-sm-10" style="float:left;width:300px;">
+        <div class="input-group mb-3">
+            <input type="text" class="form-control" placeholder="" aria-label="">
+            <div class="input-group-append">
+                <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>*@
+<button class="btn btn-icon btn-primary" style="float:right;" onclick="DeleteDomainrecords('@Model.ListID')">
+    <i class="fas fa-trash"></i>
+</button>
+
+
+
+<div class="table-responsive s-scroll" id="DisplaySuppressionDivId">
+    <table id="suppression-resultEmail" class="table table-striped col-12 dataTable no-footer sorting-disabled" style="width:100%">
+        <thead>
+            <tr>
+                <th class="sorting-disabled">
+                    <div class="custom-checkbox custom-control text-center" style="padding-left:2.1rem;">
+                        <input type="checkbox" data-checkboxes="mygroup" data-checkbox-role="dad" onclick="DomainSelect_ALL()" class=" domainselectall custom-control-input" id="checkbox-all">
+                        <label for="checkbox-all" class="custom-control-label">&nbsp;</label>
+                    </div>
+                </th>
+                <th>Domain</th>
+                <th hidden>Suppression Details id</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Details)
+            {
+                <tr>
+                    <td class="text-center">
+                        <input type="checkbox" data-checkboxes="mygroup" class="allrecords" value="@item.SuppressionDetailID" />
+                    </td>
+                    <td class="attrValue">@item.EmailOrDomain </td>
+                    <td hidden>@item.SuppressionDetailID</td>
+
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+<!--kendoTooltip plugins-->
+@*<link href="~/Content/plugins/tooltip/common.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/rtl.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/silver.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/mobile.all.min.css" rel="stylesheet" />
+    <script src="~/Content/plugins/tooltip/all.min.js"></script>*@
+<!--kendoTooltip plugins-->
+
+
+<script type="text/javascript">
+    /*start data display tooltip kendoTooltip plugins*/
+    //$("#suppression-resultEmail").kendoTooltip({
+    //    filter: "td",
+    //    show: function (e) {
+    //        if (this.content.text() != "") {
+    //            $('[role="tooltip"]').css("visibility", "visible");
+    //        }
+    //    },
+    //    hide: function () {
+    //        $('[role="tooltip"]').css("visibility", "hidden");
+    //    },
+    //    content: function (e) {
+    //        var element = e.target[0];
+    //        if (element.offsetWidth < element.scrollWidth) {
+    //            return e.target.text();
+    //        } else {
+    //            return "";
+    //        }
+    //    }
+    //});
+    /*end data display tooltip kendoTooltip plugins*/
+    //$(document).ready(function () {
+    //    var PagStr = $("#suppression-resultEmail_info").text().trim(); alert(PagStr);
+    //    var split = PagStr.split("to");
+    //    var PageNum = split[0].slice(7); alert(PageNum);
+    //    if (PageNum == 1) {
+    //        $("#suppression-resultEmail_previous").hide();
+
+    //    }
+    //    else if (PageNum == 0)
+    //    {
+    //        $("#suppression-resultEmail_previous").hide();
+    //        $("#suppression-resultEmail_next").hide();
+    //    }
+    //});
+
+
+</script>
+<script>
+    function DeleteDomainrecords(ListID) {
+
+        if ($("#suppression-resultEmail").find('input[type="checkbox"]').is(':checked'))
+        {
+
+                 var arrayValue = [];
+        $("#suppression-resultEmail").find('td').each(function () {
+
+            var row = $(this);
+            if (row.find('input[type="checkbox"]').is(':checked')) {
+                var val = row.find('input[type="checkbox"]').val();
+                arrayValue.push(val);
+
+                swal({
+                    title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgAreYouSure' + "",
+                    text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDeleteRequest' + "",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonClass: "btn-primary",
+                    confirmButtonText: "OK",
+                    closeOnConfirm: false
+                },
+                    function () {
+                        var SuppressionDetailID = arrayValue.join(',');
+
+                        $.ajax({
+                            type: "POST",
+                            url: '@Url.Action("DeleteSuppressionRecords", "Suppression")',
+                            data: { "SuppressionDetailID": SuppressionDetailID, "Is_Email": false },
+                            success: function (resp) {
+                                var json = JSON.parse(resp);
+                                if (json.IsValid == true) {
+                                    swal({
+                                        title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                                        text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgRecordsDeletedSuccess' + "",
+                                        type: "success"
+                                    }, function () {
+                                      //  Getdata(false);
+                                            GetSuppressionEmail(ListID, false);
+
+                                    });
+                                }
+                            }
+                        });
+                    });
+            }
+
+        });
+
+        }
+        else { swal({
+                                        title: "No records selected",
+                                        text: "select at least one record",
+                                        type: "warning"
+                                    }, function () {
+
+                                    });}
+
+
+
+    }
+
+
+    function DomainSelect_ALL() {
+        var val = $(".domainselectall").is(":checked");
+        if (val == true) {
+            $(".allrecords").prop("checked", true);
+        }
+        else {
+             $(".allrecords").prop("checked", false);
+        }
+    }
+
+//    $('#suppression-resultEmail').DataTable({
+//  language: {
+//    paginate: {
+//       "sPageButtonDisabled":"hide"
+//    }
+//  }
+//});
+
+
+</script>

@@ -1,0 +1,531 @@
+﻿@{@model  InfoJoy.WebUI.Models.UpdatePlanViewModel
+ViewBag.Title = "Billing";
+Layout = "~/Views/Shared/_InfoJoyLayout.cshtml";
+}
+
+<head>
+    <title> InfoJoy &mdash; Billing  </title>
+</head>
+<div class="main-content">
+    <section class="section">
+        <div class="section-body">
+            <div class="btn btn-primary" onclick="UpdateCard('@Model.ZohoCustomerId')"style="float:right;">Update Card</div>
+            <h2 class="section-title">Billing</h2>
+            <p class="section-lead">Price details for InfoJoy.</p>
+            <div class="df-switch">
+                <button type="button" class="btn btn-lg btn-toggle" data-toggle="button" aria-pressed="false" autocomplete="off" id="toggle-trigger" onclick="btntoggle()" value="monthly">
+                    <div class="inner-handle"></div>
+                    <div class="handle"></div>
+                </button>
+            </div>
+            <div class="row">
+                @foreach (var item in Model.PlanDetails)
+                {
+                    if (item.IsMonthlyPlan)
+                    {
+                        if (item.SubscriptionMasterID != Model.SubscriptionMasterID)
+                        {
+                            <div class="col-12 col-lg-3 monthlydiv">
+                                <div class="pricing">
+                                    <div class="pricing-title">
+                                        @item.SubscriptionName
+                                    </div>
+                                    <div class="pricing-padding">
+                                        <div class="pricing-price">
+                                            <div>$ @item.Price</div>
+
+                                            <div>per month</div>
+
+
+                                        </div>
+
+                                        <div class="pricing-details">
+                                            <div class="pricing-item">
+                                                <div class="pricing-item-icon"><i class="fas fa-dollar-sign"></i></div>
+                                                <div class="pricing-item-label">@item.CreditPerCycle</div>
+                                            </div>
+                                            <div class="pricing-item">
+                                                <div class="pricing-item-icon"><i class="fas fa-user"></i></div>
+                                                @if (item.UserLimit == 1)
+                                                {
+                                                    <div>1 User</div>
+                                                }
+                                                else
+                                                {
+                                                    <div>multiple User</div>
+                                                }
+
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="pricing-cta">
+                                        @if (item.Price > Model.Price)
+                                        {
+                                            <a onclick="ChangePlan('@item.ZohoPlanCode', '@Model.ZohoCustomerId','@Model.ZohoPlanId','@item.UserLimit','@Model.CreditPerCycle','@item.CreditPerCycle', false)">Upgrade <i class="fas fa-arrow-right"></i></a>
+                                        }
+                                        else if (item.IsCustomPlan)
+                                        {
+                                            <a href="mailto:help@infojoy.com">
+                                                Contact us<i class="fas fa-arrow-right"></i>
+                                            </a>
+                                        }
+                                        else if (!Model.IsDowngradeRequested)
+                                        {
+                                            <a onclick="DowngradeRequest('@item.ZohoPlanCode', '@item.SubscriptionMasterID','@Model.SubscriptionMasterID','@Model.ZohoSubscriptionId','@Model.ValidityEndOn',false)">Downgrade<i class="fas fa-arrow-right"></i></a>
+                                        }
+                                        else if (Model.IsDowngradeRequested)
+                                        {
+                                            <a disabled onclick="DowngradeRequest('@item.ZohoPlanCode', '@item.SubscriptionMasterID','@Model.SubscriptionMasterID','@Model.ZohoSubscriptionId','@Model.ValidityEndOn',false)">Downgrade<i class="fas fa-arrow-right"></i></a>
+                                        }
+
+                                        @*<a href="#">Subscribe <i class="fas fa-arrow-right"></i></a>*@
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        else if (item.SubscriptionMasterID == Model.SubscriptionMasterID)
+                        {
+                            <div class="col-12 col-lg-3 monthlydiv" hidden>
+                                <div class="pricing pricing-highlight">
+                                    <div class="btn btn-icon btn-success" style="float:right;"><i class="fas fa-check"></i></div>
+                                    <div class="pricing-title">
+                                        @item.SubscriptionName
+                                    </div>
+
+                                    <div class="pricing-padding">
+                                        <div class="pricing-price">
+                                            <div>$@item.Price</div>
+                                            <div>per month</div>
+                                        </div>
+                                        <div class="pricing-details">
+                                            <div class="pricing-item">
+                                                <div class="pricing-item-icon"><i class="fas fa-dollar-sign"></i></div>
+                                                <div class="pricing-item-label">@item.CreditPerCycle</div>
+                                            </div>
+                                            <div class="pricing-item">
+                                                <div class="pricing-item-icon"><i class="fas fa-user"></i></div>
+                                                @if (item.UserLimit == 1)
+                                                {
+                                                    <div>1 User</div>
+                                                }
+                                                else
+                                                {
+                                                    <div>multiple User</div>
+                                                }
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="pricing-cta">
+                                        @if (Model.IsDowngradeRequested)
+                                        {
+                                            <a>CANCEL Subscription</a>
+                                        }
+                                        else
+                                        {
+                                            <a onclick="CancelPay('@Model.ZohoCustomerId')">CANCEL Subscription</a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                    }
+
+
+
+                    if (item.IsAnnualPlan)
+                    {
+                        if (item.SubscriptionMasterID != Model.SubscriptionMasterID)
+                        {
+                            <div class="col-12 col-lg-3 yearlydiv" hidden>
+                                <div class="pricing">
+                                    <div class="pricing-title">
+                                        @item.SubscriptionName
+                                    </div>
+                                    <div class="pricing-padding">
+                                        <div class="pricing-price">
+                                            <div>$@item.Price</div>
+                                            <div>per year</div>
+                                        </div>
+
+                                        <div class="pricing-details">
+                                            <div class="pricing-item">
+                                                <div class="pricing-item-icon"><i class="fas fa-dollar-sign"></i></div>
+                                                <div class="pricing-item-label">@item.CreditPerCycle</div>
+                                            </div>
+                                            <div class="pricing-item">
+                                                <div class="pricing-item-icon"><i class="fas fa-user"></i></div>
+                                                @if (item.UserLimit == 1)
+                                                {
+                                                    <div>1 User</div>
+                                                }
+                                                else
+                                                {
+                                                    <div>multiple User</div>
+                                                }
+
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="pricing-cta">
+                                        @if (item.Price > Model.Price)
+                                        {
+                                            <a onclick="ChangePlan('@item.ZohoPlanCode', '@Model.ZohoCustomerId','@Model.ZohoPlanId','@item.UserLimit','@Model.CreditPerCycle','@item.CreditPerCycle', false)">Upgrade<i class="fas fa-arrow-right"></i></a>
+                                        }
+                                        else if (item.IsCustomPlan)
+                                        {
+                                            <a href="mailto:help@infojoy.com">
+                                                Contact us : help@infojoy.com
+                                            </a>
+                                        }
+                                        else if (!Model.IsDowngradeRequested)
+                                        {
+                                            <a onclick="DowngradeRequest('@item.ZohoPlanCode', '@item.SubscriptionMasterID','@Model.SubscriptionMasterID','@Model.ZohoSubscriptionId','@Model.ValidityEndOn',true)">Downgrade<i class="fas fa-arrow-right"></i></a>
+                                        }
+                                        else if (Model.IsDowngradeRequested)
+                                        {
+                                            <a disabled onclick="DowngradeRequest('@item.ZohoPlanCode', '@item.SubscriptionMasterID','@Model.SubscriptionMasterID','@Model.ZohoSubscriptionId','@Model.ValidityEndOn',true)">Downgrade<i class="fas fa-arrow-right"></i></a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        else if (item.SubscriptionMasterID == Model.SubscriptionMasterID)
+                        {
+                            <div class="col-12 col-lg-3 yearlydiv" hidden>
+                                <div class="pricing pricing-highlight">
+                                    <div class="btn btn-icon btn-success" style="float:right;"><i class="fas fa-check"></i></div>
+                                    <div class="pricing-title">
+                                        @item.SubscriptionName
+                                    </div>
+
+                                    <div class="pricing-padding">
+                                        <div class="pricing-price">
+                                            <div>$@item.Price</div>
+                                            <div>per year</div>
+                                        </div>
+                                        <div class="pricing-details">
+                                            <div class="pricing-item">
+                                                <div class="pricing-item-icon"><i class="fas fa-dollar-sign"></i></div>
+                                                <div class="pricing-item-label">@item.CreditPerCycle</div>
+                                            </div>
+                                            <div class="pricing-item">
+                                                <div class="pricing-item-icon"><i class="fas fa-user"></i></div>
+                                                @if (item.UserLimit == 1)
+                                                {
+                                                    <div>1 User</div>
+                                                }
+                                                else
+                                                {
+                                                    <div>multiple User</div>
+                                                }
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="pricing-cta">
+                                        @if (Model.IsDowngradeRequested)
+                                        {
+                                            <a>Downgrade requested</a>
+                                        }
+                                        else
+                                        {
+                                            <a onclick="CancelPay('@Model.ZohoCustomerId')">CANCEL Subscription</a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                    }
+                    @*<div class="col-12 col-lg-3">
+                    <div class="pricing pricing-highlight">
+                        <div class="btn btn-icon btn-success" style="float:right;"><i class="fas fa-check"></i></div>
+                        <div class="pricing-title">
+                            Growth
+                        </div>
+
+                        <div class="pricing-padding">
+                            <div class="pricing-price">
+                                <div>$60</div>
+                                <div>per month</div>
+                            </div>
+                            <div class="pricing-details">
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon"><i class="fas fa-dollar-sign"></i></div>
+                                    <div class="pricing-item-label">200 credits</div>
+                                </div>
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon"><i class="fas fa-user"></i></div>
+                                    <div class="pricing-item-label">1 User</div>
+                                </div>
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon"><i class="fas fa-check"></i></div>
+                                    <div class="pricing-item-label">1GB storage</div>
+                                </div>
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon"><i class="fas fa-check"></i></div>
+                                    <div class="pricing-item-label">Business Email Address</div>
+                                </div>
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon bg-danger text-white"><i class="fas fa-times"></i></div>
+                                    <div class="pricing-item-label">Custom List</div>
+                                </div>
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon bg-danger text-white"><i class="fas fa-times"></i></div>
+                                    <div class="pricing-item-label">CSV Export</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pricing-cta">
+                            <a href="#">CANCEL Subscription</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-3">
+                    <div class="pricing">
+                        <div class="pricing-title">
+                            Pro
+                        </div>
+                        <div class="pricing-padding">
+                            <div class="pricing-price">
+                                <div>$499</div>
+                                <div>per month</div>
+                            </div>
+                            <div class="pricing-details">
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon"><i class="fas fa-dollar-sign"></i></div>
+                                    <div class="pricing-item-label">200 credits</div>
+                                </div>
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon"><i class="fas fa-user"></i></div>
+                                    <div class="pricing-item-label">1 User</div>
+                                </div>
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon"><i class="fas fa-check"></i></div>
+                                    <div class="pricing-item-label">1GB storage</div>
+                                </div>
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon"><i class="fas fa-check"></i></div>
+                                    <div class="pricing-item-label">Business Email Address</div>
+                                </div>
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon bg-danger text-white"><i class="fas fa-times"></i></div>
+                                    <div class="pricing-item-label">Custom List</div>
+                                </div>
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon bg-danger text-white"><i class="fas fa-times"></i></div>
+                                    <div class="pricing-item-label">CSV Export</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pricing-cta">
+                            <a href="#">Subscribe <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>*@
+
+
+
+
+
+                }
+                <div class="col-12 col-lg-3">
+                    <div class="pricing">
+                        <div class="pricing-title">
+                            Enterprise
+                        </div>
+                        <div class="pricing-padding">
+                            <div class="pricing-price">
+                                <div>$ ~ </div>
+                                <div>per month/year</div>
+                            </div>
+                            <div class="pricing-details">
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon"><i class="fas fa-dollar-sign"></i></div>
+                                    <div class="pricing-item-label">~ credits</div>
+                                </div>
+                                <div class="pricing-item">
+                                    <div class="pricing-item-icon"><i class="fas fa-user"></i></div>
+                                    <div class="pricing-item-label"> multiple user</div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="pricing-cta">
+                            <a href="mailto:help@infojoy.com">
+                                Contact us<i class="fas fa-arrow-right"></i>
+                            </a>
+                            @*<a href="#">Subscribe <i class="fas fa-arrow-right"></i></a>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <input type="hidden" id="selectedplanid" name="SubscriptionMasterId">
+
+
+
+        </div>
+    </section>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://kit.fontawesome.com/0d3038d040.js"></script>
+<!--bootstrap toggle master*/-->
+<link href="~/Content/plugins/bootstrap-toggle-master/bootstrap-toggle.min.css" rel="stylesheet" />
+<script src="~/Content/plugins/bootstrap-toggle-master/bootstrap-toggle.min.js"></script>
+<!--bootstrap toggle master*/-->
+<!--sweetalert-->
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    function CancelPay(ZohoCustomerId) {
+           swal({
+            title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgAreYouSure' + "",
+            text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgUserRestriction' + "",
+            type: "warning",
+                  showCancelButton: true,
+                  confirmButtonClass: "btn-primary",
+                  confirmButtonText: "OK",
+                  closeOnConfirm: false
+              },
+               function ()
+               {
+           window.location.href = "/updatePlan/CancelSubscription?&ZohoCustomerId=" + ZohoCustomerId;
+        });
+
+
+    }
+    function DowngradeRequest(RequiredZohoPlanCode, RequiredSubscriptionMasterID, ExistingSubscriptionMasterID,ZohoSubscriptionId,ValidityEndOn,IsAnnual)
+    {
+        $.ajax({
+                type: "Post",
+                url: '@Url.Action("DowngradeRequest", "updatePlan")',
+                data: { 'RequiredZohoPlanCode': RequiredZohoPlanCode, 'RequiredSubscriptionMasterId': RequiredSubscriptionMasterID ,'CurrentSubscriptionMasterId':ExistingSubscriptionMasterID,'ZohoSubscriptionId':ZohoSubscriptionId,'ExistingPlanEndDate':ValidityEndOn,'IsAnnual':IsAnnual},
+                dataType: 'text',
+            success: function (resp) {
+                 swal({
+                        title:"" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                        text:"Dwngrade request accepted",
+                        type: "success"
+                 }, function () {
+                         window.location.reload();
+                    });
+
+                },
+                failure: function (resp) {
+
+                },
+                error: function (jqXHR, exception) {
+                 ErrorFunc(jqXHR, exception);
+             }
+            });
+    }
+
+    function ChangePlan(PlanCode, ZohoCustomerId, ExistingZohoPlanCode, Userlimit, Availablecredit, DwongradeCredit, Isdowngrade) {
+        var currplantotalcredit = $("#Currplancredit").val();
+          window.location.href = "/updatePlan/ChangePlan?ZohoPlanCode=" + PlanCode + "&ZohoCustomerId=" + ZohoCustomerId + "&ExistingZohoPlanCode=" + ExistingZohoPlanCode + "&Userlimit=" + Userlimit ;
+}
+
+     function UpdateCard( ZohoCustomerId) {
+        window.location.href = "/updatePlan/UpdateCard?&ZohoCustomerId=" + ZohoCustomerId;
+    }
+
+    function btntoggle() {
+        var toglval = $("#toggle-trigger").val();
+        if (toglval == "monthly")
+        {
+
+            $("#toggle-trigger").val("yearly");
+            $(".monthlydiv").attr("hidden", true);
+            $(".yearlydiv").removeAttr("hidden");
+
+        }
+        else
+        {
+            $("#toggle-trigger").val("monthly");
+            $(".yearlydiv").attr("hidden", true);
+            $(".monthlydiv").removeAttr("hidden");
+
+        }
+    }
+    $(function () {
+        $('#toggle-trigger').change(function () {
+            var str = $(this).prop('checked');
+            /* alert(str);
+             $('#console-event').html('Toggle: ' + $(this).prop('checked'));*/
+            if (str == false) {
+                //alert('month');
+                $(".ShowMonthly").removeClass("d-hide");
+                $(".showYearly").addClass("d-hide");
+
+            }
+            else {
+                //alert('year');
+                $(".showYearly").removeClass("d-hide");
+                $(".ShowMonthly").addClass("d-hide");
+
+            }
+        });
+    });
+
+
+
+</script>
+<!--sweetalert-->
+
+
+<script src="https://cdn.ckeditor.com/4.14.1/standard/ckeditor.js"></script>
+<script>
+    CKEDITOR.replace('editor1');
+</script>
+

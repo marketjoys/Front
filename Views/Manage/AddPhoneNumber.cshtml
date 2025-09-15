@@ -1,0 +1,35 @@
+﻿@model InfoJoy.WebUI.Models.AddPhoneNumberViewModel
+@{
+    ViewBag.Title = "Phone Number";
+}
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="ibox">
+            <div class="ibox-title">
+                <h5>Add @ViewBag.Title</h5>
+            </div>
+            <div class="ibox-content">
+                @using (Html.BeginForm("AddPhoneNumber", "Manage", FormMethod.Post, new { @class = "", role = "form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary("", new { @class = "text-danger" })
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Number, new { @class = "" })
+                        @Html.TextBoxFor(m => m.Number, new { @class = "form-control", @placeholder = "Enter Phone Number" })
+                    </div>
+                    <input type="submit" class="btn btn-primary" value="Submit" />
+
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,107 @@
+﻿@model InfoJoy.WebUI.Models.FileHistoryListModel
+
+
+<table id="LoadPartialUploadHistory" class="table table-bordered">
+
+    <tbody>
+        <tr>
+            <th></th>
+            <th>File Name</th>
+            @*<th>Size</th>*@
+            <th>Date & Time </th>
+            <th>File</th>
+            <th>Status</th>
+        </tr>
+        @foreach (var item in Model.fileHistories)
+        {
+            if (item.FileUploadType.Contains("Upload"))
+            {
+                var id = item.FileId;
+                var datatarget = "#" + id;
+                var UCID = item.FileId + "UCUpload";
+                var ICID = item.FileId + "ICUpload";
+                var DCID = item.FileId + "DCUpload";
+                var TotalCount = item.FileId + "TotalUpload";
+
+                <tr>
+                    <td>
+                        <button class="btn btn-primary btn-sm btn-h-auto btn-collapse collapsed" data-toggle="collapse" onclick="GetHistory('@id','upload','@item.RecordCount')" data-target="@datatarget"></button>
+                    </td>
+                    <td>@item.FileName</td>
+                    @*<td>
+                        @item.FileSize KB
+                    </td>*@
+                    <td>@item.DateAndTime</td>
+                    <td>
+                        @if (item.FileUploadType.Contains("Lead"))
+                        {
+                            <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Contact File">
+                                <i class="fa fa-address-book-o"></i>
+                            </label>
+                        }
+                        else
+                        {
+                            <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Account File">
+                                <i class="fa fa-building-o"></i>
+                            </label>
+                        }
+                    </td>
+                    <td>
+                        @if (item.Status.Equals("Started"))
+                        {
+                            <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Started ">
+                                <i class="fa fa-rocket"></i>
+                            </label>
+                        }
+                        else if (item.Status.Equals("In process"))
+                        {
+                            <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="In-Process">
+                                <i class="fa fa-spinner"></i>
+                            </label>
+                        }
+                        else if (item.Status.Equals("Complete"))
+                        {
+                            <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Completed">
+                                <i class="fa fa-check"></i>
+                            </label>
+                        }
+                    </td>
+
+
+                </tr>
+                <tr id='@id' class="collapse">
+                    <td colspan="6" class="no-padding">
+                        <!--start inner table-->
+                        <div class="table-responsive">
+                            <table class="table m-b-none">
+                                <thead>
+                                    <tr>
+                                        <th>Unique Count</th>
+                                        <th>Invalid Count</th>
+                                        <th>Duplicate Count</th>
+                                        <th>Total Count</th>
+                                        <th>Report Download</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td id="@UCID"></td>
+                                        <td id="@ICID"></td>
+                                        <td id="@DCID"></td>
+                                        <td id="@TotalCount"></td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm btn-h-auto btn-circle" onclick="DownloadReport('@id','@item.FileName','Upload')" data-toggle="tooltip" data-placement="top" title="Download">
+                                                <i class="fa fa-cloud-download"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!--end inner table-->
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

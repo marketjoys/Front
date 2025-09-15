@@ -1,0 +1,737 @@
+﻿@model  InfoJoy.WebUI.Models.ListExchangeDataModel
+@{
+    ViewBag.Title = "ClientProfile";
+}
+<div class="loader" hidden></div>
+<div class="row">
+    <div class="col-md-3">
+        <div class="ibox ibox-custom">
+            <div class="ibox-content text-center">
+
+                <div id="clientProfileltr">
+                    <div class="per-details">
+                        <i class="fa fa-user-circle"></i>
+                        <h3>@Model.FirstName @Model.LastName</h3>
+                        <p>
+                            <i class="fa fa-phone"></i>
+                            @Model.Phone
+                        </p>
+                        <p>
+                            <i class="fa fa-envelope"></i>
+                            @Model.Email
+                        </p>
+                    </div>
+
+                    <div class="company-details font-bold">
+                        @Model.CompanyName
+                        <p>@Model.City @Model.State @Model.Country</p>
+
+                    </div>
+
+                    <div class="plan-details">
+                        <p class="font-bold">Subscription</p>
+                        <p class="top-mar-5 bottom-mar-5">
+                            <label class="label label-primary">@Model.SubscriptionName</label>
+                        </p>
+                        @*@{
+                                var arr1 = Model.ValidityStartFrom.Split(' ');
+                                var arr2 = Model.ValidityEndOn.Split(' ');
+                                <p>@arr1[0] to @arr2[0]</p>
+                            }*@
+                    </div>
+
+                    <div class="credit-details">
+                        <p class="font-bold">Total Credit</p>
+                        <p class="top-mar-5 bottom-mar-5">
+                            <label class="label label-primary">@Model.TotalCredit</label>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-9">
+        <div class="ibox ibox-custom float-e-margins">
+            <div class="ibox-title no-top-border no-padding" id="ClientProfile-Tab">
+                <ul class="nav nav-tabs">
+                    <li class="active">
+                        <a data-toggle="tab" href="#tab-uploadFile">
+                            Upload Files
+                        </a>
+                    </li>
+                    <li>
+                        <a data-toggle="tab" href="#tab-score">
+                            Credit Score
+                        </a>
+                    </li>
+                    @*<li>
+                            <a data-toggle="tab" href="#tab-plan">Plan</a>
+                        </li>*@
+                </ul>
+            </div>
+            <div class="ibox-content">
+                <div class="tab-content">
+
+                    <!--upload file start here-->
+                    <div id="tab-uploadFile" class="tab-pane fade in active">
+
+                        <div class="table-responsive">
+                            <table id="tblClient-Profile" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Total Count</th>
+                                        <th>Download</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @*sample data tr here
+                                        <tr>
+                                            <td>
+                                                ExchangeDataName
+                                            </td>
+                                            <td>
+                                                <i class="fa fa-calendar-check-o text-primary"></i>
+                                                08/07/2020
+                                            </td>
+                                            <td>
+                                                <i class="fa fa-clock-o text-primary"></i> 8:00PM
+                                            </td>
+                                            <td>
+                                                <label class="label label-default" title="Total Count">
+                                                    200
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-primary btn-xs btn-circle btn-h-auto" data-toggle="tooltip" data-placement="bottom" title="Generate Download">
+                                                    <i class="fa fa-repeat"></i>
+                                                </button>
+                                                <button class="btn btn-warning btn-xs btn-circle btn-h-auto" disabled data-toggle="tooltip" data-placement="bottom" title="Download in Processing">
+                                                    <i class="fa fa-spinner"></i>
+                                                </button>
+                                                <button class="btn btn-success btn-xs btn-circle btn-h-auto" data-toggle="tooltip" data-placement="bottom" title="Download">
+                                                    <i class="fa fa-download"></i>
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-dark btn-xs btn-circle btn-h-auto" data-toggle="modal" data-target="#UfileUpdate" title="Update">
+                                                    <i class="fa fa-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-danger btn-xs btn-circle btn-h-auto" title="Delete">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>sample data tr here*@
+
+
+                                    @foreach (var item in Model.exchangeDataModel)
+                                    {
+                                        var arr = item.UploadOnUTC.ToString().Split(' ');
+                                        <tr>
+                                            <td>
+                                                @item.ExchangeDataName
+                                            </td>
+                                            <td>
+                                                <i class="fa fa-calendar-check-o text-primary"></i>
+                                                @arr[0]
+                                            </td>
+                                            <td>
+                                                <i class="fa fa-clock-o text-primary"></i> @arr[1]
+                                            </td>
+                                            <td>
+                                                <label class="label label-primary" title="Total Count">
+                                                    @item.RecordCount
+                                                </label>
+                                            </td>
+                                            <td>
+
+                                                @if (@item.IsFileGenerated == false && @item.AzureStorageLink == "")
+                                                {
+                                                    <button class="btn btn-primary btn-xs btn-circle btn-h-auto" title="Generate Download" onclick="DownloadFile('@item.ExchangeDataID','@item.ExchangeDataName')">
+                                                        <i class="fa fa-repeat"></i>
+                                                    </button>
+                                                }
+                                                @if (@item.IsFileGenerated == true && @item.AzureStorageLink == "")
+                                                {
+                                                    <button class="btn btn-primary btn-xs btn-circle btn-h-auto" id="InProcessId" title="Download in Processing">
+                                                        <i class="fa fa-spinner"></i>
+                                                    </button>
+                                                }
+                                                @if (@item.IsFileGenerated == true && @item.AzureStorageLink != "")
+                                                {
+                                                    <a class="btn btn-primary btn-xs btn-circle btn-h-auto" title="Download" href="@item.AzureStorageLink">
+                                                        <i class="fa fa-download"></i>
+                                                    </a>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (Model.SubscriptionStatus == "Active" && item.IsCreditGiven == false)
+                                                {
+                                                    <button class="btn btn-primary btn-xs btn-circle btn-h-auto" data-toggle="modal" data-target="#UfileUpdate" title="Update" onclick="UpdateCount('@item.ExchangeDataID','@item.RecordCount','@item.InValidCount','@item.ValidCount')">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button class="btn btn-primary btn-xs btn-circle btn-h-auto" disabled data-toggle="modal" data-target="#UfileUpdate" title="Update" onclick="UpdateCount('@item.ExchangeDataID','@item.RecordCount','@item.InValidCount','@item.ValidCount')">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                }
+
+                                                <button class="btn btn-primary btn-xs btn-circle btn-h-auto" title="Delete" onclick="DeleteFile('@item.ExchangeDataID','@item.ExchangeDataName')">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                    <!--upload file end here-->
+                    <!--score start here-->
+                    <div id="tab-score" class="tab-pane fade">
+                        <div class="table-responsive">
+                            <table id="tblClient-score" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Date</th>
+                                        <th>Total Count</th>
+                                        <th>Valid</th>
+                                        <th>Invalid</th>
+                                        <th>Duplicate</th>
+                                        <th>Credit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @*sample data tr here
+                                        <tr>
+                                            <td>
+                                                ExchangeDataName
+                                            </td>
+                                            <td>
+                                                <i class="fa fa-calendar-check-o text-primary"></i>
+                                                08/07/2020
+                                            </td>
+                                            <td>
+                                                <label class="label label-default" title="Total Count">
+                                                    200
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <label class="label label-success" title="Valid">
+                                                    150
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <label class="label label-danger" title="Invalid">
+                                                    25
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <label class="label label-warning" title="Duplicate">
+                                                    25
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <label class="label label-info" title="Credit">
+                                                    100
+                                                </label>
+                                            </td>
+                                        </tr>sample data tr here*@
+
+
+                                    @foreach (var item in Model.exchangeDataModel)
+                                    {
+
+                                        <tr>
+                                            <td>
+                                                @item.ExchangeDataName
+                                            </td>
+                                            <td>
+                                                <i class="fa fa-calendar-check-o text-primary"></i>
+                                                @item.UploadOnUTC
+                                            </td>
+                                            <td>
+                                                <label class="label label-primary" title="Total Count">
+                                                    @item.RecordCount
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <label class="label label-primary" title="Valid">
+                                                    @item.ValidCount
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <label class="label label-primary" title="Invalid">
+                                                    @item.InValidCount
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <label class="label label-primary" title="Duplicate">
+                                                    @item.DuplicateCount
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <label class="label label-primary" title="Credit">
+                                                    @item.CreditScore
+                                                </label>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!--score start here-->
+                    <!--plans start here
+                    <div id="tab-plan" class="tab-pane fade">
+                        <div class="row no-gutters">
+                            @foreach (var item in Model.Subscriptions)
+                            {
+                                <div class="col-lg-4 col-md-12 col-sm-4 col-xs-12">
+                                    <div class="all-pad-5">
+
+                                        <div class="panel panel-info">
+                                            <div class="panel-heading text-center">
+                                                <h4>@item.SubscriptionName</h4>
+                                                <span class="label label-white">@item.Price</span>
+                                            </div>
+                                            <div class="panel-body all-pad-5">
+                                                <ul class="Clientplan">
+                                                    @if (item.ViewLimit < 0)
+                                                    {
+                                                        <li>View Limit:Unlimited</li>
+                                                    }
+                                                    else
+                                                    {
+                                                        <li>View Limit:@item.ViewLimit</li>
+                                                    }
+                                                    @if (item.DownloadLimit < 0)
+                                                    {
+                                                        <li>Download Limit:Unlimited</li>
+                                                    }
+                                                    else
+                                                    {
+                                                        <li>Download Limit:@item.DownloadLimit</li>
+                                                    }
+                                                    @if (item.UsersLimit < 0)
+                                                    {
+                                                        <li>Users Limit:Unlimited</li>
+                                                    }
+                                                    else
+                                                    {
+                                                        <li>Users Limit: @item.UsersLimit</li>
+                                                    }
+                                                    @if (item.SearchResultLimit < 0)
+                                                    {
+                                                        <li>Search Result Limit:Unlimited</li>
+                                                    }
+                                                    else
+                                                    {
+                                                        <li>Search Result Limit: @item.SearchResultLimit</li>
+                                                    }
+
+
+                                                    @if (item.IsListManagement)
+                                                    {
+                                                        <li>List Management</li>
+                                                    }
+                                                    @if (item.IsEmailAddress)
+                                                    {
+                                                        <li>Email Address</li>
+                                                    }
+                                                    @if (item.IsCSVExport)
+                                                    {
+                                                        <li>CSV Export</li>
+                                                    }
+                                                    @if (item.IsCRMIntegration)
+                                                    {
+                                                        <li>CRM Integration</li>
+                                                    }
+                                                    @if (item.IsSaveSearch)
+                                                    {
+                                                        <li>Save Search</li>
+                                                    }
+                                                    @if (item.IsDirectDials)
+                                                    {
+                                                        <li>Direct Dials</li>
+                                                    }
+
+                                                </ul>
+                                                @if (item.SubscriptionName.Equals("Enterprise"))
+                                                {
+                                                    <div class="text-center">
+                                                        <button class="btn btn-primary btn-sm">Contact Us</button>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="text-center">
+                                                        <button class="btn btn-primary btn-sm">Update</button>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            }
+                        </div>
+                    </div>
+                    plans end here-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--upload file update Modal Start-->
+<div id="UfileUpdate" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header all-pad-10">
+                <button type="button" onclick="updateCloseFunc()" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="text-left font-bold">Update File</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Total Record</label>
+                    <input type="number" class="form-control" id="TotalCount" disabled required />
+                </div>
+                <div class="form-group">
+                    <label>Valid</label>
+                    <input type="number" class="form-control" id="ValidCount" disabled required />
+                </div>
+                <div class="form-group">
+                    <label>Invalid</label>
+                    <input type="number" class="form-control" id="InvalidCount" disabled required />
+                </div>
+                <div class="form-group">
+                    <label>Duplicate</label>
+                    <input type="text" class="form-control" id="DuplicateCount" required />
+                    <div class="d-hide" id="InvalidDpCount">
+                        <p class="small text-danger">Invalid Duplicate count</p>
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <label>Credit</label>
+                    <input type="text" class="form-control" id="CreditCount" required />
+                    <div class="d-hide" id="InvalidCrCount">
+                        <p class="small text-danger">Invalid Credit</p>
+                    </div>
+                </div>
+                @*<button type="button" class="btn btn-primary btn-rounded" data-dismiss="modal">Close</button>*@
+                <button type="button" class="btn btn-primary btn-rounded" onclick="UpdateCountOfFile()" id="UpdateFileID">Update</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!--kendoTooltip plugins-->
+<link href="~/Content/plugins/tooltip/common.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/rtl.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/silver.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/mobile.all.min.css" rel="stylesheet" />
+<script src="~/Content/plugins/tooltip/all.min.js"></script>
+
+<script src="~/Content/plugins/dataTable - Copy/jquery.dataTables.min.js"></script>
+<!--kendoTooltip plugins-->
+<!--upload file update Modal End-->
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+
+
+
+<script type="text/javascript">
+    /*start data display tooltip kendoTooltip plugins*/
+    $("#tblClient-Profile").kendoTooltip({
+        filter: "td",
+        show: function (e) {
+            if (this.content.text() != "") {
+                $('[role="tooltip"]').css("visibility", "visible");
+            }
+        },
+        hide: function () {
+            $('[role="tooltip"]').css("visibility", "hidden");
+        },
+        content: function (e) {
+            var element = e.target[0];
+            if (element.offsetWidth < element.scrollWidth) {
+                return e.target.text();
+            } else {
+                return "";
+            }
+        }
+    });
+    $("#tblClient-score").kendoTooltip({
+        filter: "td",
+        show: function (e) {
+            if (this.content.text() != "") {
+                $('[role="tooltip"]').css("visibility", "visible");
+            }
+        },
+        hide: function () {
+            $('[role="tooltip"]').css("visibility", "hidden");
+        },
+        content: function (e) {
+            var element = e.target[0];
+            if (element.offsetWidth < element.scrollWidth) {
+                return e.target.text();
+            } else {
+                return "";
+            }
+        }
+    });
+    /*end data display tooltip kendoTooltip plugins*/
+
+    /*datatables start here*/
+    $(document).ready(function () {
+        $('#tblClient-Profile, #tblClient-score').DataTable
+            ({
+                 "pagingType": "simple",
+                "info": true,
+                "filter": true, // this is for disable filter (search box) true
+                "orderMulti": true,
+                "searching": true,
+                "scrollCollapse": true,
+                "scrollX": true, //true
+                "scrollY": 'calc(100vh - 277px)'//true
+            });
+    });
+    /*datatables end here*/
+
+function DownloadFile(FileId,FileName)
+    {
+        $(".loader").show();
+        $.ajax({
+            method: 'POST',
+            url: '@Url.Action("DownloadFile", "ClientList")',
+            contentType: "application/json; charset=utf-8",
+            async: true,
+            traditional: true,
+            data: JSON.stringify({ "ExchangeDataID": FileId,"FileName" :FileName}),
+            dataType: "json",
+            success: function (resp) {
+               // alert(resp);
+                //window.location.reload();
+                if (resp.IsValid == true) {
+                    window.location.reload();
+                }
+                else {
+                            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                        }
+
+            },
+            complete: function () {
+                $(".loader").hide('slow');
+            },
+            error: function (jqXHR, exception) {
+                if (jqXHR.status === 0) {
+                    alert('Not connect.\n Verify Network.');
+                } else if (jqXHR.status == 404) {
+                    alert('Requested page found. [404]');
+                } else if (jqXHR.status == 500) {
+                    alert('Internal Server Error [500]');
+                } else if (exception === 'parsererror') {
+                     window.location.href = "@Url.Action("Login", "Account")";
+                } else if (exception === 'timeout') {
+                    alert('Time out error.');
+                } else if (exception === 'abort') {
+                    alert('Ajax request aborted.');
+                } else {
+                    alert('Uncaught Error.\n' + jqXHR.responseText);
+                }
+            }
+        });
+    }
+    function DeleteFile(FileId, filename) {
+        swal({
+            title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgAreYouSure' + "",
+            text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDeleteRequest' + " " + filename + "",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-primary",
+            confirmButtonText: "OK",
+            closeOnConfirm: false
+        },
+            function () {
+                $(".loader").show();
+                $.ajax({
+                    method: 'POST',
+                    url: '@Url.Action("DeleteFile", "ClientList")',
+                    contentType: "application/json; charset=utf-8",
+                    async: true,
+                    traditional: true,
+                    data: JSON.stringify({ "ExchangeDataID": FileId, "filename": filename }),
+                    dataType: "json",
+                    success: function (resp) {
+                        if (resp.Success == 'True') {
+                            //swal("Done!", resp.Message, "success");
+                            //window.location.reload();
+                            swal({
+                                title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "",
+                                text: resp.Message,
+                                type: "success"
+                            }, function () {
+                                window.location.reload();
+                            });
+                        }
+                        else {
+                            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                        }
+
+                    },
+                    complete: function () {
+                        $(".loader").hide('slow');
+                    },
+                    error: function (jqXHR, exception) {
+                        if (jqXHR.status === 0) {
+                            alert('Not connect.\n Verify Network.');
+                        } else if (jqXHR.status == 404) {
+                            alert('Requested page found. [404]');
+                        } else if (jqXHR.status == 500) {
+                            alert('Internal Server Error [500]');
+                        } else if (exception === 'parsererror') {
+                            window.location.href = "@Url.Action("Login", "Account")";
+                        } else if (exception === 'timeout') {
+                            alert('Time out error.');
+                        } else if (exception === 'abort') {
+                            alert('Ajax request aborted.');
+                        } else {
+                            alert('Uncaught Error.\n' + jqXHR.responseText);
+                        }
+                    }
+                });
+            }
+        )};
+
+    // function DownloadAttachment(data, FileName) {
+    //    var name = FileName+".csv" ;
+    //    var byteArray = new Uint8Array(data);
+    //    var a = window.document.createElement('a');
+    //    a.href = window.URL.createObjectURL(new Blob([byteArray], { type: 'application/octet-stream' }));
+    //    a.download = name;
+    //    // Append anchor to body.
+    //    document.body.appendChild(a);
+    //    a.click();
+    //    // Remove anchor from body
+    //    document.body.removeChild(a);
+    //}
+    function UpdateCount(ID,TotalCount,InvalidCount,validCount) {
+        $("#UpdateFileID").val(ID);
+        $("#TotalCount").val(TotalCount);
+        $("#InvalidCount").val(InvalidCount);
+        $("#ValidCount").val(validCount);
+    }
+    function UpdateCountOfFile() {
+        var regex = /^[0-9]*$/;
+        var id = $("#UpdateFileID").val();
+        var CreditCount = $("#CreditCount").val();
+        var ValidCount = $("#ValidCount").val();
+        var InValidCount = $("#InvalidCount").val();
+        var DuplicateCount = $("#DuplicateCount").val();
+
+
+        if (DuplicateCount != "" || CreditCount != "") {
+        if (regex.test(DuplicateCount) != true && regex.test(CreditCount) != true ) {
+            $("#InvalidDpCount").removeClass("d-hide");
+            $("#InvalidCrCount").removeClass("d-hide");
+
+        }
+        else if (parseInt(ValidCount) < parseInt(DuplicateCount))
+        {
+            $("#InvalidDpCount").removeClass("d-hide");
+             $("#InvalidCrCount").removeClass("d-hide");
+        }
+
+
+        else if (regex.test(CreditCount) != true) {
+            $("#InvalidCrCount").removeClass("d-hide");
+            $("#InvalidDpCount").addClass("d-hide");
+
+        }
+        else if (regex.test(DuplicateCount) != true) {
+            $("#InvalidDpCount").removeClass("d-hide");
+            $("#InvalidCrCount").addClass("d-hide");
+
+        }
+        else
+        {
+            $("#InvalidDpCount").addClass("d-hide");
+            $("#InvalidCrCount").addClass("d-hide");
+
+
+            var model = { "CreditScore": CreditCount,"InValidCount": InValidCount, "ValidCount": ValidCount, "DuplicateCount": DuplicateCount, "ExchangeDataID":id};
+
+        $.ajax({
+                method: "POST",
+                url: '@Url.Action("UpdateCount", "ClientList")',
+                traditional: true,
+                async: true,
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ "model": model }),
+                dataType: 'json',
+                success: function (resp) {
+                    if (resp.Success == 'True') {
+                        //swal("Done!", resp.Message, "success");
+                        // window.location.reload();
+                           swal({
+                                title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "",
+                                text: resp.Message,
+                                type: "success"
+                           }, function () {
+                                   $("#UfileUpdate").modal("hide");
+                                window.location.reload();
+                            });
+                    }
+                    else {
+                            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                    }
+
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                         window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+            });
+        }
+        }
+
+    }
+
+    function updateCloseFunc() {
+        $("#InvalidDpCount").addClass("d-hide");
+        $("#InvalidCrCount").addClass("d-hide");
+        $("#DuplicateCount").val("");
+        $("#CreditCount").val("");
+    }
+</script>

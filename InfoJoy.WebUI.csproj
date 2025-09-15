@@ -1,0 +1,980 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{27F42C03-461E-46EE-BFEF-74C7340E8BEB}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>InfoJoy.WebUI</RootNamespace>
+    <AssemblyName>InfoJoy.WebUI</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>false</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Architecture.Foundation.DataAccessor">
+      <HintPath>..\InfoJoy.Data\Assembly\Architecture.Foundation.DataAccessor.dll</HintPath>
+    </Reference>
+    <Reference Include="Architecture.Foundation.DataCaching">
+      <HintPath>..\InfoJoy.Data\Assembly\Architecture.Foundation.DataCaching.dll</HintPath>
+    </Reference>
+    <Reference Include="Architecture.Foundation.DataValidator">
+      <HintPath>..\InfoJoy.Data\Assembly\Architecture.Foundation.DataValidator.dll</HintPath>
+    </Reference>
+    <Reference Include="Architecture.Foundation.UtilityServices">
+      <HintPath>..\InfoJoy.Data\Assembly\Architecture.Foundation.UtilityServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Elmah, Version=1.2.13605.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\elmah.corelibrary.1.2\lib\Elmah.dll</HintPath>
+    </Reference>
+    <Reference Include="Elmah.Mvc, Version=2.1.2.1389, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Elmah.Mvc.2.1.2\lib\net40\Elmah.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="LumenWorks.Framework.IO, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5ad3ea2f85776344, processorArchitecture=MSIL">
+      <HintPath>..\packages\LumenWorksCsvReader.4.0.0\lib\net461\LumenWorks.Framework.IO.dll</HintPath>
+    </Reference>
+    <Reference Include="Mail, Version=3.0.18201.1449, Culture=neutral, PublicKeyToken=6dc438ab78a525b3, processorArchitecture=MSIL">
+      <HintPath>..\packages\Mail.dll.3.0.18201.1449\lib\net45\Mail.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.Agent.Intercept, Version=2.4.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.2.4.0\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.DependencyCollector, Version=2.10.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.10.0\lib\net45\Microsoft.AI.DependencyCollector.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.PerfCounterCollector, Version=2.10.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.10.0\lib\net45\Microsoft.AI.PerfCounterCollector.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.ServerTelemetryChannel, Version=2.10.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.10.0\lib\net45\Microsoft.AI.ServerTelemetryChannel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.Web, Version=2.10.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Web.2.10.0\lib\net45\Microsoft.AI.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.WindowsServer, Version=2.10.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.2.10.0\lib\net45\Microsoft.AI.WindowsServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ApplicationInsights, Version=2.10.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.2.10.0\lib\net46\Microsoft.ApplicationInsights.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.TelemetryCorrelation, Version=1.0.5.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.TelemetryCorrelation.1.0.5\lib\net45\Microsoft.AspNet.TelemetryCorrelation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.KeyVault.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Azure.KeyVault.Core.1.0.0\lib\net40\Microsoft.Azure.KeyVault.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.Services.AppAuthentication, Version=1.0.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Azure.Services.AppAuthentication.1.0.3\lib\net452\Microsoft.Azure.Services.AppAuthentication.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Data.Edm, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Edm.5.7.0\lib\net40\Microsoft.Data.Edm.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.OData, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.OData.5.7.0\lib\net40\Microsoft.Data.OData.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Services.Client, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Services.Client.5.7.0\lib\net40\Microsoft.Data.Services.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Clients.ActiveDirectory, Version=3.19.8.16603, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Clients.ActiveDirectory.3.19.8\lib\net45\Microsoft.IdentityModel.Clients.ActiveDirectory.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Clients.ActiveDirectory.Platform, Version=3.19.8.16603, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Clients.ActiveDirectory.3.19.8\lib\net45\Microsoft.IdentityModel.Clients.ActiveDirectory.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=6.13.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.JsonWebTokens.6.13.1\lib\net461\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=6.13.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.6.13.1\lib\net461\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=6.13.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.6.13.1\lib\net461\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ServiceBus, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WindowsAzure.ServiceBus.5.1.0\lib\net46\Microsoft.ServiceBus.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAzure.Diagnostics, Version=2.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAzure.ServiceRuntime, Version=2.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAzure.Storage, Version=8.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WindowsAzure.Storage.8.0.1\lib\net45\Microsoft.WindowsAzure.Storage.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp, Version=106.0.0.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.9.0\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.4.5.0\lib\net46\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=6.13.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.6.13.1\lib\net461\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Spatial, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Spatial.5.7.0\lib\net40\System.Spatial.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.4\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.4\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.2\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.2\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.2\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin">
+      <HintPath>..\packages\Microsoft.Owin.4.0.0\lib\net451\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.0.0\lib\net451\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.0.0\lib\net451\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.4.0.0\lib\net451\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.0.0\lib\net451\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.4.0.0\lib\net451\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter">
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.4.0.0\lib\net451\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount">
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.4.0.0\lib\net451\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.4.0.0\lib\net451\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="AuthCustom.cs" />
+    <Compile Include="AuthHelper.cs" />
+    <Compile Include="CallWebAPI.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\ClientListController.cs" />
+    <Compile Include="Controllers\DashboardController.cs" />
+    <Compile Include="Controllers\DashboardUserController.cs" />
+    <Compile Include="Controllers\DownloadHistoryController.cs" />
+    <Compile Include="Controllers\EnumLeadImportField.cs" />
+    <Compile Include="Controllers\ErrorController.cs" />
+    <Compile Include="Controllers\ExchangeDataController.cs" />
+    <Compile Include="Controllers\FileUploadHistoryController.cs" />
+    <Compile Include="Controllers\GExtensionController.cs" />
+    <Compile Include="Controllers\ManageController.cs" />
+    <Compile Include="Controllers\MyListController.cs" />
+    <Compile Include="Controllers\MyDownloadsController.cs" />
+    <Compile Include="Controllers\MySearchController.cs" />
+    <Compile Include="Controllers\NotificationController.cs" />
+    <Compile Include="Controllers\SearchController.cs" />
+    <Compile Include="Controllers\SequencingController.cs" />
+    <Compile Include="Controllers\SuppressionController.cs" />
+    <Compile Include="Controllers\updatePlanController.cs" />
+    <Compile Include="Controllers\UserProfileController.cs" />
+    <Compile Include="Controllers\UserProfileUserController.cs" />
+    <Compile Include="Controllers\UserSearchController.cs" />
+    <Compile Include="ExchangeDataQueueConnector.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\LeadUploadController.cs" />
+    <Compile Include="GlobalVariable.cs" />
+    <Compile Include="Migrations\201809231319017_InitialCreate.cs" />
+    <Compile Include="Migrations\201809231319017_InitialCreate.Designer.cs">
+      <DependentUpon>201809231319017_InitialCreate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201810051121225_FirstName.cs" />
+    <Compile Include="Migrations\201810051121225_FirstName.Designer.cs">
+      <DependentUpon>201810051121225_FirstName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Models\AccountDownloadModel.cs" />
+    <Compile Include="Models\AccountSearchParamAndProfileModel.cs" />
+    <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\ActivityModel.cs" />
+    <Compile Include="Models\AddUserModel.cs" />
+    <Compile Include="Models\AdminAccountSearchParamAndPagingModel.cs" />
+    <Compile Include="Models\AdminContactSearchParamAndPagingModel.cs" />
+    <Compile Include="Models\BulkContactRecordsModel.cs" />
+    <Compile Include="Models\ChangePasswordModel.cs" />
+    <Compile Include="Models\ClientInfoModel.cs" />
+    <Compile Include="Models\ClientListModel.cs" />
+    <Compile Include="Models\CompanyListModel.cs" />
+    <Compile Include="Models\ContactListModel.cs" />
+    <Compile Include="Models\ContactProfileAndPagingModel.cs" />
+    <Compile Include="Models\ContactSearchParamAndContactProfileModel.cs" />
+    <Compile Include="Models\CustomerPaymentSummaryViewModel.cs" />
+    <Compile Include="Models\DeleteContactModel.cs" />
+    <Compile Include="Models\DeleteListRecordsModel.cs" />
+    <Compile Include="Models\DownloadHistoryModel.cs" />
+    <Compile Include="Models\DownloadModel.cs" />
+    <Compile Include="Models\DownloadMyListModel.cs" />
+    <Compile Include="Models\ExchangeDownloadModel.cs" />
+    <Compile Include="Models\ExchangeFileDetailsModel.cs" />
+    <Compile Include="Models\ExtensionContactViewModel.cs" />
+    <Compile Include="Models\FiltersModel.cs" />
+    <Compile Include="Models\GetUploadHistoryDate.cs" />
+    <Compile Include="Models\GExtensionAddSingleRecord.cs" />
+    <Compile Include="Models\LeadListModel.cs" />
+    <Compile Include="Models\ExchangeDataModel.cs" />
+    <Compile Include="Models\ListDownloadHistoryModel.cs" />
+    <Compile Include="Models\ListExchangeDataModel.cs" />
+    <Compile Include="Models\ListRecordModel.cs" />
+    <Compile Include="Models\ListRecordsModel.cs" />
+    <Compile Include="Models\LocationSearchModel.cs" />
+    <Compile Include="Models\MaskingModel.cs" />
+    <Compile Include="Models\MydownloadsModel.cs" />
+    <Compile Include="Models\MyDownloadsViewModel.cs" />
+    <Compile Include="Models\MyListModel.cs" />
+    <Compile Include="Models\MyListPaginationModel.cs" />
+    <Compile Include="Models\MyListViewModel.cs" />
+    <Compile Include="Models\MySearchesViewModel.cs" />
+    <Compile Include="Models\MySearchModel.cs" />
+    <Compile Include="Models\NotificationViewModel.cs" />
+    <Compile Include="Models\PaginationModel.cs" />
+    <Compile Include="Models\PaginationModelAccount.cs" />
+    <Compile Include="Models\PlansViewModel.cs" />
+    <Compile Include="Models\Records.cs" />
+    <Compile Include="Models\RegisterModel.cs" />
+    <Compile Include="Models\ResetPasswordModel.cs" />
+    <Compile Include="Models\SaveSearchModel.cs" />
+    <Compile Include="Models\SearchModel.cs" />
+    <Compile Include="Models\ContactsViewModel.cs" />
+    <Compile Include="Models\DashboardModel.cs" />
+    <Compile Include="Models\FileDetailsUpdateModel.cs" />
+    <Compile Include="Models\FileDetailsUploadModel.cs" />
+    <Compile Include="Models\FileHistoryListModel.cs" />
+    <Compile Include="Models\FileHistoryModel.cs" />
+    <Compile Include="Models\Header.cs" />
+    <Compile Include="Models\HeaderList.cs" />
+    <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\SearchViewModel.cs" />
+    <Compile Include="Models\SequenceViewModel.cs" />
+    <Compile Include="Models\SequencingModel.cs" />
+    <Compile Include="Models\SortingModel.cs" />
+    <Compile Include="Models\StatusModel.cs" />
+    <Compile Include="Models\SubscriptionDetailsModel.cs" />
+    <Compile Include="Models\SubUserInfoModel.cs" />
+    <Compile Include="Models\SuppressionListModel.cs" />
+    <Compile Include="Models\SuppressionDetailModel.cs" />
+    <Compile Include="Models\SuppressionAndMyListModel.cs" />
+    <Compile Include="Models\UnmaskDataModel.cs" />
+    <Compile Include="Models\UpdatePlanViewModel.cs" />
+    <Compile Include="Models\UploadFileModel.cs" />
+    <Compile Include="Models\UserContactSearchParamAndPagingModel.cs" />
+    <Compile Include="Models\UserContactViewModel.cs" />
+    <Compile Include="Models\UserDashboardModel.cs" />
+    <Compile Include="Models\UserListModel.cs" />
+    <Compile Include="Models\UserProfileDetailsModel.cs" />
+    <Compile Include="Models\UserSearchModel.cs" />
+    <Compile Include="Models\UserSearchViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QueueConnector.cs" />
+    <Compile Include="Startup.cs" />
+    <Compile Include="SuppressionQueueConnector.cs" />
+    <Content Include="assets\css\components.css" />
+    <Content Include="assets\css\custom.css" />
+    <Content Include="assets\css\jqx.base.css" />
+    <Content Include="assets\css\reverse.css" />
+    <Content Include="assets\css\rightSidebar.css" />
+    <Content Include="assets\css\rtl.css" />
+    <Content Include="assets\css\skins\reverse.css" />
+    <Content Include="assets\css\style.css" />
+    <Content Include="assets\fonts\nunito-v9-latin-600.svg" />
+    <Content Include="assets\fonts\nunito-v9-latin-700.svg" />
+    <Content Include="assets\fonts\nunito-v9-latin-800.svg" />
+    <Content Include="assets\fonts\nunito-v9-latin-regular.svg" />
+    <Content Include="assets\fonts\vazir\font-face.css" />
+    <Content Include="assets\fonts\vazir\sample.png" />
+    <Content Include="assets\img\avatar\avatar-1.png" />
+    <Content Include="assets\img\avatar\avatar-2.png" />
+    <Content Include="assets\img\avatar\avatar-3.png" />
+    <Content Include="assets\img\avatar\avatar-4.png" />
+    <Content Include="assets\img\avatar\avatar-5.png" />
+    <Content Include="assets\img\drawkit\drawkit-full-stack-man-colour.svg" />
+    <Content Include="assets\img\drawkit\drawkit-mobile-article-colour.svg" />
+    <Content Include="assets\img\drawkit\drawkit-nature-man-colour.svg" />
+    <Content Include="assets\img\drawkit\revenue-graph-colour.svg" />
+    <Content Include="assets\img\example-image-50.jpg" />
+    <Content Include="assets\img\example-image.jpg" />
+    <Content Include="assets\img\news\img01.jpg" />
+    <Content Include="assets\img\news\img02.jpg" />
+    <Content Include="assets\img\news\img03.jpg" />
+    <Content Include="assets\img\news\img04.jpg" />
+    <Content Include="assets\img\news\img05.jpg" />
+    <Content Include="assets\img\news\img06.jpg" />
+    <Content Include="assets\img\news\img07.jpg" />
+    <Content Include="assets\img\news\img08.jpg" />
+    <Content Include="assets\img\news\img09.jpg" />
+    <Content Include="assets\img\news\img10.jpg" />
+    <Content Include="assets\img\news\img11.jpg" />
+    <Content Include="assets\img\news\img12.jpg" />
+    <Content Include="assets\img\news\img13.jpg" />
+    <Content Include="assets\img\news\img14.jpg" />
+    <Content Include="assets\img\news\img15.jpg" />
+    <Content Include="assets\img\news\img16.jpg" />
+    <Content Include="assets\img\news\img17.jpg" />
+    <Content Include="assets\img\p-250.png" />
+    <Content Include="assets\img\p-50.png" />
+    <Content Include="assets\img\products\product-1-50.png" />
+    <Content Include="assets\img\products\product-1.jpg" />
+    <Content Include="assets\img\products\product-2-50.png" />
+    <Content Include="assets\img\products\product-2.jpg" />
+    <Content Include="assets\img\products\product-3-50.png" />
+    <Content Include="assets\img\products\product-3.jpg" />
+    <Content Include="assets\img\products\product-4-50.png" />
+    <Content Include="assets\img\products\product-4.jpg" />
+    <Content Include="assets\img\products\product-5-50.png" />
+    <Content Include="assets\img\products\product-5.jpg" />
+    <Content Include="assets\img\stisla.svg" />
+    <Content Include="assets\img\unsplash\andre-benz-1214056-unsplash.jpg" />
+    <Content Include="assets\img\unsplash\eberhard-grossgasteiger-1207565-unsplash.jpg" />
+    <Content Include="assets\img\unsplash\login-bg.jpg" />
+    <Content Include="assets\img\web\addlist.png" />
+    <Content Include="assets\img\web\bg1.png" />
+    <Content Include="assets\img\web\blurred.png" />
+    <Content Include="assets\img\web\decrease.png" />
+    <Content Include="assets\img\web\exclamation.png" />
+    <Content Include="assets\img\web\Icon-gmail.png" />
+    <Content Include="assets\img\web\Icon-linkedin.png" />
+    <Content Include="assets\img\web\Icon-outlook.png" />
+    <Content Include="assets\img\web\increase.png" />
+    <Content Include="assets\img\web\login1.png" />
+    <Content Include="assets\img\web\logo.png" />
+    <Content Include="assets\img\web\logoS.png" />
+    <Content Include="assets\img\web\Notifications.png" />
+    <Content Include="assets\img\web\profile2.png" />
+    <Content Include="assets\img\web\upgrade.png" />
+    <Content Include="assets\img\web\user.png" />
+    <Content Include="assets\img\web\verify.png" />
+    <Content Include="assets\js\custom.js" />
+    <Content Include="assets\js\jquery-1.12.4.min.js" />
+    <Content Include="assets\js\jqxcore.js" />
+    <Content Include="assets\js\jqxsplitter.js" />
+    <Content Include="assets\js\page\auth-register.js" />
+    <Content Include="assets\js\page\bootstrap-modal.js" />
+    <Content Include="assets\js\page\components-chat-box.js" />
+    <Content Include="assets\js\page\components-multiple-upload.js" />
+    <Content Include="assets\js\page\components-statistic.js" />
+    <Content Include="assets\js\page\components-table.js" />
+    <Content Include="assets\js\page\components-user.js" />
+    <Content Include="assets\js\page\features-post-create.js" />
+    <Content Include="assets\js\page\features-posts.js" />
+    <Content Include="assets\js\page\features-setting-detail.js" />
+    <Content Include="assets\js\page\forms-advanced-forms.js" />
+    <Content Include="assets\js\page\gmaps-advanced-route.js" />
+    <Content Include="assets\js\page\gmaps-draggable-marker.js" />
+    <Content Include="assets\js\page\gmaps-geocoding.js" />
+    <Content Include="assets\js\page\gmaps-geolocation.js" />
+    <Content Include="assets\js\page\gmaps-marker.js" />
+    <Content Include="assets\js\page\gmaps-multiple-marker.js" />
+    <Content Include="assets\js\page\gmaps-route.js" />
+    <Content Include="assets\js\page\gmaps-simple.js" />
+    <Content Include="assets\js\page\index-0.js" />
+    <Content Include="assets\js\page\index.js" />
+    <Content Include="assets\js\page\modules-calendar.js" />
+    <Content Include="assets\js\page\modules-chartjs.js" />
+    <Content Include="assets\js\page\modules-datatables.js" />
+    <Content Include="assets\js\page\modules-ion-icons.js" />
+    <Content Include="assets\js\page\modules-slider.js" />
+    <Content Include="assets\js\page\modules-sparkline.js" />
+    <Content Include="assets\js\page\modules-sweetalert.js" />
+    <Content Include="assets\js\page\modules-toastr.js" />
+    <Content Include="assets\js\page\modules-vector-map.js" />
+    <Content Include="assets\js\page\utilities-contact.js" />
+    <Content Include="assets\js\scripts.js" />
+    <Content Include="assets\js\sidebar.js" />
+    <Content Include="assets\js\slimselect.css" />
+    <Content Include="assets\js\slimselect.js" />
+    <Content Include="assets\js\slimselect.min.css" />
+    <Content Include="assets\js\slimselect.min.js" />
+    <Content Include="assets\js\stisla.js" />
+    <Content Include="Content\css\Blue.css" />
+    <Content Include="Content\css\Dark.css" />
+    <Content Include="Content\css\new-style.css" />
+    <Content Include="Content\css\register.css" />
+    <Content Include="Content\css\style.css" />
+    <Content Include="Content\css\Yellow.css" />
+    <Content Include="Content\img\bg.png" />
+    <Content Include="Content\img\Blank_Profile.png" />
+    <Content Include="Content\img\login.jpg" />
+    <Content Include="Content\img\logo-inside.png" />
+    <Content Include="Content\img\logo-login.png" />
+    <Content Include="Content\img\n_sort_asc.png" />
+    <Content Include="Content\img\n_sort_asc_disabled.png" />
+    <Content Include="Content\img\n_sort_both.png" />
+    <Content Include="Content\img\n_sort_desc.png" />
+    <Content Include="Content\img\n_sort_desc_disabled.png" />
+    <Content Include="Content\plugins\bootstrap-toggle-master\bootstrap-toggle.css" />
+    <Content Include="Content\plugins\bootstrap-toggle-master\bootstrap-toggle.js" />
+    <Content Include="Content\plugins\bootstrap-toggle-master\bootstrap-toggle.min.css" />
+    <Content Include="Content\plugins\bootstrap-toggle-master\bootstrap-toggle.min.js" />
+    <Content Include="Content\plugins\chosen_multiselect\chosen-sprite%402x.png" />
+    <Content Include="Content\plugins\chosen_multiselect\chosen-sprite.png" />
+    <Content Include="Content\plugins\chosen_multiselect\chosen.css" />
+    <Content Include="Content\plugins\chosen_multiselect\chosen.jquery.js" />
+    <Content Include="Content\plugins\custom-scrollbar\jquery.mCustomScrollbar.concat.min.js" />
+    <Content Include="Content\plugins\custom-scrollbar\jquery.mCustomScrollbar.css" />
+    <Content Include="Content\plugins\custom-scrollbar\jquery.mCustomScrollbar.js" />
+    <Content Include="Content\plugins\custom-scrollbar\jquery.mCustomScrollbar.min.css" />
+    <Content Include="Content\plugins\dataTable - Copy\jquery.dataTables.css" />
+    <Content Include="Content\plugins\dataTable - Copy\jquery.dataTables.min.css" />
+    <Content Include="Content\plugins\dataTable - Copy\jquery.dataTables.min.js" />
+    <Content Include="Content\plugins\dataTable\jquery.dataTables.css" />
+    <Content Include="Content\plugins\daterangepicker\daterangepicker.css" />
+    <Content Include="Content\plugins\daterangepicker\daterangepicker.js" />
+    <Content Include="Content\plugins\daterangepicker\moment.min.js" />
+    <Content Include="Content\plugins\font-awesome-4.7.0\css\font-awesome.css" />
+    <Content Include="Content\plugins\font-awesome-4.7.0\css\font-awesome.min.css" />
+    <Content Include="Content\plugins\font-awesome-4.7.0\fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\plugins\steps\jquery.steps.css" />
+    <Content Include="Content\plugins\steps\jquery.steps.min.js" />
+    <Content Include="Content\plugins\sweet-alerts\sweetalert.css" />
+    <Content Include="Content\plugins\sweet-alerts\sweetalert.js" />
+    <Content Include="Content\plugins\sweet-alerts\sweetalert.min.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\css\animate.css" />
+    <Content Include="Content\css\bootstrap-theme.css" />
+    <Content Include="Content\css\bootstrap-theme.min.css" />
+    <Content Include="Content\css\bootstrap.css" />
+    <Content Include="Content\css\bootstrap.min.css" />
+    <Content Include="Content\css\font-awesome.css" />
+    <Content Include="Content\css\font-awesome.min.css" />
+    <Content Include="Content\css\Site.css" />
+    <Content Include="Content\css\style-old.css" />
+    <Content Include="Content\css\style.min.css" />
+    <Content Include="Content\fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Content\img\blank-profile-head-hi.png" />
+    <Content Include="Content\img\favicon.png" />
+    <Content Include="Content\img\header-profile.png" />
+    <Content Include="Content\img\sort.png" />
+    <Content Include="Content\img\sort_asc.png" />
+    <Content Include="Content\img\sort_both.png" />
+    <Content Include="Content\img\sort_desc.png" />
+    <Content Include="Content\img\user.jpg" />
+    <Content Include="Content\js\bootstrap.js" />
+    <Content Include="Content\js\bootstrap.min.js" />
+    <Content Include="Connected Services\Application Insights\ConnectedService.json" />
+    <Content Include="assets\css\components.css.map" />
+    <Content Include="assets\css\custom.css.map" />
+    <Content Include="assets\css\skins\reverse.css.map" />
+    <Content Include="assets\css\style.css.map" />
+    <Content Include="assets\fonts\nunito-v9-latin-600.eot" />
+    <Content Include="assets\fonts\nunito-v9-latin-600.ttf" />
+    <Content Include="assets\fonts\nunito-v9-latin-600.woff" />
+    <Content Include="assets\fonts\nunito-v9-latin-600.woff2" />
+    <Content Include="assets\fonts\nunito-v9-latin-700.eot" />
+    <Content Include="assets\fonts\nunito-v9-latin-700.ttf" />
+    <Content Include="assets\fonts\nunito-v9-latin-700.woff" />
+    <Content Include="assets\fonts\nunito-v9-latin-700.woff2" />
+    <Content Include="assets\fonts\nunito-v9-latin-800.eot" />
+    <Content Include="assets\fonts\nunito-v9-latin-800.ttf" />
+    <Content Include="assets\fonts\nunito-v9-latin-800.woff" />
+    <Content Include="assets\fonts\nunito-v9-latin-800.woff2" />
+    <Content Include="assets\fonts\nunito-v9-latin-regular.eot" />
+    <Content Include="assets\fonts\nunito-v9-latin-regular.ttf" />
+    <Content Include="assets\fonts\nunito-v9-latin-regular.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Black-FD-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Black-FD-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Black-FD-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Black-FD-WOL.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Bold-FD-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Bold-FD-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Bold-FD-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Bold-FD-WOL.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-FD-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-FD-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-FD-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-FD-WOL.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Light-FD-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Light-FD-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Light-FD-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Light-FD-WOL.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Medium-FD-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Medium-FD-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Medium-FD-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Medium-FD-WOL.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Thin-FD-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Thin-FD-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Thin-FD-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits-Without-Latin\Vazir-Thin-FD-WOL.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Black-FD.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Black-FD.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Black-FD.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Black-FD.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Bold-FD.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Bold-FD.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Bold-FD.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Bold-FD.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-FD.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-FD.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-FD.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-FD.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Light-FD.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Light-FD.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Light-FD.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Light-FD.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Medium-FD.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Medium-FD.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Medium-FD.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Medium-FD.woff2" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Thin-FD.eot" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Thin-FD.ttf" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Thin-FD.woff" />
+    <Content Include="assets\fonts\vazir\Farsi-Digits\Vazir-Thin-FD.woff2" />
+    <Content Include="assets\fonts\vazir\LICENSE" />
+    <Content Include="assets\fonts\vazir\Vazir-Black.eot" />
+    <Content Include="assets\fonts\vazir\Vazir-Black.ttf" />
+    <Content Include="assets\fonts\vazir\Vazir-Black.woff" />
+    <Content Include="assets\fonts\vazir\Vazir-Black.woff2" />
+    <Content Include="assets\fonts\vazir\Vazir-Bold.eot" />
+    <Content Include="assets\fonts\vazir\Vazir-Bold.ttf" />
+    <Content Include="assets\fonts\vazir\Vazir-Bold.woff" />
+    <Content Include="assets\fonts\vazir\Vazir-Bold.woff2" />
+    <Content Include="assets\fonts\vazir\Vazir-Light.eot" />
+    <Content Include="assets\fonts\vazir\Vazir-Light.ttf" />
+    <Content Include="assets\fonts\vazir\Vazir-Light.woff" />
+    <Content Include="assets\fonts\vazir\Vazir-Light.woff2" />
+    <Content Include="assets\fonts\vazir\Vazir-Medium.eot" />
+    <Content Include="assets\fonts\vazir\Vazir-Medium.ttf" />
+    <Content Include="assets\fonts\vazir\Vazir-Medium.woff" />
+    <Content Include="assets\fonts\vazir\Vazir-Medium.woff2" />
+    <Content Include="assets\fonts\vazir\Vazir-Thin.eot" />
+    <Content Include="assets\fonts\vazir\Vazir-Thin.ttf" />
+    <Content Include="assets\fonts\vazir\Vazir-Thin.woff" />
+    <Content Include="assets\fonts\vazir\Vazir-Thin.woff2" />
+    <Content Include="assets\fonts\vazir\Vazir.eot" />
+    <Content Include="assets\fonts\vazir\Vazir.ttf" />
+    <Content Include="assets\fonts\vazir\Vazir.woff" />
+    <Content Include="assets\fonts\vazir\Vazir.woff2" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Black-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Black-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Black-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Black-WOL.woff2" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Bold-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Bold-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Bold-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Bold-WOL.woff2" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Light-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Light-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Light-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Light-WOL.woff2" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Medium-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Medium-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Medium-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Medium-WOL.woff2" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Thin-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Thin-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Thin-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-Thin-WOL.woff2" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-WOL.eot" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-WOL.ttf" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-WOL.woff" />
+    <Content Include="assets\fonts\vazir\Without-Latin\Vazir-WOL.woff2" />
+    <Content Include="assets\js\slimselect.min.mjs" />
+    <None Include="Content\js\jquery-3.3.1.intellisense.js" />
+    <Content Include="Content\js\info-custom.js" />
+    <Content Include="Content\js\jquery-3.3.1.js" />
+    <Content Include="Content\js\jquery-3.3.1.min.js" />
+    <Content Include="Content\js\jquery-3.3.1.slim.js" />
+    <Content Include="Content\js\jquery-3.3.1.slim.min.js" />
+    <None Include="Content\js\jquery.validate-vsdoc.js" />
+    <Content Include="Content\js\jquery.validate.js" />
+    <Content Include="Content\js\jquery.validate.min.js" />
+    <Content Include="Content\js\jquery.validate.unobtrusive.js" />
+    <Content Include="Content\js\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Content\js\modernizr-2.8.3.js" />
+    <Content Include="Content\plugins\Bootstrap-3-Typeahead-master\bootstrap3-typeahead.js" />
+    <Content Include="Content\plugins\Bootstrap-3-Typeahead-master\bootstrap3-typeahead.min.js" />
+    <Content Include="Content\plugins\bootstrap-datepicker\bootstrap-datepicker.js" />
+    <Content Include="Content\plugins\bootstrap-datepicker\datepicker3.css" />
+    <Content Include="Content\plugins\c3.chart\c3.css" />
+    <Content Include="Content\plugins\c3.chart\c3.js" />
+    <Content Include="Content\plugins\c3.chart\c3.min.css" />
+    <Content Include="Content\plugins\c3.chart\c3.min.js" />
+    <Content Include="Content\plugins\c3.chart\d3.v5.min.js" />
+    <Content Include="Content\plugins\dataTables-old\dataTables.bootstrap.css" />
+    <Content Include="Content\plugins\dataTables-old\dataTables.bootstrap.js" />
+    <Content Include="Content\plugins\dataTables-old\dataTables.responsive.css" />
+    <Content Include="Content\plugins\dataTables-old\dataTables.responsive.js" />
+    <Content Include="Content\plugins\dataTables-old\dataTables.tableTools.min.css" />
+    <Content Include="Content\plugins\dataTables-old\dataTables.tableTools.min.js" />
+    <Content Include="Content\plugins\dataTables-old\jquery.dataTables.js" />
+    <Content Include="Content\plugins\dataTable\jquery.dataTables.min.css" />
+    <Content Include="Content\plugins\dataTable\jquery.dataTables.min.js" />
+    <Content Include="Content\plugins\Infojoy-theme\infojoy.js" />
+    <Content Include="Content\plugins\jquery-ui\images\animated-overlay.gif" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\plugins\jquery-ui\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\plugins\jquery-ui\jquery-ui.css" />
+    <Content Include="Content\plugins\jquery-ui\jquery-ui.js" />
+    <Content Include="Content\plugins\jquery-ui\jquery-ui.min.css" />
+    <Content Include="Content\plugins\jquery-ui\jquery-ui.min.js" />
+    <Content Include="Content\plugins\metisMenu\jquery.metisMenu.js" />
+    <Content Include="Content\plugins\pace\pace.min.js" />
+    <Content Include="Content\plugins\slimscroll\jquery.slimscroll.js" />
+    <Content Include="Content\plugins\slimscroll\jquery.slimscroll.min.js" />
+    <Content Include="Content\plugins\tooltip\all.min.js" />
+    <Content Include="Content\plugins\tooltip\common.min.css" />
+    <Content Include="Content\plugins\tooltip\mobile.all.min.css" />
+    <Content Include="Content\plugins\tooltip\rtl.min.css" />
+    <Content Include="Content\plugins\tooltip\silver.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="ApplicationInsights.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Content\css\bootstrap-theme.css.map" />
+    <Content Include="Content\css\bootstrap-theme.min.css.map" />
+    <Content Include="Content\css\bootstrap.css.map" />
+    <Content Include="Content\css\bootstrap.min.css.map" />
+    <Content Include="Content\fonts\fontawesome-webfont.eot" />
+    <Content Include="Content\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\fonts\fontawesome-webfont.woff" />
+    <Content Include="Content\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Content\fonts\FontAwesome.otf" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Content\js\jquery-3.3.1.min.map" />
+    <Content Include="Content\js\jquery-3.3.1.slim.min.map" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
+    <Content Include="Views\Account\ConfirmEmail.cshtml" />
+    <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
+    <Content Include="Views\Account\ExternalLoginFailure.cshtml" />
+    <Content Include="Views\Account\ForgotPassword.cshtml" />
+    <Content Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Account\ResetPassword.cshtml" />
+    <Content Include="Views\Account\ResetPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\SendCode.cshtml" />
+    <Content Include="Views\Account\VerifyCode.cshtml" />
+    <Content Include="Views\Manage\AddPhoneNumber.cshtml" />
+    <Content Include="Views\Manage\ChangePassword.cshtml" />
+    <Content Include="Views\Manage\Index.cshtml" />
+    <Content Include="Views\Manage\ManageLogins.cshtml" />
+    <Content Include="Views\Manage\SetPassword.cshtml" />
+    <Content Include="Views\Manage\VerifyPhoneNumber.cshtml" />
+    <Content Include="Views\Shared\Lockout.cshtml" />
+    <Content Include="Views\Shared\_LoginPartial.cshtml" />
+    <Content Include="Views\LeadUpload\UploadFile.cshtml" />
+    <Content Include="Views\Shared\_LayoutLogin.cshtml" />
+    <Content Include="Views\Account\AlreadyRegistration.cshtml" />
+    <Content Include="Views\Account\RegistrationComplete.cshtml" />
+    <Content Include="Content\plugins\font-awesome-4.7.0\fonts\fontawesome-webfont.eot" />
+    <Content Include="Content\plugins\font-awesome-4.7.0\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\plugins\font-awesome-4.7.0\fonts\fontawesome-webfont.woff" />
+    <Content Include="Content\plugins\font-awesome-4.7.0\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Content\plugins\font-awesome-4.7.0\fonts\FontAwesome.otf" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
+    <None Include="Properties\PublishProfiles\InfoJoyProd - Web Deploy.pubxml" />
+    <None Include="Properties\PublishProfiles\InfoJoyQA - Web Deploy.pubxml" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\UserProfile\UserProfile.cshtml" />
+    <Content Include="Views\Account\Error.cshtml" />
+    <Content Include="Views\Error\Error.cshtml" />
+    <Content Include="Views\Dashboard\DashboardView.cshtml" />
+    <Content Include="Views\Search\SearchView.cshtml" />
+    <Content Include="Views\FileUploadHistory\GetFileUploadHistory.cshtml" />
+    <Content Include="Views\Search\_ContactsSearch.cshtml" />
+    <Content Include="Views\Search\_AccountsSearch.cshtml" />
+    <Content Include="Views\Notification\NotificationView.cshtml" />
+    <Content Include="Views\FileUploadHistory\_UploadFileHistory.cshtml" />
+    <Content Include="Views\FileUploadHistory\_UpdateFileHistory.cshtml" />
+    <Content Include="Views\UserSearch\UserSearchView.cshtml" />
+    <Content Include="Views\UserSearch\_UserAccountView.cshtml" />
+    <Content Include="Views\UserSearch\_UserContactView.cshtml" />
+    <Content Include="Views\Dashboard\UserDashboardView.cshtml" />
+    <Content Include="Views\ExchangeData\UserExchangeData.cshtml" />
+    <Content Include="Views\MySearch\Searches.cshtml" />
+    <Content Include="Views\MyList\ListView.cshtml" />
+    <Content Include="Views\Suppression\UploadSuppression.cshtml" />
+    <Content Include="Views\DownloadHistory\GetDownloadHistory.cshtml" />
+    <Content Include="Views\Suppression\DisplaySuppression.cshtml" />
+    <Content Include="Views\ClientList\ClientList.cshtml" />
+    <Content Include="Views\ClientList\ClientProfile.cshtml" />
+    <Content Include="Views\Error\AccessDenied.cshtml" />
+    <Content Include="Views\MyList\_ContactListView.cshtml" />
+    <Content Include="Views\MyList\_AccountListView.cshtml" />
+    <Content Include="Views\Suppression\_EmailSuppressionDisplay.cshtml" />
+    <Content Include="Views\Suppression\_DomainSuppressionDisplay.cshtml" />
+    <Content Include="Views\MyDownloads\GetMyDownload.cshtml" />
+    <Content Include="Views\DashboardUser\UserDashboardView.cshtml" />
+    <Content Include="Views\UserProfileUser\UserProfile.cshtml" />
+    <Content Include="Views\Search\AccountSearchView.cshtml" />
+    <Content Include="Views\UserSearch\AccountUserSearchView.cshtml" />
+    <Content Include="Views\Account\RegistrationConfirmation.cshtml" />
+    <Content Include="Views\updatePlan\updatePlan.cshtml" />
+    <Content Include="Views\updatePlan\RegistrationComplete.cshtml" />
+    <Content Include="Views\updatePlan\AssignPaidPlanTest.cshtml" />
+    <Content Include="Views\Sequencing\sequencing.cshtml" />
+    <Content Include="Views\Sequencing\_SequenceView.cshtml" />
+    <Content Include="Views\UserSearch\_NoRecordsFound.cshtml" />
+    <Content Include="Views\Search\_NoRecordsFound.cshtml" />
+    <Content Include="Views\UserProfile\GetCustomerReportDashboard.cshtml" />
+    <Content Include="Views\Shared\_NewLoginLayout.cshtml" />
+    <Content Include="Views\Shared\_LayoutAfterLogin.cshtml" />
+    <Content Include="Views\Shared\_InfoJoyLayout.cshtml" />
+    <Content Include="Views\Shared\_LayoutPageNew.cshtml" />
+    <None Include="Web.Debug.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Web.Production.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Web.QABuild.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Web.Release.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Views\GExtension\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\201809231319017_InitialCreate.resx">
+      <DependentUpon>201809231319017_InitialCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810051121225_FirstName.resx">
+      <DependentUpon>201810051121225_FirstName.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\InfoJoy.BusinessLayer\InfoJoy.BusinessLayer.csproj">
+      <Project>{34C62767-3BB3-4FC2-B636-61CCF935B232}</Project>
+      <Name>InfoJoy.BusinessLayer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\InfoJoy.CommonUtility\InfoJoy.CommonUtility.csproj">
+      <Project>{bc899cc3-3b5b-4a12-b710-7963ef321cf0}</Project>
+      <Name>InfoJoy.CommonUtility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\InfoJoy.Data\InfoJoy.Data.csproj">
+      <Project>{2ab993c6-98ba-4381-96c0-00fbc1416cdf}</Project>
+      <Name>InfoJoy.Data</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'QABuild|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Production|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>false</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Azure.Services.AppAuthentication.1.0.3\build\Microsoft.Azure.Services.AppAuthentication.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Azure.Services.AppAuthentication.1.0.3\build\Microsoft.Azure.Services.AppAuthentication.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.10.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.10.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.10.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.10.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.10.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.10.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.2.10.0\build\Microsoft.ApplicationInsights.WindowsServer.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.WindowsServer.2.10.0\build\Microsoft.ApplicationInsights.WindowsServer.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.Web.2.10.0\build\Microsoft.ApplicationInsights.Web.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.Web.2.10.0\build\Microsoft.ApplicationInsights.Web.targets'))" />
+  </Target>
+  <Import Project="..\packages\Microsoft.Azure.Services.AppAuthentication.1.0.3\build\Microsoft.Azure.Services.AppAuthentication.targets" Condition="Exists('..\packages\Microsoft.Azure.Services.AppAuthentication.1.0.3\build\Microsoft.Azure.Services.AppAuthentication.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.10.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.10.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.10.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.10.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.10.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.10.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.WindowsServer.2.10.0\build\Microsoft.ApplicationInsights.WindowsServer.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.2.10.0\build\Microsoft.ApplicationInsights.WindowsServer.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.Web.2.10.0\build\Microsoft.ApplicationInsights.Web.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.Web.2.10.0\build\Microsoft.ApplicationInsights.Web.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

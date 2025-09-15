@@ -1,0 +1,38 @@
+﻿@model InfoJoy.WebUI.Models.ExternalLoginConfirmationViewModel
+@{
+    ViewBag.Title = "Register";
+}
+@{
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+
+<div class="ibox ibox-custom">
+    <div class="ibox-content">
+        <h3 class="m-b-md">@ViewBag.Title</h3>
+        <h5 class="text-muted">Associate your @ViewBag.LoginProvider account.</h5>
+
+        @using (Html.BeginForm("ExternalLoginConfirmation", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "", role = "form" }))
+        {
+            @Html.AntiForgeryToken()
+            <p class="text-muted m-b-sm">Association Form</p>
+            @Html.ValidationSummary(true, "", new { @class = "text-danger small" })
+            <p class="text-info">
+                You've successfully authenticated with <strong>@ViewBag.LoginProvider</strong>.
+                Please enter a user name for this site below and click the Register button to finish
+                logging in.
+            </p>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Email, new { @class = "" })
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @placeholder = "Email" })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Register" class="btn btn-primary btn-rounded btn-block" />
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

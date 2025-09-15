@@ -1,0 +1,654 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Infojoy</title>
+    @*@Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700&display=swap" rel="stylesheet">*@
+
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+
+
+        </div>
+    </div>
+    <div class="">
+        @RenderBody()
+        <hr />
+        @*<footer>
+            <div class="simple-footer">
+                Copyright &copy; InfoJoy 2021
+            </div>
+        </footer>*@
+    </div>
+
+    @*@Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")*@
+    @RenderSection("scripts", required: false)
+
+    <script>
+
+        //$(function () {
+        //    $("#wizard").steps({
+        //        headerTag: "h2",
+        //        bodyTag: "section",
+        //        transitionEffect: "slideLeft",
+        //        onStepChanging: function (event, currentIndex) {
+        //            var form = $(this);
+        //            //IsEmailRegisterd();
+
+
+        //            var flag = true;
+        //            var FirstName = $("#FirstName").val();
+        //            var LastName = $("#LastName").val();
+        //            var Title = $("#Title").val();
+        //            var PhoneNumber = $("#Pnumber").val();
+        //            var Email = $("#Email").val();
+        //            var password = $("#password").val();
+        //            var confirmPassword = $("#confirmpass").val();
+        //            var IsEmailRegister = $("#IsEmailRegister").val();
+        //            var HearAboutUs = $("#aboutother option:selected").val();
+        //            if (HearAboutUs == "3") {
+        //                HearAboutUs = $("#Description").val();
+        //            }
+        //            var regexFirstName = /^[a-zA-Z]+$/;
+        //            if (regexFirstName.test(FirstName) != true) {
+        //                $("#Fno").removeClass("d-hide");
+        //                flag = false;
+        //            }
+        //            else {
+        //                $("#Lno").addClass("d-hide");
+        //            }
+
+        //            var regexLastName = /^[a-zA-Z]+$/;
+        //            var regexPhoneNumber = /^[0-9 +]*$/;
+        //            var regexTitle = /^[a-zA-Z0-9\ \']+$/;
+        //            var regexEmail = /^([A-Za-z0-9][^'!&\\#*$%^?<>()+=:;`~\[\]{}|/,₹€@@ ][a-zA-z0-9-._][^!&\\#*$%^?<>()+=:;`~\[\]{}|/,₹€@@ ]*\@@[a-zA-Z0-9][^!&@@\\#*$%^?<>()+=':;~`.\[\]{}|/,₹€ ]*\.[a-zA-Z]{2,6})$/;
+        //            var regexPassword = /(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@@$%^&*-]).{6,}$/;
+        //            var regexConfirmPass = /(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@@$%^&*-]).{6,}$/;
+        //            var regexExpiryDate = /^(0[1-9]|1[0-2])\/?([0-9]{4}|[0-9]{2})$/;
+        //            var flag = true;
+        //            if (LastName != "") {
+        //                if (regexLastName.test(LastName) != true) {
+        //                    $("#Lno").removeClass("d-hide");
+        //                    flag = false;
+        //                }
+        //                else {
+        //                    $("#Lno").addClass("d-hide");
+        //                }
+        //            }
+
+        //            if (PhoneNumber != "") {
+        //                if (regexPhoneNumber.test(PhoneNumber) != true) {
+        //                    $("#Pno").removeClass("d-hide");
+        //                    flag = false;
+        //                }
+        //                else {
+        //                    $("#Pno").addClass("d-hide");
+        //                }
+        //            }
+
+        //            if (Title != "") {
+        //                if (regexTitle.test(Title) != true) {
+        //                    $("#Tno").removeClass("d-hide");
+        //                    flag = false;
+        //                }
+        //                else {
+        //                    $("#Tno").addClass("d-hide");
+        //                }
+        //            }
+
+
+        //            if (regexPassword.test(password) != true) {
+        //                $("#Passno").removeClass("d-hide");
+        //                flag = false;
+        //            } else {
+        //                $("#Passno").addClass("d-hide");
+        //            }
+
+        //            if (regexEmail.test(Email) != true) {
+
+        //                $("#Eno").removeClass("d-hide");
+        //                flag = false;
+        //            }
+        //            else {
+
+        //                $("#Eno").addClass("d-hide");
+        //            }
+        //             if ( IsEmailRegister == "true") {
+
+        //                $("#Emailregistered").removeClass("d-hide");
+        //                flag = false;
+        //            }
+        //            else {
+
+        //                $("#Emailregistered").addClass("d-hide");
+        //            }
+        //            if (flag == true) {
+        //                return true;
+        //            }
+        //            if (flag == false) {
+        //                return false;
+        //            }
+
+
+        //        },
+        //        onFinishing: function (event, currentIndex) {
+        //            var form = $(this);
+        //            RegisterUserTenant();
+
+
+        //            // Disable validation on fields that are disabled.
+        //            // At this point it's recommended to do an overall check (mean ignoring only disabled fields)
+        //            //form.validate().settings.ignore = ":disabled";
+
+        //            // Start validation; Prevent form submission if false
+        //            //return form.valid();
+        //        },
+        //        onFinished: function (event, currentIndex) {
+        //            var form = $(this);
+
+        //            // Submit form input
+
+        //            form.submit();
+        //        }
+        //    });
+        //});
+
+        $(document).ready(function () {
+
+            $("p#PassMsg").hide();
+            $("p#ConfirmMsg").hide();
+            $("#password").focus(function () {
+                $("p#PassMsg").show();
+                $("p#ConfirmMsg").hide();
+            });
+            $("#confirmpass").focus(function () {
+                $("p#PassMsg").hide();
+                $("p#ConfirmMsg").hide();
+            });
+
+            $("#password").focusout(function () {
+                $("p#PassMsg").hide();
+                $("p#ConfirmMsg").hide();
+            });
+            $("#confirmpass").focusout(function () {
+                $("p#PassMsg").hide();
+                $("p#ConfirmMsg").hide();
+            });
+
+            $('#aboutother').click(function () {
+                var opt = $('#aboutother').val();
+                if (opt == 3) {
+                    $('#description').removeClass('d-hide');
+                }
+                else {
+                    $('#description').addClass('d-hide');
+                }
+            });
+
+            $('#FirstName').focus(function () {
+                $('#spanFirstName').addClass('v-hide');
+            });
+            $('#FirstName').focusout(function () {
+                $('#spanFirstName').removeClass('v-hide');
+            });
+            $('#Email').focus(function () {
+                $('#spanEmail').addClass('v-hide');
+            });
+            $('#Email').focusout(function () {
+                $('#spanEmail').removeClass('v-hide');
+            });
+            $('#password').focus(function () {
+                $('#spanpassword').addClass('v-hide');
+            });
+            $('#password').focusout(function () {
+                $('#spanpassword').removeClass('v-hide');
+                var regexPassword = /(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@@$%^&*-]).{6,}$/;
+                var password = $("#password").val();
+
+                if (regexPassword.test(password) != true && password != "") {
+                    $("#Passno").removeClass("d-hide");
+                } else {
+                    $("#Passno").addClass("d-hide");
+                }
+
+            });
+            $('#confirmpass').focus(function () {
+                $('#spanconfirmpass').addClass('v-hide');
+            });
+            $('#confirmpass').focusout(function () {
+                $('#spanconfirmpass').removeClass('v-hide');
+            });
+
+            $("#Email").focusout(function () {
+                var email = document.getElementById("Email").value;
+                if (email != null) {
+                    IsEmailRegisterd(email);
+                    var trimemail = email.trim();
+                    document.getElementById("Email").value = trimemail;
+                }
+            });
+        });
+
+        function validatefields()
+        {
+            var flag = true;
+            var FirstName = $("#FirstName").val();
+            var LastName = $("#LastName").val();
+            var PhoneNumber = $("#Phone").val();
+            var Email = $("#Email").val();
+            var password = $("#password").val();
+            var IsEmailRegister = $("#IsEmailRegister").val();
+            var regexFirstName = /^[a-zA-Z]+$/;
+
+            var cnfpassword = $("#confirmpass").val();
+            if (cnfpassword == null || cnfpassword == "" || cnfpassword != password) {
+                $("#PassError").removeAttr('hidden');
+                flag = false;
+            }
+            else {
+                $("#PassError").attr('hidden', true);
+            }
+            if (regexFirstName.test(FirstName) != true)
+            {
+                $("#Fno").removeAttr('hidden');
+                flag = false;
+            }
+            else
+            {
+                $("#Fno").attr('hidden', true);
+            }
+            var regexLastName = /^[a-zA-Z]+$/;
+            var regexPhoneNumber = /^[0-9 +]*$/;
+            var regexEmail = /^([A-Za-z0-9][^'!&\\#*$%^?<>()+=:;`~\[\]{}|/,₹€@@ ][a-zA-z0-9-._][^!&\\#*$%^?<>()+=:;`~\[\]{}|/,₹€@@ ]*\@@[a-zA-Z0-9][^!&@@\\#*$%^?<>()+=':;~`.\[\]{}|/,₹€ ]*\.[a-zA-Z]{2,6})$/;
+            var regexPassword = /(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@@$%^&*-]).{6,}$/;
+            if (LastName != "")
+            {
+                if (regexLastName.test(LastName) != true) {
+                    $("#Lno").removeAttr('hidden');
+                    flag = false;
+                }
+                else {
+                    $("#Lno").attr('hidden', true);
+                }
+            }
+
+            if (PhoneNumber != "")
+            {
+                if (regexPhoneNumber.test(PhoneNumber) != true) {
+                    $("#Pno").removeAttr('hidden');
+                    flag = false;
+                }
+                else {
+                    $("#Pno").attr('hidden', true);
+                }
+            }
+
+            
+
+            if (regexPassword.test(password) != true) {
+                $("#Passno").removeAttr('hidden');
+                flag = false;
+            } else {
+                $("#Passno").attr('hidden', true);
+            }
+
+            if (regexEmail.test(Email) != true) {
+                $("#Eno").removeAttr('hidden');
+                flag = false;
+            }
+            else {
+
+                $("#Eno").attr('hidden', true);
+            }
+            if (IsEmailRegister == "true") {
+
+                $("#Emailregistered").removeAttr('hidden');
+                flag = false;
+            }
+            else {
+
+                $("#Emailregistered").attr('hidden', true);
+            }
+            if (flag == true) {
+                $("#gotosub").click();
+                $("#Sub-plan-div").removeAttr("hidden");
+            }
+            if (flag == false) {
+                $("#home-tab3").click();
+            }
+        }
+
+        function btntoggle()
+        {
+            if ($(".btn-toggle").attr('aria-pressed')=='false')
+            {
+                $(".monthlydiv").attr("hidden", true);
+                $(".yearlydiv").attr("hidden", false);
+            }
+            else
+            {
+                $(".monthlydiv").attr("hidden", false);
+                $(".yearlydiv").attr("hidden", true);
+            }
+        }
+        function Subscribe(id)
+        {
+            $("#selectedplanid").val(id);
+            $("#regform").submit();
+        }
+
+        function PlanDetailsView(Id)
+        {
+
+            $(".divall").attr("hidden" , true);
+            $("#" + Id).attr("hidden" ,false);
+            //if (Id != '1') {
+
+            //    $("#chk_div").removeClass("d-hide");
+            //}
+            //else {
+
+            //     $("#chk_div").addClass("d-hide");
+            //}
+
+            //$(".planview").addClass("d-hide");
+            //$("#" + Id + "").removeClass("d-hide");
+
+            //var name = $("#SubsName_" + Id + "").val();
+            //if (name.includes("Monthly")) {
+            //    $("#Discount_" + Id + "").removeClass("d-hide");
+            //}
+            //else {
+            //    $(".discountplan").addClass("d-hide");
+            //}
+            //if (name == "Free") {
+            //    $("#CreditInfo").addClass("d-hide");
+            //}
+            //else {
+            //    $("#CreditInfo").removeClass("d-hide");
+            //}
+        }
+
+        $(function () {
+            $('#toggle-trigger').change(function () {
+                var status = $(this).prop('checked');
+                if (status == false) {
+
+                    /*important toggle on off*/
+                    $(".toggle").addClass('off');
+                    $('#toggle-trigger').val('monthly');
+                  var mPlanId = $("#AnnualPlan option:selected").text();
+
+                     $('#premiumPlan [class="'+ mPlanId +'"]').attr('selected',true);
+                     var PlanId = $("#premiumPlan option:selected").val();
+
+
+                    PlanDetailsView(PlanId);
+                    $("#year").addClass('d-hide');
+
+                    $("#month").removeClass('d-hide');
+                }
+                else {
+                    /*important toggle on off*/
+                    $(".toggle").removeClass('off');
+                   $('#toggle-trigger').val('yearly');
+                /*yearly plan*/
+                    $("#month").addClass('d-hide');
+                    var mPlanId = $("#premiumPlan option:selected").text();
+
+                     $('#AnnualPlan [class="'+ mPlanId +'"]').attr('selected',true);
+                     var PlanId = $("#AnnualPlan option:selected").val();
+                    PlanDetailsView(PlanId);
+                    $("#year").removeClass('d-hide');
+
+                }
+
+            });
+
+        });
+
+
+
+
+    </script>
+    <script>
+        function ErrorFunc(jqXHR, exception) {
+            if (jqXHR.status === 0) {
+                alert('Not connect.\n Verify Network.');
+            } else if (jqXHR.status == 404) {
+                alert('Requested page found. [404]');
+            } else if (jqXHR.status == 500) {
+                alert('Internal Server Error [500]');
+            } else if (exception === 'parsererror') {
+                alert('Requested JSON parse failed.');
+            } else if (exception === 'timeout') {
+                alert('Time out error.');
+            } else if (exception === 'abort') {
+                alert('Ajax request aborted.');
+            } else {
+                alert('Uncaught Error.\n' + jqXHR.responseText);
+            }
+        }
+    </script>
+    <script>
+
+        function IsValid() {
+            var flag = true;
+        var FirstName = $("#FirstName").val();
+                    var LastName = $("#LastName").val();
+                    var Title = $("#Title").val();
+                    var PhoneNumber = $("#Pnumber").val();
+                    var Email = $("#Email").val();
+                    var password = $("#password").val();
+                    var confirmPassword = $("#confirmpass").val();
+                    var HearAboutUs = $("#aboutother option:selected").val();
+                    if (HearAboutUs == "3") {
+                        HearAboutUs =  $("#Description").val();
+            }
+            var regexFirstName = /^[a-zA-Z]+$/;
+            if (regexFirstName.test(FirstName) != true) {
+                $("#Fno").removeClass("d-hide");
+                flag = false;
+            }
+            else {
+                    $("#Lno").addClass("d-hide");
+                }
+
+            var regexLastName = /^[a-zA-Z]+$/;
+            var regexPhoneNumber = /^[0-9 +]*$/;
+            var regexTitle = /^[a-zA-Z0-9\ \']+$/;
+            var regexEmail = /^([A-Za-z0-9][^'!&\\#*$%^?<>()+=:;`~\[\]{}|/,₹€@@ ][a-zA-z0-9-._][^!&\\#*$%^?<>()+=:;`~\[\]{}|/,₹€@@ ]*\@@[a-zA-Z0-9][^!&@@\\#*$%^?<>()+=':;~`.\[\]{}|/,₹€ ]*\.[a-zA-Z]{2,6})$/;
+            var regexPassword = /(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@@$%^&*-]).{6,}$/;
+            var regexConfirmPass = /(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@@$%^&*-]).{6,}$/;
+            var regexExpiryDate = /^(0[1-9]|1[0-2])\/?([0-9]{4}|[0-9]{2})$/;
+            var flag = true;
+            if (LastName != "") {
+                if (regexLastName.test(LastName) != true) {
+                    $("#Lno").removeClass("d-hide");
+                    flag = false;
+                }
+                else {
+                    $("#Lno").addClass("d-hide");
+                }
+            }
+
+            if (PhoneNumber != "") {
+                if (regexPhoneNumber.test(PhoneNumber) != true) {
+                    $("#Pno").removeClass("d-hide");
+                    flag = false;
+                }
+                else {
+                    $("#Pno").addClass("d-hide");
+                }
+            }
+
+            if (Title != "") {
+                if (regexTitle.test(Title) != true) {
+                    $("#Tno").removeClass("d-hide");
+                    flag = false;
+                }
+                else {
+                    $("#Tno").addClass("d-hide");
+                }
+            }
+
+            if (regexEmail.test(Email) != true) {
+                $("#Eno").removeClass("d-hide");
+                flag = false;
+            }
+            else {
+                $("#Eno").addClass("d-hide");
+            }
+            if (regexPassword.test(password) != true) {
+                $("#Passno").removeClass("d-hide");
+                flag = false;
+            } else {
+                $("#Passno").addClass("d-hide");
+            }
+            if (flag == true) {
+                return true;
+            }
+             if (flag == false) {
+                return false;
+            }
+        }
+        function RegisterUserTenant(PlanId) {
+            var FirstName = $("#FirstName").val();
+                    var LastName = $("#LastName").val();
+                    var PhoneNumber = $("#Phone").val();
+                    var Email = $("#Email").val();
+                    var password = $("#password").val();
+                    var confirmPassword = $("#confirmpass").val();
+
+                        validate_fields(FirstName, LastName,  PhoneNumber, Email, password, confirmPassword,  PlanId);
+
+        }
+        function IsEmailRegisterd(email) {
+            $.ajax({
+                    type: "Post",
+                    url: '@Url.Action("IsEmailRegistered", "Account")',
+                    data: { "Email": email },
+                    //dataType: 'text',
+                success: function (resp) {
+
+                    if (resp != false) {
+                        $("#IsEmailRegister").val('true');
+                    }
+                    else
+                         $("#IsEmailRegister").val('false');
+
+                    },
+
+                    error: function (jqXHR, exception) {
+                        ErrorFunc(jqXHR, exception);
+                    }
+
+                });}
+        function validate_fields(FirstName, LastName,  PhoneNumber, Email, password, confirmPassword,  PlanId) {
+            var flag = true;
+            var regexFirstName = /^[a-zA-Z]+$/;
+            if (regexFirstName.test(FirstName) != true) {
+                $("#Fno").removeClass("d-hide");
+                flag = false;
+            }
+
+            var regexLastName = /^[a-zA-Z]+$/;
+            var regexPhoneNumber = /^[0-9 +]*$/;
+            var regexEmail = /^([A-Za-z0-9][^'!&\\#*$%^?<>()+=:;`~\[\]{}|/,₹€@@ ][a-zA-z0-9-._][^!&\\#*$%^?<>()+=:;`~\[\]{}|/,₹€@@ ]*\@@[a-zA-Z0-9][^!&@@\\#*$%^?<>()+=':;~`.\[\]{}|/,₹€ ]*\.[a-zA-Z]{2,6})$/;
+            var regexPassword = /(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@@$%^&*-]).{6,}$/;
+            if (LastName != "") {
+                if (regexLastName.test(LastName) != true) {
+                    $("#Lno").removeAttr('hidden');
+                    flag = false;
+                }
+                else {
+                    $("#Lno").attr('hidden', true);
+                }
+            }
+
+            if (PhoneNumber != "") {
+                if (regexPhoneNumber.test(PhoneNumber) != true) {
+                    $("#Pno").removeAttr('hidden');
+                    flag = false;
+                }
+                else {
+                    $("#Pno").attr('hidden', true);
+                }
+            }
+
+            if (regexEmail.test(Email) != true) {
+                $("#Eno").removeAttr('hidden');
+                flag = false;
+            }
+            else {
+                $("#Eno").attr('hidden', true);
+            }
+            if (regexPassword.test(password) != true) {
+                $("#Passno").removeAttr('hidden');
+                flag = false;
+            } else {
+                $("#Passno").attr('hidden', true);
+            }
+
+
+
+            if (flag == true) {
+                var yearormonth = $('#toggle-trigger').val();
+                var IsAnnual = false;
+                if (yearormonth == "yearly")
+                    IsAnnual = true;
+                var model = { "FirstName": FirstName, "LastName": LastName,  "PhoneNumber": PhoneNumber, "Email": Email, "Password": password, "ConfirmPassword": confirmPassword, "SubscriptionMasterId": PlanId, "IsAnnual":IsAnnual };
+                //  var id = "hey";
+                $(".loader").show();
+                $.ajax({
+                    type: "Post",
+                    url: '@Url.Action("Register", "Account")',
+                    data: { "model": model },
+                    //dataType: 'text',
+                    success: function (resp) {
+
+                        if (resp.HostedPageLink != "") {
+
+                            //windows.location = "Account/RegistrationComplete";
+                            $(".loader").hide('slow');
+                            window.location.href = resp.HostedPageLink;
+                        }
+                        else {
+
+                              $(".loader").hide('slow');
+                            window.location.href = "RegistrationComplete";
+                        }
+
+                    },
+
+                    error: function (jqXHR, exception) {
+                        ErrorFunc(jqXHR, exception);
+                    }
+
+                });
+            }
+
+        }
+
+        function KeyupPass() {
+            var password = $("#password").val();
+            var confirmPassword = $("#confirmpass").val();
+            if (password != confirmPassword) {
+                $("#PassError").removeAttr('hidden');
+            }
+            else {
+                $("#PassError").attr('hidden', true);
+            }
+
+        }
+    </script>
+</body>
+</html>

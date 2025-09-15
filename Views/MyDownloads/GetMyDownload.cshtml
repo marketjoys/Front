@@ -1,0 +1,258 @@
+﻿@model InfoJoy.WebUI.Models.MyDownloadsViewModel
+@{
+    ViewBag.Title = "GetMyDownload";
+}
+
+<div class="loader" hidden></div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="ibox ibox-custom float-e-margins">
+            <div class="ibox-title no-top-border no-padding" id="myDownload-tab">
+                <!--start tab heading-->
+                <ul class="nav nav-tabs">
+                    <li class="active">
+                        <a data-toggle="tab" href="#tab1-contacts">
+                            <i class="fa fa-address-book"></i> Contact
+                        </a>
+                    </li>
+                    <li>
+                        <a data-toggle="tab" href="#tab2-accounts">
+                            <i class="fa fa-building"></i> Account
+                        </a>
+                    </li>
+                </ul>
+                <!--end tab heading-->
+            </div>
+            <div class="ibox-content all-pad-0">
+                <!--start tab view here-->
+                <div class="tab-content">
+                    <!--1st tab start here-->
+                    <div id="tab1-contacts" class="tab-pane fade in active">
+
+                        <div class="fixedViewAll" data-mcs-theme="minimal-dark">
+
+                            <table id="tblmydownload" class="table table-bordered table-hover contacts">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Date @*(UTC)*@</th>
+                                        <th>Time @*(UTC)*@</th>
+                                        <th>Result</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @foreach (var item in Model.MyDownloads)
+                                    {
+                                        var arr = item.CreatedOnUTC.ToString().Split(' ');
+                                        if (item.MyDownloadsID.Contains("Con_"))
+                                        {
+
+                                            <tr>
+                                                <td>@item.DownloadName</td>
+                                                <td>
+                                                    <i class="fa fa-calendar-check-o text-primary"></i>    @*@item.Date*@  @arr[0]
+                                                </td>
+                                                <td>
+                                                    <i class="fa fa-clock-o text-primary"></i> @*@item.Time*@ @arr[1]
+                                                </td>
+                                                <td>
+                                                    @if (item.DownloadCount == 0)
+                                                    {
+                                                        <label class="label label-primary">In Process</label>
+                                                    }
+                                                    else
+                                                    {
+                                                        <label class="label label-primary">@item.DownloadCount </label>
+                                                    }
+
+                                                </td>
+                                                <td>
+                                                    @if (item.DownloadCount == 0)
+                                                    {
+                                                        <button class="btn btn-primary btn-xs btn-circle btn-h-auto" disabled title="Download" href=@item.AzureStorageLink>
+                                                            <i class="fa fa-cloud-download"></i>
+                                                        </button>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a class="btn btn-primary btn-xs btn-circle btn-h-auto" title="Download" href=@item.AzureStorageLink>
+                                                            <i class="fa fa-cloud-download"></i>
+                                                        </a>
+                                                    }
+                                                    <button class="btn btn-primary btn-xs btn-circle btn-h-auto" title="Delete" onclick="DeleteDownload('@item.DownloadName','@item.MyDownloadsID')">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </div>
+                    <!--1st tab end here-->
+                    <!--2nd tab start here-->
+                    <div id="tab2-accounts" class="tab-pane fade">
+
+                        <div class="fixedViewAll" data-mcs-theme="minimal-dark">
+
+                            <table id="tblmydownload" class="table table-bordered table-hover accounts">
+
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Date @*(UTC)*@</th>
+                                        <th>Time @*(UTC)*@</th>
+                                        <th>Result</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.MyDownloads)
+                                    {
+                                        var arr = item.CreatedOnUTC.ToString().Split(' ');
+                                        if (item.MyDownloadsID.Contains("Acc_"))
+                                        {
+                                            <tr>
+                                                <td>@item.DownloadName</td>
+                                                <td>
+                                                    <i class="fa fa-calendar-check-o text-primary"></i>  @*@item.Date*@  @arr[0]
+
+                                                </td>
+                                                <td>
+                                                    <i class="fa fa-clock-o text-primary"></i>  @*@item.Time*@ @arr[1]
+                                                </td>
+                                                <td>
+                                                    @if (item.DownloadCount == 0)
+                                                    {
+                                                        <label class="label label-primary">In Process</label>
+                                                    }
+                                                    else
+                                                    {
+                                                        <label class="label label-primary">@item.DownloadCount</label>
+                                                    }
+
+
+                                                </td>
+                                                <td>
+                                                    @if (item.DownloadCount == 0)
+                                                    {
+                                                        <button class="btn btn-primary btn-xs btn-circle btn-h-auto" disabled title="Download" href=@item.AzureStorageLink>
+                                                            <i class="fa fa-cloud-download"></i>
+                                                        </button>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a class="btn btn-primary btn-xs btn-circle btn-h-auto" title="Download" href=@item.AzureStorageLink>
+                                                            <i class="fa fa-cloud-download"></i>
+                                                        </a>
+                                                    }
+                                                    <button class="btn btn-primary btn-xs btn-circle btn-h-auto" title="Delete" onclick="DeleteDownload('@item.DownloadName','@item.MyDownloadsID')">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+
+                                        }
+                                    }
+                                </tbody>
+
+                            </table>
+                        </div>
+
+
+                    </div>
+                    <!--2nd tab end here-->
+                </div>
+                <!--start tab view here-->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+
+<!--Custom SlimScroll-->
+<link href="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.css" rel="stylesheet" />
+<script src="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+<!--Custom SlimScroll-->
+<!--kendoTooltip plugins-->
+<link href="~/Content/plugins/tooltip/common.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/rtl.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/silver.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/mobile.all.min.css" rel="stylesheet" />
+<script src="~/Content/plugins/tooltip/all.min.js"></script>
+<!--kendoTooltip plugins-->
+
+<script>
+    $("#tblmydownload, .contacts, .accounts").kendoTooltip({
+        filter: "td",
+        show: function (e) {
+            if (this.content.text() != "") {
+                $('[role="tooltip"]').css("visibility", "visible");
+            }
+        },
+        hide: function () {
+            $('[role="tooltip"]').css("visibility", "hidden");
+        },
+        content: function (e) {
+            var element = e.target[0];
+            if (element.offsetWidth < element.scrollWidth) {
+                return e.target.text();
+            } else {
+                return "";
+            }
+        }
+    });
+    /*end data display tooltip kendoTooltip plugins*/
+    (function ($) {
+        $(window).on("load", function () {
+
+            $(".fixedViewAll").mCustomScrollbar({
+                axis: "yx"
+            });
+
+        });
+    })(jQuery);
+
+</script>
+<script>
+    function DeleteDownload(DownloadName,DownloadID) {
+        swal({
+            title:"" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgAreYouSure ' + "",
+            text: "" + ' @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDeleteRequest' + " " + DownloadName + "",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-primary",
+            confirmButtonText: "OK",
+            closeOnConfirm: false
+        }, function () {
+            $.ajax({
+            type: "Post",
+                    url: '@Url.Action("DeleteDownload", "MyDownloads")',
+                    data: { "MyDownloadID": DownloadID ,"DownloadName":DownloadName},
+                    success: function (resp) {
+                     var json = JSON.parse(resp);
+                        if (json.IsValid == true) {
+                               swal({
+                           title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                           text: ""+DownloadName+ " " + ' @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDeleteSuccess' + "",
+                           type: "success"
+                            },function() {
+                                window.location.reload();
+                           });
+                        }
+                    }
+            });
+        });
+    }
+</script>

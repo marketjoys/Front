@@ -1,0 +1,3048 @@
+﻿
+@{
+    ViewBag.Title = "AccountUserSearchView";
+}
+
+@{
+    Layout = "~/Views/Shared/_InfoJoyLayout.cshtml";
+}
+<div id="overlay">
+    <div class="cv-spinner">
+        <span class="spinner"></span>
+    </div>
+</div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    <title> InfoJoy &mdash; Account  </title>
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.16/sl-1.2.5/datatables.min.css">
+    <link rel="stylesheet" type="text/css" href="https://gyrocode.github.io/jquery-datatables-checkboxes/1.2.10/css/dataTables.checkboxes.css">
+    <link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+    <link href="~/assets/js/slimselect.min.css" rel="stylesheet" />
+
+</head>
+
+<body>
+    <div id="app">
+        <div class="main-wrapper" id="account-show-record">
+
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <input type="checkbox" name="" id="side-menu-switch">
+
+                <section class="section" style="">
+
+                    <div style="height:30px;">
+                        <!--<h1>Dashboard</h1> class="section-header"-->
+                    </div>
+
+                    <div class="col-3" style="float:left;max-width:25%;">
+                        <div class="form-group">
+                            <div class="input-group mb-3 col-12" id="accounts">
+                                <p id="ErrKeySpanId" class="text-danger bottom-mar-5 small font-bold" hidden>* Enter valid keyword </p>
+                                <p id="AccKeySpanId" class="text-danger bottom-mar-5 small font-bold" hidden>* Please separate values with comma </p>
+                                <p id="AccKeywordErrorId" class="text-danger bottom-mar-5 small font-bold" hidden>* Only 10 values are allowed </p>
+                                <div id="keyworderr" hidden>
+                                    <p class="text-danger bottom-mar-5 small font-bold"> * Please enter valid keyword. </p>
+                                </div>
+                                <select id="AccKeywordId" name="keywords" data-placeholder="keywords" multiple="multiple" class="col-10">
+                                    @if (Model.filters.Keywords != null)
+                                    {
+                                        foreach (var list in Model.filters.Keywords)
+                                        {
+                                            <option value="@list" selected>@list</option>
+                                        }
+                                    }
+                                </select>
+                                <div class="input-group-append" style="margin-left:-15px;">
+                                    <button class="btn btn-secondary" type="button" onclick="getAccountResult()"><i class="fas fa-search"></i></button>
+                                </div>
+                                <input type="hidden" id="IsSearchId" value="@Model.filters.IsSearch" />
+
+                            </div>
+                            <span style="margin-left:25px;">
+                                <i>Exclude</i>
+
+                            </span>
+                            <br>
+                            <label class="switch" style="margin-left:20px;">
+                                <input type="checkbox" id="KeywordToggleId" value=false onchange="onchangeExclude('KeywordToggleId')">
+                                <div class="slider round"></div>
+                            </label>
+                            <br>
+                        </div>
+                        <div class="form-group col-12">
+
+                            <div id="accordion">
+                                <div class="accordion">
+                                    <div class="accordion-header" role="button" data-toggle="collapse" data-target="#panel-body-1" aria-expanded="true" style="margin-top:10px;">
+                                        <span>
+                                            <i>Employee</i>
+
+                                            <i class="fas fa-plus" style="float:right;"></i>
+                                        </span>
+
+                                    </div>
+                                    <div class="accordion-body collapse show" id="panel-body-1" data-parent="#accordion">
+                                       
+
+                                        <select id="AccEmployeesSizeId" name="AccountEmployeesSize" data-placeholder="Employee Size" multiple="multiple">
+
+                                            @if (Model.filters.EmployeeSize != null)
+                                            {
+                                                foreach (var list in Model.filters.EmployeeSize)
+                                                {
+                                                    <option value="@list" selected>@list</option>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                foreach (var list in Model.EmployeesSizeRange)
+                                                {
+
+                                                    if (list != Model.filters.EmployeeSize)
+                                                    {
+                                                        <option value="@list">@list</option>
+                                                    }
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="accordion">
+                                    <div class="accordion-header" role="button" data-toggle="collapse" data-target="#panel-company">
+                                        <span>
+                                            <i>Company</i>
+                                            <i class="fas fa-plus" style="float:right;"></i>
+                                        </span>
+                                    </div>
+                                    <div class="accordion-body collapse" id="panel-company" data-parent="#accordion">
+                                        <select id="AccCompanyNameId" multiple="multiple">
+
+                                            @if (Model.filters.CompanyName != null)
+                                            {
+                                                foreach (var list in Model.filters.CompanyName)
+                                                {
+                                                    <option value="@list" selected>@list</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="accordion">
+                                    <div class="accordion-header" role="button" data-toggle="collapse" data-target="#panel-ind">
+                                        <span>
+                                            <i>Industry</i>
+                                            <i class="fas fa-plus" style="float:right;"></i>
+                                        </span>
+                                    </div>
+                                    <div class="accordion-body collapse" id="panel-ind" data-parent="#accordion">
+                                        <span>
+                                            <i>Main Industry</i>
+
+                                        </span>
+                                        <select id="AccIndustryId" name="Industry" multiple="multiple">
+                                            @if (Model.filters.IndustryType != null)
+                                            {
+                                                foreach (var list in Model.filters.IndustryType)
+                                                {
+                                                    <option value="@list" selected>@list</option>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                foreach (var list in Model.IndustryList)
+                                                {
+                                                    <option value="@list">@list</option>
+
+                                                }
+                                            }
+
+                                        </select>
+                                        <span style="margin-left:15px;">
+                                            <i>Exclude Industry</i>
+
+                                        </span>
+                                        <br>
+
+                                        <label class="switch" style="margin-left:15px;">
+                                            <input type="checkbox" id="IndustryToggleId" value=false onchange="onchangeExclude('IndustryToggleId')">
+                                            <div class="slider round"></div>
+                                        </label>
+                                        <br>
+                                        <span>
+                                            <i>Sub-Industry</i>
+
+                                        </span>
+                                        <select id="AccSubIndustryId" name="AccountSubIndustry" multiple="multiple">
+
+                                            @if (Model.filters.SubIndustry != null)
+                                            {
+                                                foreach (var list in Model.filters.SubIndustry)
+                                                {
+                                                    <option value="@list" selected>@list</option>
+                                                }
+                                            }
+                                        </select>
+                                        <span style="margin-left:15px;">
+                                            <i>Exclude Sub-Industry</i>
+
+                                        </span>
+                                        <br>
+
+                                        <label class="switch" style="margin-left:15px;">
+                                            <input type="checkbox" id="SubIndustryToggleId" value=false onchange="onchangeExclude('SubIndustryToggleId')">
+                                            <div class="slider round"></div>
+                                        </label>
+                                        <br>
+                                        <span>
+                                            <i>SIC Code</i>
+
+                                        </span>
+
+                                        <select id="AccSicCodeId" name="AccountSicCode" multiple="multiple">
+
+                                            @if (Model.filters.SicCode != null)
+                                            {
+                                                foreach (var list in Model.filters.SicCode)
+                                                {
+                                                    <option value="@list" selected>@list</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="accordion">
+                                    <div class="accordion-header" role="button" data-toggle="collapse" data-target="#panel-loc">
+                                        <span>
+                                            <i>Location</i>
+                                            <i class="fas fa-plus" style="float:right;"></i>
+                                        </span>
+                                    </div>
+                                    <div class="accordion-body collapse" id="panel-loc" data-parent="#accordion">
+                                        <span>
+                                            <i>Country</i>
+
+                                        </span>
+                                        <select id="AccCountryId" name="AccountCountry" multiple="multiple">
+                                            @if (Model.filters.Country != null)
+                                            {
+                                                foreach (var list in Model.filters.Country)
+                                                {
+                                                    <option value="@list" selected>@list</option>
+                                                }
+                                            }
+                                            else
+                                            {
+
+                                                foreach (var list in Model.CountryList)
+                                                {
+                                                    <option value="@list">@list</option>
+                                                }
+                                            }
+                                        </select>
+
+                                        <span>
+                                            <i>State</i>
+
+                                        </span>
+                                        <select id="AccStateId" name="AccountState" multiple="multiple">
+                                            @if (Model.filters.State != null)
+                                            {
+                                                foreach (var list in Model.filters.State)
+                                                {
+                                                    <option value="@list" selected>@list</option>
+                                                }
+                                            }
+                                        </select>
+                                        <span>
+                                            <i>City</i>
+
+                                        </span>
+                                        <select id="AccCityId" name="AccountCity" multiple="multiple">
+                                            @if (Model.filters.City != null)
+                                            {
+                                                foreach (var list in Model.filters.City)
+                                                {
+                                                    <option value="@list" selected>@list</option>
+                                                }
+                                            }
+                                        </select>
+                                        <span>
+                                            <i>Zip Code</i>
+
+                                        </span>
+                                        <select id="AccZipCodeId" name="AccountZipCode" multiple="multiple">
+
+                                            @if (Model.filters.ZipCode != null)
+                                            {
+                                                foreach (var list in Model.filters.ZipCode)
+                                                {
+                                                    <option value="@list" selected>@list</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="accordion">
+                                    <div class="accordion-header" role="button" data-toggle="collapse" data-target="#panel-rev">
+                                        <span>
+                                            <i>Revenue</i>
+                                            <i class="fas fa-plus" style="float:right;"></i>
+                                        </span>
+                                    </div>
+                                    <div class="accordion-body collapse" id="panel-rev" data-parent="#accordion">
+                                        <select id="AccRevenueId" name="AccountRevenue" multiple="multiple">
+
+                                            @if (Model.filters.Revenue != null)
+                                            {
+                                                foreach (var list in Model.filters.Revenue)
+                                                {
+                                                    <option value="@list" selected>@list</option>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                foreach (var list in Model.RevenueRange)
+                                                {
+                                                    @*<option></option>*@
+                                                    if (list != Model.filters.Revenue)
+                                                    {
+                                                        <option value="@list">@list</option>
+                                                    }
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="accordion">
+                                    <div class="accordion-header" role="button" data-toggle="collapse" data-target="#panel-tech">
+                                        <span>
+                                            <i>Technology</i>
+                                            <i class="fas fa-plus" style="float:right;"></i>
+                                        </span>
+                                    </div>
+                                    <div class="accordion-body collapse" id="panel-tech" data-parent="#accordion">
+                                        <select id="AccTechnologyId" name="AccountTechnology" multiple="multiple">
+
+                                            @if (Model.filters.Technology != null)
+                                            {
+                                                foreach (var list in Model.filters.Technology)
+                                                {
+                                                    <option value="@list" selected>@list</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="accordion">
+                                    <div class="accordion-header" role="button" data-toggle="collapse" data-target="#panel-filter">
+                                        <span>
+                                            <i>Advance Filter</i>
+                                            <i class="fas fa-plus" style="float:right;"></i>
+                                        </span>
+                                    </div>
+                                    <div class="accordion-body collapse" id="panel-filter" data-parent="#accordion">
+                                        <span>
+                                            <i>Domain suppression</i>
+
+                                        </span>
+                                        <select id="AcDomainId" data-placeholder="Select List" multiple="multiple">
+                                            @if (Model.SuppressionDetails != null)
+                                            {
+                                                foreach (var item in Model.SuppressionDetails)
+                                                {
+                                                    <option value="@item.SuppListID" selected> @item.SuppListName</option>
+                                                }
+                                            }
+                                            @foreach (var item in Model.SuppListWithCount)
+                                            {
+                                                if (item.IsEmailSuppressionList == false)
+                                                {
+                                                    <option value="@item.SuppListID">@item.SuppListName</option>
+                                                }
+                                            }
+                                        </select>
+                                        <span>
+                                            <i>Exclude downloaded</i>
+                                        </span>
+                                        <div class="custom-checkbox custom-control">
+                                            <input type="checkbox" id="AcExcludeDownloadId">
+                                        </div>
+
+                                        <span>
+                                            <i>Linkedin URL</i>
+                                        </span>
+                                        <div class="custom-checkbox custom-control">
+                                            <input type="checkbox" id="Ahaslinkedin-URL">
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="">
+                                <button class="btn btn-primary col-2" style="float:left;display:block;margin-right:20px;" onclick="getAccountResult()"> <i class="fas fa-search"></i></button>
+                                <button class="btn btn-primary col-2" style="margin-right: 20px;" data-target="#save-search-account" data-toggle="modal"> <i class="fas fa-save"></i></button>
+                                <button class="btn btn-primary col-2" onclick="ClearAccountFilters()"><i class="fas fa-redo"></i></button>
+
+                            </div>
+                            <label for="side-menu-switch">
+                                @* <i class="fas fa-search"></i>*@
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-9 row" style="float:left;margin-top:-110px;">
+                        <div class="col-lg-12 col-md-12 col-12 col-sm-12">
+                            <div class="card-body">
+
+
+
+                                <div class="tab-content" id="myTabContent2">
+
+                                    <div class="tab-pane fade show active" id="home3" role="tabpanel" aria-labelledby="home-tab3">
+
+                                        <div class="selectgroup selectgroup-pills" style="float: left; width: 40%; margin-left: 250px; position: absolute;text-align:right;" id="Excludelist">
+
+                                        </div>
+
+                                        <div class="row" style="width:100%;margin-top:65px;" id="ContactsResult">
+
+                                            <div class="card-body">
+
+                                                <div class="table-responsive" width="65%">
+                                                    <table class="table table-striped" id="Contacts-Details">
+                                                        <tr>
+                                                            <th>
+                                                            </th>
+                                                            <th style="min-width:100px;">Company</th>
+                                                            <th style="min-width:150px;">Phone</th>
+                                                            <th style="min-width:200px;">Social</th>
+                                                            <th style="min-width:60px;">Location</th>
+                                                            <th style="min-width:100px;">Industry</th>
+
+                                                        </tr>
+                                                        @foreach (var item in Model.headers)
+                                                        {
+                                                            <tr>
+                                                                <td class="p-0 text-center">
+                                                                    <div class="custom-checkbox custom-control">
+                                                                        <img src="https://logo.clearbit.com/@item.CompanyURL" style="width:50px;border-radius:50%;">
+                                                                    </div>
+                                                                </td>
+
+                                                                <td class="align-middle">
+                                                                    <span style="font-size:13px;font-weight:bold;">@item.CompanyName</span>
+                                                                    <span style="font-size:11px;display:block;">@item.CompanyURL</span>
+                                                                </td>
+
+                                                                @*<td class="align-middle">
+                                                                        <span style="font-size:13px;">@item.CompanyName</span>
+                                                                        <span style="font-size:11px;display:block;">@item.CompanyURL</span>
+                                                                    </td>*@
+                                                                <td>
+
+                                                                    <span style="font-size:11px;display:block;"><i class="fas fa-fax" style="margin-right:10px;"></i>@item.Fax</span>
+                                                                    <span style="font-size:11px;display:block;"><i class="fas fa-phone" style="margin-right:10px;"></i>@item.Phone</span>
+
+                                                                </td>
+                                                                <td class="align-middle">
+                                                                    <div style="float:left; width:100%;position:relative;">
+                                                                        @if (!String.IsNullOrEmpty(item.CompanyLinkedin))
+                                                                        {
+                                                                            <a href="@item.CompanyLinkedin" target="_blank">
+                                                                                <i class="fab fa-linkedin" style="font-size: 14pt;"></i>
+                                                                            </a>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <a href="@item.CompanyLinkedin" target="_blank" style="color: gray; pointer-events: none">
+                                                                                <i class="fab fa-linkedin" style="font-size: 14pt;"></i>
+                                                                            </a>
+                                                                        }
+                                                                        @if (!String.IsNullOrEmpty(item.CompanyFacebook))
+                                                                        {
+                                                                            <a href="@item.CompanyFacebook" target="_blank">
+                                                                                <i class="fab fa-facebook" style="font-size:14pt;margin-left:10px;"></i>
+                                                                            </a>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <a href="@item.CompanyFacebook" target="_blank" style="color: gray; pointer-events: none">
+                                                                                <i class="fab fa-facebook" style="font-size:14pt;margin-left:10px;"></i>
+                                                                            </a>
+                                                                        }
+
+                                                                        @if (!String.IsNullOrEmpty(item.Companytwitter))
+                                                                        {
+                                                                            <a href="@item.Companytwitter" target="_blank">
+                                                                                <i class="fab fa-twitter" style="font-size:14pt;margin-left:10px;"></i>
+                                                                            </a>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <a href="@item.Companytwitter" target="_blank" style="color: gray; pointer-events: none ">
+                                                                                <i class="fab fa-twitter" style="font-size:14pt;margin-left:10px;"></i>
+                                                                            </a>
+                                                                        }
+
+                                                                        <a href="@item.CompanyURL" target="_blank">
+                                                                            <i class="fas fa-globe" style="font-size:14pt;margin-left:10px;"></i>
+                                                                        </a>
+
+
+
+
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <span style="font-size:13px;">@item.Country</span>
+                                                                    <span style="font-size:11px;display:block;">@item.State</span>
+
+                                                                </td>
+                                                                <td>
+                                                                    <span style="font-size: 13px; font-weight: bold;">@item.IndustryType</span>
+                                                                    <span style="font-size:11px;display:block;">@item.SubIndustry</span>
+                                                                </td>
+
+                                                            </tr>
+                                                        }
+
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                </section>
+            </div>
+
+            <!--- right side bar-->
+            @*<div class="nav-right visible-xs">
+                    <div class="button1" id="btn">
+                        <div class="bar top"></div>
+                        <div class="bar middle"></div>
+                        <div class="bar bottom"></div>
+                    </div>
+                </div>*@
+            <!-- nav-right -->
+            <!--<div class="sidebar">
+              <div class="closeBtn" id="closeBtn" style="margin:15px;width:20px;height:20px;" onclick="myFunction()">
+                <h4>X</h4>
+              </div>
+
+              <div style="margin-top:100px;padding-left:20px;">
+                <img src="../assets/img/web/user.png" style="float:right;margin-right:30px;"/>
+                <h3 style="color:#bfbfbf;">Hello</h3>
+                <h2>Jonathon!</h2>
+              </div>
+              <div style="margin-top:20px;padding-left:20px;">
+                <span>Plan - <h4>XYZ</h4></span>
+                <span>Available Credits - </span>
+              </div>
+              <div style="margin-top:100px;padding-left:20px;">
+                <img src="../assets/img/web/upgrade.png"/>
+              </div>
+              <div style="margin-top:20px;padding-left:20px;">
+                <span style="float:right;color:#FFA101;margin-right:40px;">View All ></span>
+                <h5>Notifications</h5>
+
+                <ul class="" style="list-style:none;margin-top:30px;">
+                  <li style="margin-left:-20px;width:300px;">
+                    <img src="../assets/img/web/exclamation.png" style="float:left;">
+                    <div style="float:left;margin-left:10px;height:100px;">
+                      <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                      <p>10,000 contacts updated to new list</p>
+                    </div>
+
+                  </li>
+                  <li style="margin-left:-20px;width:300px;">
+                    <img src="../assets/img/web/exclamation.png" style="float:left;">
+                    <div style="float:left;margin-left:10px;height:100px;">
+                      <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                      <p>10,000 contacts updated to new list</p>
+                    </div>
+
+                  </li>
+                  <li style="margin-left:-20px;width:300px;">
+                    <img src="../assets/img/web/exclamation.png" style="float:left;">
+                    <div style="float:left;margin-left:10px;height:100px;">
+                      <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                      <p>10,000 contacts updated to new list</p>
+                    </div>
+
+                  </li>
+                </ul>
+              </div>
+
+            </div>-->
+
+
+        </div>
+    </div>
+
+
+    <script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+
+    @*<script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.5.1.js"></script>*@
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/v/dt/dt-1.10.16/sl-1.2.5/datatables.min.js"></script>
+    <script type="text/javascript" charset="utf8" src="https://gyrocode.github.io/jquery-datatables-checkboxes/1.2.10/js/dataTables.checkboxes.min.js"></script>
+
+
+    <!-- Page Specific JS File -->
+    @*<script src="../assets/js/page/index-0.js"></script>*@
+    <!-- Page Specific JS File -->
+    @*<script src="../assets/js/page/components-table.js"></script>*@
+
+
+
+
+<script>
+
+
+        //const slimSub = new SlimSlect({
+        //    select: '#AccIndustryId'
+        //})
+    setTimeout(function () {
+
+
+        const slimSubIndustry = new SlimSelect({
+            select: '#AccSubIndustryId',
+            limit: 10,
+            placeholder: "Sub Industry",
+            closeOnSelect: false,
+            searchingText: 'Searching...', // Optional - Will show during ajax request
+            onChange: (info) => {
+                
+                if (info.length > 0)
+                    getAccountResult();
+                else
+                    location.reload();
+            }
+
+            })
+        const slimstate = new SlimSelect({
+    select: '#AccStateId',
+    limit: 10,
+    placeholder: "State",
+    closeOnSelect: false,
+    searchingText: 'Searching...',
+    onChange: (info) => {
+        
+        if (info.length > 0)
+            getAccountResult();
+        else
+            location.reload();
+    },
+})
+            const AccEmployeesSize=  new SlimSelect({
+                select: '#AccEmployeesSizeId',
+                limit: 10,
+                placeholder: "Employees Size",
+                closeOnSelect: false,
+                onChange: (info) => {
+                    
+                    if (info.length > 0)
+                        getAccountResult();
+                    else
+                        location.reload();
+                },
+            })
+
+
+
+            new SlimSelect({
+                select: '#AccIndustryId',
+                limit: 10,
+                placeholder: "Industry",
+                closeOnSelect: false,
+                onChange: (info) => {
+                  
+                    var Industry = $("#AccIndustryId").val();
+                    var values = GetValues_Depedancyandbindinddl("", "SubIndustry", Industry);
+                    let data = []
+                    for (let i = 0; i < values.length; i++) {
+                        data.push({ text: values[i] })
+                    }
+                    slimSubIndustry.setData(data)
+
+                    if (info.length > 0)
+                        getAccountResult();
+                    else
+                        location.reload();
+                }
+                
+            })
+            new SlimSelect({
+                select: '#AccCountryId',
+                limit: 10,
+                placeholder: "Country",
+                closeOnSelect: false,
+                onChange: (info) => {
+                    
+                    var Country = $("#AccCountryId").val();
+                    var values = GetValues_Depedancyandbindinddl("", "State", Country);
+                    let data = []
+                    for (let i = 0; i < values.length; i++) {
+                        data.push({ text: values[i] })
+                    }
+                    slimstate.setData(data)
+
+                    if (info.length > 0)
+                        getAccountResult();
+                    else
+                        location.reload();
+                }
+            })
+            new SlimSelect({
+                select: '#AccRevenueId',
+                limit: 10,
+                placeholder: "Revenue",
+                closeOnSelect: false,
+                onChange: (info) => {
+                    if (info.length > 0)
+                        getAccountResult();
+                    else
+                        location.reload();
+                }
+            })
+            new SlimSelect({
+                select: '#AcDomainId',
+                limit: 10,
+                placeholder: "Company URL",
+                closeOnSelect: false,
+                onChange: (info) => {
+                    if (info.length > 0)
+                        getAccountResult();
+                    else
+                        location.reload();
+                }
+            })
+
+
+
+              new SlimSelect({
+                  select: '#AccKeywordId',
+                  limit: 10,
+                  closeOnSelect: false,
+                  placeholder: "Keyword",
+                  searchingText: 'Searching...',
+                  onChange: (info) => {
+                      if (info.length > 0)
+                          getAccountResult();
+                      else
+                          location.reload();
+                  },
+                  ajax: function (search, callback) {
+                      var isValidLname = IsValidKeyword(search);
+                      if (isValidLname == false) {
+                          $("#keyworderr").removeAttr('hidden');
+                      }
+                      else {
+
+                          let data = []
+                          data.push({ text: search })
+                          callback(data)
+                      }
+  }
+              })
+
+
+
+
+           new SlimSelect({
+               select: '#AccCompanyNameId',
+               limit: 10,
+               closeOnSelect: false,
+               placeholder: "Company Name",
+               searchingText: 'Searching...',
+               onChange: (info) => {
+                   if (info.length > 0)
+                       getAccountResult();
+                   else
+                       location.reload();
+               },// Optional - Will show during ajax request
+            ajax: function (search, callback) {
+    // Check search value. If you dont like it callback(false) or callback('Message String')
+    if (search.length < 3) {
+      callback('Need 3 characters')
+      return
+    }
+
+    // Perform your own ajax request here
+                const params = {
+                    search: search,
+                    FieldType: "CompanyName"
+                }
+
+                    fetch('@Url.Action("BindSearchFilters", "UserSearch")', {
+  method: 'POST', // or 'PUT'
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify(params),
+}).then(function (response) {
+      return response.json()
+    })
+                        .then(function (json) {
+                    var jsondata = JSON.parse(json);
+      let data = []
+      for (let i = 0; i < jsondata.length; i++) {
+        data.push({text: jsondata[i]})
+      }
+
+      // Upon successful fetch send data to callback function.
+      // Be sure to send data back in the proper format.
+      // Refer to the method setData for examples of proper format.
+      callback(data)
+    })
+    .catch(function(error) {
+      // If any erros happened send false back through the callback
+      callback(false)
+    })
+  }
+           })
+
+
+
+
+
+
+
+
+          
+
+new SlimSelect({
+    select: '#AccSicCodeId',
+    limit: 10,
+    placeholder: "SIC Code",
+    closeOnSelect: false,
+    searchingText: 'Searching...',
+    onChange: (info) => {
+        if (info.length > 0)
+            getAccountResult();
+        else
+            location.reload();
+    },
+    // Optional - Will show during ajax request
+            ajax: function (search, callback) {
+    // Check search value. If you dont like it callback(false) or callback('Message String')
+    if (search.length < 3) {
+      callback('Need 3 characters')
+      return
+    }
+
+    // Perform your own ajax request here
+                const params = {
+                    search: search,
+                    FieldType: "SicCode"
+                }
+
+                    fetch('@Url.Action("BindSearchFilters", "UserSearch")', {
+  method: 'POST', // or 'PUT'
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify(params),
+}).then(function (response) {
+      return response.json()
+    })
+                        .then(function (json) {
+                    var jsondata = JSON.parse(json);
+      let data = []
+      for (let i = 0; i < jsondata.length; i++) {
+        data.push({text: jsondata[i]})
+      }
+
+      // Upon successful fetch send data to callback function.
+      // Be sure to send data back in the proper format.
+      // Refer to the method setData for examples of proper format.
+      callback(data)
+    })
+    .catch(function(error) {
+      // If any erros happened send false back through the callback
+      callback(false)
+    })
+  }
+})
+
+
+
+
+
+
+
+
+            new SlimSelect({
+                select: '#AccCityId',
+                closeOnSelect: false,
+                limit: 10,
+                placeholder: "City",
+                searchingText: 'Searching...',
+                onChange: (info) => {
+                    if (info.length > 0)
+                        getAccountResult();
+                    else
+                        location.reload();
+                },// Optional - Will show during ajax request
+            ajax: function (search, callback) {
+    // Check search value. If you dont like it callback(false) or callback('Message String')
+    if (search.length < 3) {
+      callback('Need 3 characters')
+      return
+    }
+
+                var State = $("#AccStateId").val();
+    // Perform your own ajax request here
+                const params = {
+                    search: search,
+                    FieldType: "City",
+
+                    DepedentValue:State
+                }
+
+                    fetch('@Url.Action("BindSearchFiltersDepedent", "UserSearch")', {
+  method: 'POST', // or 'PUT'
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify(params),
+}).then(function (response) {
+      return response.json()
+    })
+                        .then(function (json) {
+                    var jsondata = JSON.parse(json);
+      let data = []
+      for (let i = 0; i < jsondata.length; i++) {
+        data.push({text: jsondata[i]})
+      }
+
+      // Upon successful fetch send data to callback function.
+      // Be sure to send data back in the proper format.
+      // Refer to the method setData for examples of proper format.
+      callback(data)
+    })
+    .catch(function(error) {
+      // If any erros happened send false back through the callback
+      callback(false)
+    })
+  }
+            })
+
+
+
+
+
+             new SlimSelect({
+                 select: '#AccZipCodeId',
+                 closeOnSelect: false,
+                 limit: 10,
+                 placeholder: "Zip Code",
+                 searchingText: 'Searching...',
+                 onChange: (info) => {
+                     if (info.length > 0)
+                         getAccountResult();
+                     else
+                         location.reload();
+                 },// Optional - Will show during ajax request
+            ajax: function (search, callback) {
+    // Check search value. If you dont like it callback(false) or callback('Message String')
+    if (search.length < 3) {
+      callback('Need 3 characters')
+      return
+    }
+
+                var City = $("#AccCityId").val();
+    // Perform your own ajax request here
+                const params = {
+                    search: search,
+                    FieldType: "ZipCode",
+
+                    DepedentValue:City
+                }
+
+
+                    fetch('@Url.Action("BindSearchFiltersDepedent", "UserSearch")', {
+  method: 'POST', // or 'PUT'
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify(params),
+}).then(function (response) {
+      return response.json()
+    })
+                        .then(function (json) {
+                    var jsondata = JSON.parse(json);
+      let data = []
+      for (let i = 0; i < jsondata.length; i++) {
+        data.push({text: jsondata[i]})
+      }
+
+      // Upon successful fetch send data to callback function.
+      // Be sure to send data back in the proper format.
+      // Refer to the method setData for examples of proper format.
+      callback(data)
+    })
+    .catch(function(error) {
+      // If any erros happened send false back through the callback
+      callback(false)
+    })
+  }
+})
+
+
+
+             new SlimSelect({
+                 select: '#AccTechnologyId',
+                 closeOnSelect: false,
+                 limit: 10,
+                 placeholder: "Technology",
+                 searchingText: 'Searching...',
+                 onChange: (info) => {
+                     //$(".Technologydisp").remove();
+                     //$.each(info, function (key, item) {
+                     //    DisplayValue(item.value, 'Technologydisp');
+                     //});
+                     if (info.length > 0)
+                         getAccountResult();
+                     else
+                         location.reload();
+                 },// Optional - Will show during ajax request
+            ajax: function (search, callback) {
+    // Check search value. If you dont like it callback(false) or callback('Message String')
+    if (search.length < 3) {
+      callback('Need 3 characters')
+      return
+    }
+
+    // Perform your own ajax request here
+                const params = {
+                    search: search,
+                    FieldType: "Technology"
+                }
+
+                    fetch('@Url.Action("BindSearchFilters", "UserSearch")', {
+  method: 'POST', // or 'PUT'
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify(params),
+}).then(function (response) {
+      return response.json()
+    })
+                        .then(function (json) {
+                    var jsondata = JSON.parse(json);
+      let data = []
+      for (let i = 0; i < jsondata.length; i++) {
+        data.push({text: jsondata[i]})
+      }
+
+      // Upon successful fetch send data to callback function.
+      // Be sure to send data back in the proper format.
+      // Refer to the method setData for examples of proper format.
+      callback(data)
+    })
+    .catch(function(error) {
+      // If any erros happened send false back through the callback
+      callback(false)
+    })
+  }
+})
+
+
+        }, 300)
+
+
+        function IsValidKeyword(Name) {
+            var re = new RegExp("^[a-zA-Z]{0,50}$");
+            if (re.test(Name)) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+
+</script>
+    <script src="~/assets/js/slimselect.min.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--<!--Contact show all information-->
+<!--<div id="account-show-record" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">-->
+<!--modal content-->
+<!--<div class="modal-content">
+    <div class="modal-header">
+        <button type="button"-->
+@*onclick="ContactsClose()"*@
+<!--class="close" data-dismiss="modal">&times;</button>
+    <h3 class="modal-title">
+        User Information
+    </h3>
+</div>
+<div class="modal-body all-pad-0">
+    <div class="modal-size">
+
+        <table id="Contacts-Details" class="table">
+
+            <tbody>
+
+                <tr>
+                    <th>
+                        Company Name
+                    </th>
+                    <td id="UACmpNameId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Country
+                    </th>
+                    <td id="UACountryId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Company URL
+                    </th>
+                    <td id="UAcmpUrlId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Address
+                    </th>
+                    <td id="UAAddressId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        City
+                    </th>
+                    <td id="UACityId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Phone
+                    </th>
+                    <td id="UAPhoneId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Fax
+                    </th>
+                    <td id="UAFaxId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Zip Code
+                    </th>
+                    <td id="UAZipCodeId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        State
+                    </th>
+                    <td id="UAStateId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Employee Size
+                    </th>
+                    <td id="UAEmpSizeId"> </td>
+                </tr>
+                <tr>
+
+                    <th>
+                        Timezone
+                    </th>
+                    <td id="UATimezoneId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Sub Industry
+                    </th>
+                    <td id="UASubIndustryId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Industry Type
+                    </th>
+                    <td id="UAIndustryId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Company Linkedin
+                    </th>
+                    <td id="UACmpLinkedInId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Company Facebook
+                    </th>
+                    <td id="UACmpfbId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Company Twitter
+                    </th>
+                    <td id="UACmpTwitterId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        SIC Code
+                    </th>
+                    <td id="UASiccodeId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        Revenue
+                    </th>
+                    <td id="UARevenueId"></td>
+                </tr>
+                <tr>
+                    <th>
+                        About
+                    </th>
+                    <td id="UaAboutId"></td>
+                </tr>-->
+@*<tr>
+        <th >
+            Extension
+        </th>
+        <td id="UAExtensionId"></td>
+    </tr>*@
+<!--<tr>
+                        <th>
+                            Region Code
+                        </th>
+                        <td id="UARegionCodeId"></td>
+                    </tr>
+                    <tr>
+                        <th>
+                            Technology
+                        </th>
+                        <td id="UAtechnologyId"></td>
+                    </tr>
+                    <tr>
+                        <th>
+                            Keywords
+                        </th>
+                        <td id="UAKeywordId"></td>
+                    </tr>
+                    <tr>
+                        <th>
+                            EmployeeSize Range
+                        </th>
+                        <td id="UAEmpRangeId"></td>
+                    </tr>
+                    <tr>
+                        <th>
+                            Revenue Range
+                        </th>
+                        <td id="UARevenueRangeId"></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>-->
+<!--modal content-->
+<!--</div>
+</div>-->
+<!--Contact show all information-->
+<!--default Edit column Modal Start-->
+<!--<div id="edit-column" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header all-pad-10">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="text-left font-bold">Edit Column</h4>
+            </div>
+            <div class="modal-body">
+                <div class="fixedViewAll" data-mcs-theme="minimal-dark">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-fname" value="" checked />First Name
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-lname" value="" checked />Last Name
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-title" value="" checked />Title
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-email" value="" checked />Email
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-dphone" value="" />Direct Phone
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-elinkedin" value="" />Employee Linkedin
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-dept" value="" />Department
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-efacebook" value="" />Employee Facebook
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-etwitter" value="" />Employee twitter
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-cname" value="" checked />Company Name
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-country" value="" checked />Country
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-curl" value="" checked />Company URL
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-address" value="" />Address
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-city" value="" />City
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-phone" value="" checked />Phone
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-fax" value="" />Fax
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-zcode" value="" />Zip Code
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-state" value="" checked />State
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-esize" value="" checked />Employee Size
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-tzone" value="" />Timezone
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-sindustype" value="" />Sub Industry
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-industype" value="" checked />Industry Type
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-clinkedin" value="" />Company Linkedin
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-cfacebook" value="" />Company Facebook
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-ctwitter" value="" />Company Twitter
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-scode" value="" />SIC Code
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-revenue" value="" />Revenue
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-about" value="" />About
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-extension" value="" />Extension
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-rcode" value="" />Region Code
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-tech" value="" />Technology
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-keywords" value="" />Keywords
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>-->
+@*<div class="modal-footer">
+        <button class="btn btn-primary">Submit</button>
+    </div>*@
+<!--</div>
+    </div>
+</div>-->
+<!--default Edit column list Modal End-->
+<!--default Edit column Modal Start-->
+<!--<div id="accountedit-column" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header all-pad-10">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="text-left font-bold">Edit Column</h4>
+            </div>
+            <div class="modal-body">
+                <div class="fixedViewAll" data-mcs-theme="minimal-dark">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-cname" value="" checked />Company Name
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-country" value="" checked />Country
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-curl" value="" checked />Company URL
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-address" value="" />Address
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-city" value="" />City
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-phone" value="" checked />Phone
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-fax" value="" />Fax
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-zcode" value="" />Zip Code
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-state" value="" checked />State
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-esize" value="" checked />Employee Size
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-tzone" value="" />Timezone
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-sindustype" value="" />Sub Industry
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-industype" value="" checked />Industry Type
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-clinkedin" value="" checked />Company Linkedin
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-cfacebook" value="" />Company Facebook
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-ctwitter" value="" />Company Twitter
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-scode" value="" />SIC Code
+                                </label>
+                            </div>
+                            <div class="checkbox disabled">
+                                <label class="font-bold">
+                                    <input disabled type="checkbox" class="m-revenue" value="" checked />Revenue
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-about" value="" />About
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-extension" value="" />Extension
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-rcode" value="" />Region Code
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-tech" value="" />Technology
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label class="font-bold">
+                                    <input type="checkbox" class="m-keywords" value="" />Keywords
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>-->
+@*<div class="modal-footer">
+        <button class="btn btn-primary">Submit</button>
+    </div>*@
+<!--</div>
+    </div>
+</div>-->
+<!--default Edit column list Modal End-->
+<!--Download list Modal Start-->
+<!--<div id="download-list" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header all-pad-10">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="text-left font-bold">Download List</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Move to My List</label>
+                    <select class="form-control mylistMove">
+                        <option selected>Select an option</option>
+                        <option>New List</option>
+                        <option>Ecommerce</option>
+                        <option>CEO</option>
+                    </select>
+                </div>
+                <div class="form-group d-hide" id="mylistCreate">
+                    <label>New List</label>
+                    <input type="text" class="form-control" placeholder="New List" />
+                </div>
+
+                <button type="button" class="btn btn-primary btn-rounded">Move</button>
+                <button type="button" class="btn btn-primary btn-rounded">Download</button>
+            </div>
+
+        </div>
+    </div>
+</div>-->
+<!--Download list Modal End-->
+<!--My list Modal Start-->
+<div id="act-my-list" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header all-pad-10">
+                <h4 class="text-left font-bold">My List</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>My List</label>
+                    <select class="form-control ANewListmy bottom-mar-5" id="AccountListId">
+                        <option selected>Select an option</option>
+                        <option>New List</option>
+                        @foreach (var list in Model.UserLists)
+                        {
+                            if (list.IsLeadList == false)
+                            {
+                                <option value="@list.ListId">@list.ListName</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="form-group" id="AmyListName" hidden>
+                    <label>New List</label>
+                    <input type="text" class="form-control" placeholder="New List" id="AListNameId" maxlength="10" />
+                    <div id="ErrListname" hidden>
+                        <p class="text-danger bottom-mar-5 small font-bold">
+                            * Enter valid list name
+                        </p>
+                    </div>
+                </div>
+                @*<button type="button" class="btn btn-primary btn-rounded" data-dismiss="modal">Close</button>*@
+                <button class="btn btn-primary btn-rounded" onclick="InsertAccountBulk()">Add</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!--My list Modal End-->
+<!--create new list Modal Start-->
+@*<div id="create-newLeadlist" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header all-pad-10">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="text-left font-bold">New List</h4>
+                </div>
+                <div class="modal-body">
+                    <label>Name</label>
+                    <input type="text" id="CListNameId" class="form-control input-sm" />
+                </div>
+                <div class="modal-footer all-pad-10">
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="SaveLeadList()">Save</button>
+                </div>
+
+            </div>
+        </div>
+    </div>*@
+@*<div id="create-Companylist" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header all-pad-10">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="text-left font-bold">New List</h4>
+                </div>
+                <div class="modal-body">
+                    <label>Name</label>
+                    <input type="text" id="AListNameId" class="form-control input-sm" />
+                </div>
+                <div class="modal-footer all-pad-10">
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="SaveCompanyList()">Save</button>
+                </div>
+
+            </div>
+        </div>
+    </div>*@
+
+<!--create new list Modal End-->
+<!--Contacts Save Search Modal Start-->
+<div id="save-search-contact" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header all-pad-10">
+                <h4 class="text-left font-bold">Save Search</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Name</label>
+                    @*<p id="ErrKeySpanId" class="text-danger bottom-mar-5 small font-bold" hidden>* Enter valid keyword </p>*@
+                    <input type="text" class="form-control input-sm" id="SaveContactSearchId" />
+                </div>
+                @*<button type="button" class="btn btn-primary btn-rounded" data-dismiss="modal">Close</button>*@
+                <button type="button" class="btn btn-primary btn-rounded" onclick="SaveContactSearch()">Save</button>
+            </div>
+            @*<div class="modal-footer all-pad-10">
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="SaveContactSearch()">Save</button>
+                </div>*@
+        </div>
+    </div>
+</div>
+@*<div class="modal-content">
+        <div class="modal-header">
+        <h5 class="modal-title">Add to List</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+            </button>
+            </div>
+        <div class="modal-body">
+        <div class="form-group"><label>My List</label>
+            <select class="form-control">
+            <option>Option 1</option>
+            <option>Option 2</option>
+            <option>Option 3</option>
+                </select>
+            </div>
+        <div class="form-group"><label>New List</label>
+            <input type="text" class="form-control"> </div>
+        </div>
+        <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-shadow" id="">Add !</button></div>
+    </div>*@
+<!--Contacts Save Search Modal End-->
+<!--Accounts Save Search Modal Start-->
+<div id="save-search-account" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header all-pad-10">
+                <h4 class="text-left font-bold">Save Search</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="form-control input-sm" minlength="1" maxlength="20" id="SaveAccountSearchId" />
+                    <div id="ErrSearchname" hidden>
+                        <p class="text-danger bottom-mar-5 small font-bold">
+                            * Enter valid search name
+                        </p>
+                    </div>
+                </div>
+                @*<button type="button" class="btn btn-primary btn-rounded" data-dismiss="modal">Close</button>*@
+                <button type="button" class="btn btn-primary btn-rounded" onclick="SaveAccountSearch()">Save</button>
+            </div>
+            @*<div class="modal-footer all-pad-10">
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="SaveAccountSearch()">Save</button>
+                </div>*@
+        </div>
+    </div>
+</div>
+<!--Accounts Save Search Modal End-->
+<!--multiselect plugins-->
+@*<link href="~/Content/plugins/chosen_multiselect/chosen.css" rel="stylesheet" />
+    <script src="~/Content/plugins/chosen_multiselect/chosen.jquery.js"></script>*@
+<!--multiselect plugins-->
+<!--kendoTooltip plugins-->
+@*<link href="~/Content/plugins/tooltip/common.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/rtl.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/silver.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/mobile.all.min.css" rel="stylesheet" />
+    <script src="~/Content/plugins/tooltip/all.min.js"></script>*@
+<!--kendoTooltip plugins-->
+<!--start sweet alert plugins-->
+<!--end sweet alert plugins-->
+<!--bootstrap toggle master*/-->
+@*<link href="~/Content/plugins/bootstrap-toggle-master/bootstrap-toggle.min.css" rel="stylesheet" />
+    <script src="~/Content/plugins/bootstrap-toggle-master/bootstrap-toggle.min.js"></script>*@
+<!--bootstrap toggle master*/-->
+<!--Custom SlimScroll-->
+@*<link href="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.css" rel="stylesheet" />
+    <script src="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.concat.min.js"></script>*@
+<!--Custom SlimScroll-->
+@*<script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.5.1.js"></script>*@
+<script type="text/javascript">
+    //chosen start here multiselect plugins
+    //var config = {
+    //    '.chosen-select': { max_selected_options: 10 },
+    //    '.chosen-select-deselect': { allow_single_deselect: true },
+    //    '.chosen-select-no-single': { disable_search_threshold: 10 },
+    //    '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+    //    '.chosen-select-width': { width: "95%" }
+    //}
+    //for (var selector in config) {
+    //    $(selector).chosen(config[selector]);
+    //}
+
+    /*chosen end here  multiselect plugins*/
+
+    $(window).on("load", function () {
+
+        //$(".fixedViewAll").mCustomScrollbar({
+        //    axis: "y"
+        //});
+        var IsSearchId = $("#IsSearchId").val();
+        if (IsSearchId == "true") {
+            getAccountResult();
+        }
+
+    });
+    jQuery(function ($) {
+        $(document).ajaxSend(function () {
+            $("#overlay").fadeIn(300);
+        });
+    });
+    jQuery(function ($) {
+        $(document).ajaxComplete(function () {
+            $("#overlay").fadeOut(300);
+        });
+    });
+
+    /*start data display tooltip kendoTooltip plugins*/
+    //$("#nwact-search-result").kendoTooltip({
+    //    filter: "td ul.tableList li",
+    //    show: function (e) {
+    //        if (this.content.text() != "") {
+    //            $('[role="tooltip"]').css("visibility", "visible");
+    //        }
+    //    },
+    //    hide: function () {
+    //        $('[role="tooltip"]').css("visibility", "hidden");
+    //    },
+    //    content: function (e) {
+    //        var element = e.target[0];
+    //        if (element.offsetWidth < element.scrollWidth) {
+    //            return e.target.text();
+    //        } else {
+    //            return "";
+    //        }
+    //    }
+    //});
+    /*end data display tooltip kendoTooltip plugins*/
+
+    /*datatables start here*/
+    //$(document).ready(function () {
+    //    var vall = $("#IsAccountId").val();
+    //    if (vall == 'true') {
+    //        $("#tab1-contacts").removeClass("in active");
+    //        $("#tab2-accounts").addClass("in active");
+    //    }
+    //    $('#nwact-search-result').DataTable
+    //        ({
+    //            "paging": false,
+    //            "info": false,
+    //            "filter": true, // this is for disable filter (search box)
+    //            "orderMulti": false,
+    //            "searching": false,
+    //            "scrollX": true, //true
+    //            "scrollY": 'calc(100vh - 150px)',//true
+    //            "bSort": false
+    //        });
+    //});
+    /*datatables end here*/
+
+    $(function () {
+        $(".CNewList").on("change", function () {
+            var type = $('.CNewList').find("option:selected").val();
+            var msg = "New List";
+            if (type == msg) {
+                // $("#CListNameId").prop("hidden", false);
+                $("#CListNameId").removeAttr('style');
+            }
+            else {
+                $("#CListNameId").css("display", "none");
+            }
+        });
+    });
+
+    $(function () {
+        $(".ANewList").on("change", function () {
+            var type = $('.ANewList').find("option:selected").val();
+            var msg = "New List";
+            if (type == msg) {
+                //$("#AListNameId").prop("hidden", false);
+                $("#AListNameId").removeAttr('style');
+            }
+            else {
+                $("#AListNameId").css("display", "none");
+            }
+        });
+    });
+
+
+    $(function () {
+        $(".mylistMove").on("change", function () {
+            var type = $('.mylistMove').find("option:selected").val();
+            var msg = "New List";
+            if (type == msg) {
+                $("#mylistCreate").removeClass('d-hide');
+            }
+            else {
+                $("#mylistCreate").addClass('d-hide');
+            }
+
+        });
+    });
+
+    $(function () {
+        $(".ANewListmy").on("change", function () {
+            var type = $('.ANewListmy').find("option:selected").val();
+            var msg = "New List";
+            if (type == msg) {
+                $("#AmyListName").removeAttr('hidden');
+            }
+            else {
+                $("#AmyListName").attr('hidden', true);
+            }
+
+        });
+    });
+
+</script>
+<script>
+
+    $(document).ready(function () {
+
+        $("#table-responsive").niceScroll({ scrollspeed: 10, cursorcolor: "grey", });
+
+        /*display messages on click textbox Contacts*/
+        $('.ValTitle, #TitleId_chosen').click(function () {
+            $('#cntTitle').removeClass('v-hide');
+        });
+        $('.ValTitle, #TitleId_chosen').blur(function () {
+            $('#cntTitle').addClass('v-hide');
+        });
+
+        $('.ValCompanyName, #CompanyNameId_chosen').click(function () {
+            $('#cntCname').removeClass('v-hide');
+        });
+        $('.ValCompanyName, #CompanyNameId_chosen').blur(function () {
+            $('#cntCname').addClass('v-hide');
+        });
+
+        $('.ValEmployeesSize, #EmployeesSizeId_chosen').click(function () {
+            $('#cntEmpsize').removeClass('v-hide');
+        });
+        $('.ValEmployeesSize, #EmployeesSizeId_chosen').blur(function () {
+            $('#cntEmpsize').addClass('v-hide');
+        });
+
+        $('.ValEmployeesDepartment, #EmployeesDepartmentId_chosen').click(function () {
+            $('#cntEdept').removeClass('v-hide');
+        });
+        $('.ValEmployeesDepartment, #EmployeesDepartmentId_chosen').blur(function () {
+            $('#cntEdept').addClass('v-hide');
+        });
+
+        $('.ValPer, #PerCompanyId_chosen').click(function () {
+            $('#cntCmp').removeClass('v-hide');
+        });
+        $('.ValPer, #PerCompanyId_chosen').blur(function () {
+            $('#cntCmp').addClass('v-hide');
+        });
+
+        $('.ValIndustry, #IndustryId_chosen').click(function () {
+            $('#cntIndstry').removeClass('v-hide');
+        });
+        $('.ValIndustry, #IndustryId_chosen').blur(function () {
+            $('#cntIndstry').addClass('v-hide');
+        });
+
+        $('.ValSubIndustry, #SubIndustryId_chosen').click(function () {
+            $('#cntSindustry').removeClass('v-hide');
+        });
+        $('.ValSubIndustry, #SubIndustryId_chosen').blur(function () {
+            $('#cntSindustry').addClass('v-hide');
+        });
+
+        $('.ValCountry, #CountryId_chosen').click(function () {
+            $('#cntCntry').removeClass('v-hide');
+        });
+        $('.ValCountry, #CountryId_chosen').blur(function () {
+            $('#cntCntry').addClass('v-hide');
+        });
+
+        $('.ValState, #StateId_chosen').click(function () {
+            $('#cntState').removeClass('v-hide');
+        });
+        $('.ValState, #StateId_chosen').blur(function () {
+            $('#cntState').addClass('v-hide');
+        });
+
+        $('.ValCity, #CityId_chosen').click(function () {
+            $('#cntCty').removeClass('v-hide');
+        });
+        $('.ValCity, #CityId_chosen').blur(function () {
+            $('#cntCty').addClass('v-hide');
+        });
+
+        $('.ValZipCode, #ZipCodeId_chosen').click(function () {
+            $('#cntZcode').removeClass('v-hide');
+        });
+        $('.ValZipCode, #ZipCodeId_chosen').blur(function () {
+            $('#cntZcode').addClass('v-hide');
+        });
+
+        $('.ValRevenue, #RevenueId_chosen').click(function () {
+            $('#cntRevne').removeClass('v-hide');
+        });
+        $('.ValRevenue, #RevenueId_chosen').blur(function () {
+            $('#cntRevne').addClass('v-hide');
+        });
+
+        $('.ValSicCode, #SicCodeId_chosen').click(function () {
+            $('#cntScode').removeClass('v-hide');
+        });
+        $('.ValSicCode, #SicCodeId_chosen').blur(function () {
+            $('#cntScode').addClass('v-hide');
+        });
+        /*display messages on click textbox Contacts*/
+
+
+        /*display messages on click textbox Accounts*/
+
+        $('.ValCompanyName, #AccCompanyNameId_chosen').click(function () {
+            $('#acntCname').removeClass('v-hide');
+        });
+        $('.ValCompanyName, #AccCompanyNameId_chosen').blur(function () {
+            $('#acntCname').addClass('v-hide');
+        });
+
+        $('.ValEmployeesSize, #AccEmployeesSizeId_chosen').click(function () {
+            $('#acntEsize').removeClass('v-hide');
+        });
+        $('.ValEmployeesSize, #AccEmployeesSizeId_chosen').blur(function () {
+            $('#acntEsize').addClass('v-hide');
+        });
+
+        $('.ValAccountIndustry, #AccIndustryId_chosen').click(function () {
+            $('#acntIndstry').removeClass('v-hide');
+        });
+        $('.ValAccountIndustry, #AccIndustryId_chosen').blur(function () {
+            $('#acntIndstry').addClass('v-hide');
+        });
+
+        $('.ValAccountSubIndustry, #AccSubIndustryId_chosen').click(function () {
+            $('#acntSindustry').removeClass('v-hide');
+        });
+        $('.ValAccountSubIndustry, #AccSubIndustryId_chosen').blur(function () {
+            $('#acntSindustry').addClass('v-hide');
+        });
+
+        $('.ValCountry, #AccCountryId_chosen').click(function () {
+            $('#acntCntry').removeClass('v-hide');
+        });
+        $('.ValCountry, #AccCountryId_chosen').blur(function () {
+            $('#acntCntry').addClass('v-hide');
+        });
+
+        $('.ValAccountState, #AccStateId_chosen').click(function () {
+            $('#acntState').removeClass('v-hide');
+        });
+        $('.ValAccountState, #AccStateId_chosen').blur(function () {
+            $('#acntState').addClass('v-hide');
+        });
+
+        $('.ValAccountCity, #AccCityId_chosen').click(function () {
+            $('#acntCity').removeClass('v-hide');
+        });
+        $('.ValAccountCity, #AccCityId_chosen').blur(function () {
+            $('#acntCity').addClass('v-hide');
+        });
+
+        $('.ValAccountZipCode, #AccZipCodeId_chosen').click(function () {
+            $('#acntZcode').removeClass('v-hide');
+        });
+        $('.ValAccountZipCode, #AccZipCodeId_chosen').blur(function () {
+            $('#acntZcode').addClass('v-hide');
+        });
+
+        $('.ValAccountRevenue, #AccRevenueId_chosen').click(function () {
+            $('#acntRevne').removeClass('v-hide');
+        });
+        $('.ValAccountRevenue, #AccRevenueId_chosen').blur(function () {
+            $('#acntRevne').addClass('v-hide');
+        });
+
+        $('.ValAccountSicCode, #AccSicCodeId_chosen').click(function () {
+            $('#acntScode').removeClass('v-hide');
+        });
+        $('.ValAccountSicCode, #AccSicCodeId_chosen').blur(function () {
+            $('#acntScode').addClass('v-hide');
+        });
+        /*display messages on click textbox Accounts*/
+
+
+
+        /*click on industry bind sub industry*/
+
+        $("#ind-nonclass").click(function () {
+            var nonclass = $("#ind-nonclass").is(':checked');
+            if (nonclass == true) {
+                $("#ind-sub-nonclassest").prop('checked', true);
+            }
+            else {
+                $("#ind-sub-nonclassest").prop('checked', false);
+            }
+        });
+
+        /*accounts refresh all buttons start here*/
+        $("#act-hd-keywords").click(function () {
+            $(".clrkeywords").click();
+            //$("#AccKeywordId").val('').trigger('chosen:updated');
+            $('#AccKeyToggleId').prop('checked', false).change();
+
+        });
+
+        $("#act-hd-employee").click(function () {
+            $(".clrEmployee").click();
+
+            //$("#AccEmployeesSizeId").val('').trigger('chosen:updated');
+        });
+
+        $("#act-hd-company").click(function () {
+            $(".clrCompany").click();
+
+            //$("#AccCompanyNameId").val('').trigger('chosen:updated');
+        });
+        $("#act-hd-industry").click(function () {
+           // $("#AccIndustryId").chosen().val('').text('').trigger('chosen:updated');
+            //$("#AccSubIndustryId").chosen().val('').text('').trigger('chosen:updated');
+
+            $(".clrIndustry").click();
+            $(".clrSub").click();
+            $(".clrSic").click();
+
+            //$("#AccIndustryId").val('').trigger('chosen:updated');
+            //$("#AccSubIndustryId").val('').trigger('chosen:updated');
+            //$("#AccSicCodeId").chosen().val('').trigger('chosen:updated');
+
+            $('#AccIndustryToggleId').prop('checked', false).change();
+            $('#AccSubIndustryToggleId').prop('checked', false).change();
+        });
+        $("#act-hd-location").click(function () {
+            //$("#AccCountryId").chosen().val('').trigger('chosen:updated');
+            //$("#AccStateId").chosen().val('').trigger('chosen:updated');
+            //$("#AccCityId").chosen().val('').trigger('chosen:updated');
+             $(".clrCountry").click();
+            $(".clrState").click();
+            $(".clrCity").click();
+            $(".clrZipcode").click();
+            //$("#AccZipCodeId").val('').trigger('chosen:updated');
+
+        });
+        $("#act-hd-revenue").click(function () {
+            //$("#AccRevenueId").chosen().val('').trigger('chosen:updated');
+             $(".clrRevenue").click();
+        });
+        $("#act-hd-technology").click(function () {
+            $(".clrTechnology").click();
+            //$("#AccTechnologyId").val('').trigger('chosen:updated');
+        });
+
+        $("#act-hd-suppressionlst").click(function () {
+            $(".clrSelect").click();
+            //$("#AcDomainId").val('').trigger('chosen:updated');
+        });
+
+        /*accounts refresh all buttons end here*/
+
+
+
+
+    });
+
+    //$(".search-field").on('keyup', 'input', function (e) {
+    //    if (e.keyCode == 13) {
+    //        var text = $(this).val().trim();
+    //        var searchVal = text;
+    //        var regex = /^[a-zA-Z0-9-,&.'\/ ]+$/;
+    //        if (regex.test(text) == true) {
+    //            var value = $(this).attr('value');
+    //            if (value.includes("Account")) {
+    //                var AccFieldType = value.substring(7);
+    //                GetAccountValues(searchVal, AccFieldType);
+    //            }
+    //            else {
+    //                GetValues(text, value);
+    //            }
+    //        }
+    //    }
+    //});
+        $(".search-field").on('keyup', 'input', function (e) {
+        if (e.keyCode == 13) {
+            var text = $(this).val().trim();
+            var searchVal = text;
+            var regex = /^[a-zA-Z0-9-$,&.'\/ ]+$/;
+            if (regex.test(text) == true) {
+                var value = $(this).attr('value');
+
+                if (value.includes("Account")) {
+                    var AccFieldType = value.substring(7);
+                  //  GetAccountValues(searchVal, AccFieldType);
+                      if (AccFieldType == "SubIndustry"||AccFieldType=="State"||AccFieldType=="City"||AccFieldType=="ZipCode")
+                {
+                    if (AccFieldType == "SubIndustry")
+                    {
+                        var Industry = $("#AccIndustryId").val();
+
+                        GetValues_Depedancy(text, AccFieldType, Industry);
+
+
+                    }
+                     if (AccFieldType == "State")
+                    {
+                        var Country=$("#AccCountryId").val();
+                          if (Country != "")
+                         {
+                             GetValues_Depedancy(text, AccFieldType, Country);
+
+                         }
+                    }
+                    if (AccFieldType == "City")
+                    {
+                        var State=$("#AccStateId").val();
+                      if (State != "")
+                      {
+
+                             GetValues_Depedancy(text, AccFieldType, State);
+
+                         }
+
+                    }
+                     if (AccFieldType == "ZipCode")
+                    {
+                         var City = $("#AccCityId").val();
+                         if (City != "")
+                         {
+                             GetValues_Depedancy(text, AccFieldType, City);
+                         }
+                         //else
+                         //    alert("notok");
+                         ////GetValues_Depedancy(text, value);
+                    }
+
+                    }
+                     else {
+
+                    GetAccountValues(searchVal, AccFieldType);
+                }
+                }
+
+
+            }
+            }
+            else {
+              var value = $(this).attr('value');
+            if (value == "keywords") {
+                var Keywords = $("#AccKeywordId").chosen().val();
+                if (Keywords.length < 10)
+                {
+                     $("#addkeywords").addClass('fa-plus-square');
+                    var text1 = $(this).val().trim();
+                    $("#addkeywords").text(" Add '" + text1 + "'");
+                    $("#keywordstxt").val(text1);
+                    $(".Drop-keywords").attr('hidden', true);
+                }
+                else
+                {
+                     $('#AccKeywordErrorId').show();
+                }
+
+            }
+        }
+        });
+
+
+    //$("#modaladdlist").fireModal({
+    //    title: 'Add to List',
+    //    body: modal_2_body,
+    //    buttons: [
+    //        {
+    //            text: 'Add !',
+    //            class: 'btn btn-primary btn-shadow',
+    //            handler: function (modal) {
+    //                alert('Hello !');
+    //            }
+    //        }
+    //    ]
+    //});
+     $(".ValIndustry").blur(function () {
+        var Industry = $("#AccIndustryId").val();
+
+                        GetValues_Depedancy("", "SubIndustry", Industry);
+
+     });
+
+      var isLoading_InsertBulk = false;
+    function InsertAccountBulk() {
+        if (!isLoading_InsertBulk) {
+            var ListName = $("#AListNameId").val().trim();
+            var CompanyListId = $("#AccountListId option:selected").val();
+            if (ListName != "" || CompanyListId != 'New List') {
+
+                isLoading_InsertBulk = true;
+                $("#ErrListname").attr('hidden', true);
+                var IsSelectAll = $(".a_selectAll").is(":checked");
+                var Selectsingle = $(".allchecked").is(":checked");
+                var checkallchkbox = false;
+                if (IsSelectAll || Selectsingle) {
+                    checkallchkbox = true;
+                }
+                if (!checkallchkbox) {
+                    swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + 'Please select atleast one checkbox' + "", "warning");
+                    isLoading_InsertBulk = false;
+                }
+                else {
+                   // var RecordsCount = $("#RecordsCountID").text().trim();
+                    var Limit = $("#AcDownloadLimitID").text().trim();
+
+
+                    var IsValidList = "true";
+                    $("#AccountListId>option").each(function () {
+                        var val = $(this).text();
+                        if (ListName == val && CompanyListId == 'New List') {
+                            IsValidList = "false";
+                        }
+                    });
+                    var DownloadLimit = parseInt(Limit);
+                    //var split = PagStr.split("of ");
+                    //var split_1 = split[1].split(" ");
+                    //var PageCount = split_1[0];
+
+
+                    var TotalCount = $("#RecordsCountID").val();
+
+                    if (CompanyListId == 'New List') {
+                        CompanyListId = null;
+
+                    }
+                    var IsSelectAll = $(".a_selectAll").is(":checked");
+                    if (IsSelectAll) {
+                        if (parseInt(TotalCount) > DownloadLimit) {
+                            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgLimitCrossListAdd' + "", "warning");
+                        }
+                        else if (IsValidList == 'false') {
+                            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + 'List with same name already exist' + "", "warning");
+                        }
+                        else {
+                            $.ajax({
+                                type: "Post",
+                                url: '@Url.Action("InsertAccountBulk", "UserSearch")',
+                                data: { "ListName": ListName, "CompanyListID": CompanyListId, "TotalCount": TotalCount },
+                                success: function (resp) {
+                                    var json = JSON.parse(resp);
+                                    //if (json.Message != "You do not have sufficient credits" ) {
+                                    //    $("#AvlblCreditId").html('<small>Available Credit ' + json.Message + ' </small>');
+                                    //}
+                                    if (json.IsValid == true) {
+                                        swal({
+                                            title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                                            text: "" + 'Processing' + "",
+                                            type: "success"
+                                        }, function () {
+                                            $("#act-my-list").modal("hide");
+                                            // window.location.reload();
+                                        });
+                                    }
+                                    if (json.IsValid == false) {
+                                        swal({
+                                            title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "",
+                                            text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgNotSufficientCredits' + "",
+                                            type: "warning"
+                                        }, function () {
+
+                                            // window.location.reload();
+                                        });
+                                    }
+                                    isLoading_InsertBulk = false;
+                                },
+                                complete: function () {
+                                    isLoading_InsertBulk = false;
+                                },
+                                error: function (jqXHR, exception) {
+                                    ErrorFunc(jqXHR, exception);
+                                }
+                            });
+                        }
+
+                    }
+                    else if (IsValidList == 'false') {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + 'List with same name already exist' + "", "warning");
+                        isLoading_InsertBulk = false;
+                    }
+                    else {
+                        $.ajax({
+                            type: "Post",
+                            url: '@Url.Action("InsertAccountRecords", "UserSearch")',
+                            // contentType: "application/json; charset=utf-8",
+                            data: { "ListName": ListName, "CompanyListId": CompanyListId },
+                            //dataType : "json",
+                            success: function (resp) {
+                                var json = JSON.parse(resp);
+                                if (json.Message != "You do not have sufficient credits") {
+                                    $("#AvlblCreditId").html('<small>Available Credit ' + json.Message + ' </small>');
+                                }
+                                if (json.IsValid == true) {
+                                    swal({
+                                        title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                                        text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgAccountAddSuccess' + "",
+                                        type: "success"
+                                    }, function () {
+                                        $("#act-my-list").modal("hide");
+                                        // window.location.reload();
+                                    });
+                                }
+                                if (json.IsValid == false) {
+                                    swal({
+                                        title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "",
+                                        text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgNotSufficientCredits' + "",
+                                        type: "warning"
+                                    }, function () {
+                                        // window.location.reload();
+                                    });
+                                }
+                                isLoading_InsertBulk = false;
+                            },
+                            complete: function () {
+                            },
+                            error: function (jqXHR, exception) {
+                                isLoading_InsertBulk = false;
+                                ErrorFunc(jqXHR, exception);
+                            }
+                        });
+
+                    }
+                }
+            }
+            else
+            {
+                $("#ErrListname").removeAttr('hidden');
+                isLoading_InsertBulk = false;
+
+            }
+    }
+
+    }
+
+     $("#AccKeywordId").change(function () {
+        $("#keywordstxt").val("");
+    });
+    $( ".Valkeywords" ).focus(function() {
+        $("#divaddkeywords").attr('hidden', false);
+});
+     function Addkeywordsindropdown() {
+         $(".Valkeywords").attr('hidden', false);
+        var keywordstxtboxval = $("#keywordstxt").val();
+         var regex = /^[a-zA-Z0-9-$,&.']+$([^\s]*)/;
+         if (regex.test(keywordstxtboxval) == true) {
+             $("#ErrKeySpanId").hide();
+             $("#AccKeywordId").prepend('<option value="' + keywordstxtboxval + '" selected>' + keywordstxtboxval + '</option>');
+             $("#AccKeywordId").trigger("chosen:updated");
+             $("#keywordstxt").val('');
+             $("#addkeywords").text("");
+             $(".Valkeywords").focus();
+         }
+         else
+         {
+             $("#ErrKeySpanId").show();
+              $("#keywordstxt").val('');
+             $("#addkeywords").text(" ");
+             $(".Valkeywords").focus();
+         }
+    }
+    function GetValues_Depedancy(text, value,DepedentValue) {
+         $.ajax({
+                type: "Post",
+                url: '@Url.Action("BindSearchFiltersDepedent", "UserSearch")',
+                data: { 'search': text, 'FieldType': value ,'DepedentValue':DepedentValue},
+                dataType: 'text',
+             success: function (resp) {
+
+                    var json = $.parseJSON(resp);
+                    var jsondata = JSON.parse(json);
+                    $.each(jsondata, function (index, val) {
+                        if (val != null) {
+                            //$slimNazione.set(val)
+                        //    $("#Acc" + value + "Id").prepend('<option value="' + val + '">' + val + '</option>');
+                        //    /*$("#Acc" + value + "Id").trigger("chosen:updated");*/
+                        //    $('#Acc' + value + 'Id .ss-main .ss-main .ss-list').prepend('<div class="ss-option" data-id="93164844">' + val+'</div>');
+                        ///*    <div class="ss-option" data-id="93164844">0</div>*/
+                        }
+                    });
+                },
+                failure: function (resp) {
+
+                },
+                error: function (jqXHR, exception) {
+                 ErrorFunc(jqXHR, exception);
+             }
+            });
+    }
+
+
+    function GetValues_Depedancyandbindinddl(text, value, DepedentValue) {
+        var retval;
+       
+        $.ajax({
+                type: "Post",
+                url: '@Url.Action("BindSearchFiltersDepedent", "UserSearch")',
+                data: { 'search': text, 'FieldType': value ,'DepedentValue':DepedentValue},
+            dataType: 'text',
+            async: false,
+            cache: false,
+            timeout: 30000,
+             success: function (resp) {
+                
+                    var json = $.parseJSON(resp);
+                 var jsondata = JSON.parse(json);
+                 retval = jsondata;
+                 /*slimSubIndustry.setData("jsondata")*/
+
+                 //slimSubIndustry.setData(retval)
+                /* alert(retval);*/
+                
+                 //slimSubIndustry.setData(retval)
+                 
+                    //$.each(jsondata, function (index, val) {
+                    //    if (val != null) {
+                    //        var select = new SlimSelect({
+                    //            select: '#Acc' + value + 'Id'
+                    //        })
+                    //        select.setData([
+                    //            { text: val }
+                    //        ])
+                    //    }
+                    //});
+                },
+                failure: function (resp) {
+
+                },
+                error: function (jqXHR, exception) {
+                 ErrorFunc(jqXHR, exception);
+            }
+
+        });
+       /* alert(retval);*/
+        return retval;
+      
+       
+    }
+    $(".chosen-search input").keyup(function (e) {
+        if (e.keyCode == 13) {
+            var text = $(this).val().trim();
+            var regex = /^[a-zA-Z0-9-,&.'\/ ]+$/;
+            if (regex.test(text) == true) {
+                var FieldType = $(this).attr('value');
+                if (FieldType.includes("Account")) {
+                    var AcFieldType = FieldType.substring(7);
+                    GetAccountValues(text, AcFieldType);
+                }
+                else {
+                    GetValues(text, FieldType);
+                }
+            }
+        }
+    });
+
+    function Addfilter(FilterName) {
+        var toglexists = $("#" + FilterName + "ToggleId").val();
+        if (toglexists == "" || toglexists == null) {
+            $("#Excludelist").append('<label class="selectgroup - item ' + FilterName + 'lbl"> <input type = "checkbox" id = "' + FilterName + 'ToggleId" onclick="updateexcludetoggleval(' + "'" + FilterName + "'" + ')" name = "value" value = "false" class= "selectgroup-input" checked = "" ><span class="selectgroup-button">' + FilterName + ' <i class="fas fa-filter"></i></span></label >');
+        }
+    }
+
+    //function DisplayValue(value,filtertype) {
+
+    //        $("#Excludelist").append('<div class=' + filtertype+'><label class="selectgroup - item ' + value + 'lbl"> <span class="selectgroup-button">' + value +'</div>');
+
+    //}
+    function updateexcludetoggleval(FilterName) {
+        var val = $("#" + FilterName + "ToggleId").val();
+        if (val == "true") {
+            $("#" + FilterName + "ToggleId").val("false");
+        }
+        else if (val == "false") {
+            $("#" + FilterName + "ToggleId").val("true");
+        }
+
+    }
+    function Addexcludelable(FilterName) {
+        var lable = $("#" + FilterName + "Id").val();
+        if (lable == "" || lable == null) {
+            $("." + FilterName + "lbl").remove();
+        }
+    }
+    function hide(val) {
+        $("." + val + "lbl").remove();
+        $("#" + val + "Id" + "option:selected").remove();
+    }
+
+
+
+    function ClearAccountFilters() {
+        location.reload();
+        //$("#ErrKeySpanId").hide();
+        //$(".search-choice-close").click();
+        //$('#AcExcludeDownloadId').prop('checked', false);
+        //$('#Ahaslinkedin-URL').prop('checked', false);
+        //$(".ss-value-delete").click();
+        ////$('#AccCompanyNameId :selected').remove();
+        ////$('#AccIndustryId :selected').remove();
+        ////$('#AccSubIndustryId :selected').remove();
+        ////$('#AccSicCodeId :selected').remove();
+        ////$('#AccZipCodeId :selected').remove();
+        ////$('#AccRevenueId :selected').remove();
+        ////$('#AccCountryId :selected').remove();
+        ////$('#AccStateId :selected').remove();
+        ////$('#AccCityId :selected').remove();
+        ////$('#AccEmployeesSizeId :selected').remove();
+        ////$('#AccTechnologyId :selected').remove();
+        ////$("#AccKeywordId: selected").remove();
+
+
+        ////$("#AccIndustryId").chosen().val('').text('').trigger('chosen:updated');
+        ////$("#AccSubIndustryId").chosen().val('').text('').trigger('chosen:updated');
+        ////$("#AccSicCodeId").chosen().val('').trigger('chosen:updated');
+
+        ////$("#AccCountryId").chosen().val('').trigger('chosen:updated');
+        ////$("#AccStateId").chosen().val('').trigger('chosen:updated');
+        ////$("#AccCityId").chosen().val('').trigger('chosen:updated');
+        ////$("#AccZipCodeId").chosen().val('').text('').trigger('chosen:updated');
+
+        ////$("#AccRevenueId").chosen().val('').trigger('chosen:updated');
+        ////$("#AccTechnologyId").val('').trigger('chosen:updated');
+        ////$('#AccKeyToggleId').prop('checked', false).change();
+        ////$('#AccIndustryToggleId').prop('checked', false).change();
+        ////$('#AccSubIndustryToggleId').prop('checked', false).change();
+        ////$('#AcExcludeDownloadId').prop('checked', false).change();
+        ////$('#Ahaslinkedin-URL').prop('checked', false).change();
+    }
+
+</script>
+<script>
+     function GetValues(text, value) {
+         $.ajax({
+                type: "Post",
+                url: '@Url.Action("BindSearchFilters", "UserSearch")',
+                data: { 'search': text, 'FieldType': value },
+                dataType: 'text',
+                success: function (resp) {
+                    var json = $.parseJSON(resp);
+                    var jsondata = JSON.parse(json);
+                    $.each(jsondata, function (index, val) {
+                        if (val != null) {
+                            $("#" + value + "Id").prepend('<option value="' + val + '">' + val + '</option>');
+                            $("#" + value + "Id").trigger("chosen:updated");
+                        }
+                    });
+                },
+                failure: function (resp) {
+
+                },
+                error: function (jqXHR, exception) {
+                 ErrorFunc(jqXHR, exception);
+             }
+            });
+    }
+
+     function GetAccountValues(text, value) {
+
+         $.ajax({
+                type: "Post",
+                url: '@Url.Action("BindSearchFilters", "UserSearch")',
+                data: { 'search': text, 'FieldType': value },
+                dataType: 'text',
+                success: function (resp) {
+                    var json = $.parseJSON(resp);
+                    var jsondata = JSON.parse(json);
+                    $.each(jsondata, function (index, val) {
+                        if (val != null) {
+                            $("#Acc" + value + "Id").prepend('<option value="' + val + '">' + val + '</option>');
+                            $("#Acc" + value + "Id").trigger("chosen:updated");
+                        }
+                    });
+                },
+             error: function (jqXHR, exception) {
+                 ErrorFunc(jqXHR, exception);
+             }
+            });
+
+    }
+
+
+
+    function onchangeExclude(id) {
+        var val = $("#" + id).val();
+        if (val == "true")
+            $("#" + id).val(false);
+        else
+            $("#" + id).val(true);
+        getAccountResult();
+    }
+
+    function IsValidKeywordandtitle(Name) {
+        var re = new RegExp("^[a-zA-Z]{0,50}$");
+        if (re.test(Name)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+
+    function getAccountResult() {
+        var IsSubIndustryExclude = $("#SubIndustryToggleId").val();
+        var IsKeywordExclude = $("#KeywordToggleId").val();
+        var CompanyName = $("#AccCompanyNameId").val();
+        var EmployeeSize = $("#AccEmployeesSizeId").val();
+        var Industry = $("#AccIndustryId").val();
+        if (Industry.length == 0) Industry = "";
+        var IsIndustryExclude = $("#IndustryToggleId").val();
+        //if (IndustryToggle == true) {
+        //    Industry.unshift("true");
+        //}
+        var SubIndustry = $("#AccSubIndustryId").val();
+        //if (SubIndustryToggle == true) {
+        //    SubIndustry = SubIndustry + '`true';
+        //}
+        isValid = true;
+        var Keywords = $("#AccKeywordId").val();
+        //if (Keywords != null || Keywords != "") {
+        //    var isValid = IsValidKeywordandtitle(Keywords);
+        //    if (isValid == false) {
+        //        $("#keyworderr").removeAttr('hidden');
+        //    }
+        //}
+        //if (KeywordToggle == true && Keyword != "") {
+        //    Keyword = Keyword + '`true';
+        //}
+        //var splitKeyword = Keyword.split(',');
+        //$("#AccKeywordErrorId").hide();
+        var Country = $("#AccCountryId").val();
+        var State = $("#AccStateId ").val();
+        var City = $("#AccCityId ").val();
+        var Revenue = $("#AccRevenueId").val();
+        var Technology = $("#AccTechnologyId").val();
+        $("#AccTechnologyErrorId").hide();
+        var HasLinkedIn = $("#Ahaslinkedin-URL").is(":checked");
+        var ZipCode = $("#AccZipCodeId").val();
+        var SicCode = $("#AccSicCodeId").val();
+        var    SuppressionList = $("#AcDomainId").val();
+        @*if (SuppressionList.length == 0 && IsDomainSuppression) {
+            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSuppressionListSelectAlert' + "", "warning")
+        }
+        else*@ if(isValid==true){
+            if (SuppressionList.length == 0) SuppressionList = "";
+            var IsAccountExcludeDownload = $("#AcExcludeDownloadId").is(":Checked");
+
+            var model = { "CompanyName": CompanyName,"SicCode": SicCode, "EmployeeSize": EmployeeSize, "IndustryType": Industry, "SubIndustry": SubIndustry, "Keywords": Keywords, "City": City, "State": State, "Country": Country, "Revenue": Revenue, "Technology": Technology, "HasLinkedIn": HasLinkedIn, "ZipCode": ZipCode,  "SuppressionList": SuppressionList, "IsAccountExcludeDownload": IsAccountExcludeDownload, "IsIndustryExclude": IsIndustryExclude, "IsSubIndustryExclude": IsSubIndustryExclude, "IsKeywordExclude": IsKeywordExclude};
+
+            if ((CompanyName.length == 0) &&   (ZipCode.length == 0) && (EmployeeSize.length == 0) && (Industry.length == 0) && (SubIndustry.length == 0) && (Keywords.length == 0) && (Country.length == 0) && (State.length == 0) && (City.length == 0) && (Revenue.length == 0) && (Technology.length == 0) && (SicCode.length == 0)) {
+                swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgNoFiltersSelected' + "", "warning");
+             /*   location.reload();*/
+            }
+            else {
+                //if (splitKeyword.length > 4) {
+
+                //    if (splitKeyword.length > 4) {
+                //        $("#AccKeywordErrorId").show();
+                //    }
+                //}
+                //else {
+                if (model != null) { $(".loader").show(); }
+                $.ajax({
+                    type: "Post",
+                    url: '@Url.Action("GetAccountsSearchResult", "UserSearch")',
+                    data: { "model": model },
+                    success: function (resp) {
+                        if (resp == "Error Partial") {
+                            window.location.href = "@Url.Action("Error", "Error")";
+                        }
+                        else {
+                            $("#ContactsResult").html(resp);
+                            $('#search-result').hide();
+                            var table = $('#Clientsearch-AccountResult').DataTable
+                                ({
+                                    "pagingType": "simple",
+                                    "info": false,
+                                    "filter": true,
+                                    "orderMulti": false,
+                                    "searching": true,
+                                    "scrollX": true, //true
+                                    "scrollY": 'calc(100vh - 150px)',//true
+                                    //"pageLength": pageLen,
+                                    "bSort": false
+                                });
+                            var recordCount = table.rows().count();
+
+                            if (recordCount < 10) {
+                                $("#Clientsearch-AccountResult_next").hide();
+                            }
+                            if (recordCount == 0) {
+                                $("#Clientsearch-AccountResult_previous").hide();
+                            }
+                        }
+                    },
+                    complete: function () {
+                        $(".loader").hide('slow');
+                    },
+                    error: function (jqXHR, exception) {
+                        window.location.href = "@Url.Action("Error", "Error")";
+                        //ErrorFunc(jqXHR, exception);
+                    }
+                });
+                //}
+            }
+        }
+    }
+
+
+    var isLoading_SaveAccountSearch = false;
+    function SaveAccountSearch() {
+        if (!isLoading_SaveAccountSearch) {
+            var SearchName = $("#SaveAccountSearchId").val();
+            if (SearchName != "") {
+                $("#ErrSearchname").hide();
+                isLoading_SaveAccountSearch = true;
+
+                var IsSubIndustryExclude = $("#SubIndustryToggleId").val();
+                var IsKeywordExclude = $("#KeywordToggleId").val();
+                var IsIndustryExclude = $("#IndustryToggleId").val();
+                var CompanyName = $("#AccCompanyNameId").val();
+                var EmpSize = $("#AccEmployeesSizeId").val();
+                var Industry = $("#AccIndustryId").val();
+                var SubIndustry = $("#AccSubIndustryId").val();
+                var Country = $("#AccCountryId").val();
+                var State = $("#AccStateId ").val();
+                var City = $("#AccCityId ").val();
+                var Revenue = $("#AccRevenueId").val();
+                var Technology = $("#AccTechnologyId").val();
+                $("#AccTechnologyErrorId").hide();
+                var Keywords = $("#AccKeywordId").val();
+                var HasLinkedIn = $("#Ahaslinkedin-URL").is(":checked");
+                var ZipCode = $("#AccZipCodeId").val();
+                var SicCode = $("#AccSicCodeId").val();
+                var IsAccountExcludeDownload = $("#AcExcludeDownloadId").is(":Checked");
+                var IsSearch = true;
+                var IsDomainSuppression = $("#IsAcDomain").is(":Checked");
+                if (IsDomainSuppression) {
+                    var SuppressionList = $("#AcDomainId").val();
+                }
+                if ((CompanyName == "") && (HasLinkedIn == false) && (IsAccountExcludeDownload == false) && (ZipCode == "") && (EmpSize.length == 0)
+                    && (Industry.length == 0) && (SubIndustry == "") && (Keywords.length == 0) && (Country.length == 0) && (State.length == 0)
+                    && (City.length == 0) && (Revenue.length == 0) && (Technology == "") && (SicCode == "")) {
+                    $("#ErrSearchname").attr('hidden', true);
+                    swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgNoFiltersSelected' + "", "warning");
+                    isLoading_SaveAccountSearch = false;
+                }
+                else {
+                    var model = {
+                        "CompanyName": CompanyName, "SuppressionList": SuppressionList,
+                        "IsSearch": IsSearch, "SicCode": SicCode, "EmployeeSize": EmpSize, "IndustryType": Industry, "SubIndustry": SubIndustry,
+                        "Keywords": Keywords, "City": City, "State": State, "Country": Country, "Revenue": Revenue, "Technology": Technology,
+                        "HasLinkedIn": HasLinkedIn, "ZipCode": ZipCode, "IsAccountExcludeDownload": IsAccountExcludeDownload,
+                        "IsIndustryExclude": IsIndustryExclude, "IsSubIndustryExclude": IsSubIndustryExclude, "IsKeywordExclude": IsKeywordExclude
+                    };
+                    $.ajax({
+                        type: "Post",
+                        url: '@Url.Action("SaveAccountSearch", "MySearch")',
+                        data: { "SearchName": SearchName, "model": model },
+                        success: function (result) {
+
+                            var json = JSON.parse(result);
+                            if (json.IsValid == true) {
+                                $("#save-search-account").modal("hide");
+
+                                swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSaveSearchSuccess' + "", "success");
+
+                                //  window.location.reload();
+                            }
+                            else {
+                                swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + "Name already exists" + "", "warning");
+                            }
+                            isLoading_SaveAccountSearch = false;
+                        },
+                        error: function (jqXHR, exception) {
+                            isLoading_SaveAccountSearch = false;
+                            ErrorFunc(jqXHR, exception);
+                        }
+                    });
+                }
+            }
+            else
+            {
+                $("#ErrSearchname").removeAttr('hidden');
+                 isLoading_SaveAccountSearch = false;
+            }
+    }
+    }
+</script>
+<script>
+    function selectAll_Con() {
+        var val = $(".c_selectAll").is(":checked");
+        if (val == true) {
+            $(".checkall").prop("checked", true);
+        }
+        else {
+            $(".checkall").prop("checked", false);
+        }
+    }
+
+    function selectAll_Acc() {
+        var val = $(".a_selectAll").is(":checked");
+        var IsMinusSign = $(".a_selectAll").hasClass("selectminus");
+        if (IsMinusSign) {
+            var IsMinusSign = $(".a_selectAll").removeClass("selectminus");
+            var data = { "IsSelectAll": false, "IsChecked": false, "CompanyId": "" };
+
+          $.ajax({
+            type: "Post",
+             url: '@Url.Action("AccRecordsHandling", "UserSearch")',
+             data: data ,
+              success: function (resp) {
+
+                }
+            });
+
+        }
+        if (val == true) {
+            $(".allchecked").prop("checked", true);
+             var data = { "IsSelectAll": val, "IsChecked": false, "CompanyId": "" };
+            $.ajax({
+            type: "Post",
+             url: '@Url.Action("AccRecordsHandling", "UserSearch")',
+             data: data ,
+              success: function (resp) {
+
+                }
+            });
+        }
+        else {
+            $(".allchecked").prop("checked", false);
+              var data = { "IsSelectAll": val, "IsChecked": false, "CompanyId": "" };
+            $.ajax({
+            type: "Post",
+             url: '@Url.Action("AccRecordsHandling", "UserSearch")',
+             data: data ,
+              success: function (resp) {
+
+                }
+            });
+        }
+    }
+</script>
+
+<script>
+    function ErrorFunc(jqXHR, exception) {
+        if (jqXHR.status === 0) {
+            alert('Not connect.\n Verify Network.');
+        } else if (jqXHR.status == 404) {
+            alert('Requested page found. [404]');
+        } else if (jqXHR.status == 500) {
+            alert('Internal Server Error [500]');
+        } else if (exception === 'parsererror') {
+             window.location.href = "@Url.Action("Login", "Account")";
+        } else if (exception === 'timeout') {
+            alert('Time out error.');
+        } else if (exception === 'abort') {
+            alert('Ajax request aborted.');
+        } else {
+            alert('Uncaught Error.\n' + jqXHR.responseText);
+        }
+    }
+</script>
+
+<script>
+    $("#IsEmailId").click(function () {
+        $("#Supp-Email").prop("hidden", false);
+        $("#Supp-Domain").prop("hidden", true);
+    });
+    $("#IsDomainId").click(function () {
+        $("#Supp-Email").prop("hidden", true);
+        $("#Supp-Domain").prop("hidden", false);
+    });
+
+
+</script>
+

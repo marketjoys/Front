@@ -1,0 +1,2648 @@
+﻿@{
+    ViewBag.Title = "Search";
+}
+
+
+<div class="loader" hidden></div>
+<div class="row">
+    <!--start left side -->
+    <div class="col-lg-3 col-md-4">
+        <div id="update-search">
+            <!--start tab content-->
+            <div class="contactfilter" id="contacts">
+
+                <!--keywords -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <a class="collapsed" data-toggle="collapse" data-parent="#contacts" href="#cnt-main-keywords">
+                            <i class="fa fa-search"></i>
+                            Keywords
+                            <i class="fa fa-chevron-down right-icon"></i>
+                        </a>
+                    </div>
+                    <div id="cnt-main-keywords" class="panel-collapse collapse">
+                        <div class="panel-body">
+                            <p id="clicontErrKeySpanId" class="text-danger bottom-mar-5 small font-bold" hidden> * Enter valid keyword </p>
+                            <p id="KeySpanId" class="text-danger bottom-mar-5 small font-bold" hidden> * Please separate values with comma </p>
+                            <p id="KeywordErrorId" class="text-danger bottom-mar-5 small font-bold" hidden> * Max 10 values are allowed </p>
+                            <div class="form-group">
+                                @*<label class="font-noraml">Job Title</label>*@
+                                <select id="keywordsId" name="keywords" data-placeholder="keywords" class="chosen-select form-control" multiple>
+                                </select>
+                                <div class="" id="divaddkeywords" hidden>
+                                    <button class=" btn-outline-light btn full-width" onclick="Addkeywordsindropdown()">
+                                        <i class="fa pull-left" id="addkeywords">start typing to add keywords </i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="top-mar-15" hidden>
+                                <input type="hidden" id="keywordstxt" class="form-control" />
+                            </div>
+
+                            <div class="form-group">
+                                @*<label class="font-noraml">Enter Keywords</label>*@
+                                @*<input type="text" class="form-control" name="KeySpanId" placeholder="Keywords" id="KeywordId" onfocus="SeparateAlert(this.name)" onblur="SeparateAlertHide(this.name)" />*@
+                                @*<select id="KeywordId" name="KeySpanId" data-placeholder="Keyword" class="form-control chosen-select" multiple>
+                <option>CEO</option>
+                <option>IT</option>
+            </select>*@
+                            </div>
+
+                            <div>
+                                <button class="btn btn-outline-primary btn-rounded" onclick="GetResult()">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                                <button id="cnt-hd-keywords" class="btn btn-outline-primary btn-rounded">
+                                    <i class="fa fa-times"></i> Clear
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!--keywords-->
+                <!--Full Name-->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <a class="collapsed" data-toggle="collapse" data-parent="#contacts" href="#cnt-main-fullname">
+                            <i class="fa fa-user"></i>
+                            Full Name
+                            <i class="fa fa-chevron-down right-icon"></i>
+                        </a>
+                    </div>
+                    <div id="cnt-main-fullname" class="panel-collapse collapse">
+                        <div class="panel-body">
+
+                            <div class="form-group">
+                                <p id="FnameErr" class="text-danger bottom-mar-5 small font-bold" hidden> * Please enter valid first name. </p>
+                                @*<label class="font-noraml">First Name</label>*@
+                                <input type="text" id="FirstName" class="form-control" placeholder="First Name" maxlength="50" />
+                            </div>
+
+                            <div class="form-group">
+
+                                <p id="LnameErr" class="text-danger bottom-mar-5 small font-bold" hidden> * Please enter valid last name. </p>
+                                @*<label class="font-noraml">Last Name</label>*@
+                                <input type="text" id="LastName" class="form-control" placeholder="Last Name" maxlength="50" />
+                            </div>
+
+                            <div>
+                                <button class="btn btn-outline-primary btn-rounded" onclick="GetResult()">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                                <button id="cnt-hd-fname" class="btn btn-outline-primary btn-rounded">
+                                    <i class="fa fa-times"></i> Clear
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!--Full Name-->
+                <!--Employee-->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <a class="collapsed" data-toggle="collapse" data-parent="#contacts" href="#cnt-main-employee">
+                            <i class="fa fa-users"></i>
+                            Employee
+                            <i class="fa fa-chevron-down right-icon"></i>
+                        </a>
+                    </div>
+                    <div id="cnt-main-employee" class="panel-collapse collapse">
+                        <div class="panel-body">
+
+                            @*<p class="text-danger bottom-mar-5 small font-bold v-hide" id="cntEmpsize">
+                                * Press Enter Key to get Employee Size
+                            </p>*@
+
+                            <div class="form-group">
+                                @*<label class="font-noraml">Employee Size</label>*@
+                                <select id="EmployeesSizeId" name="EmployeesSize" data-placeholder="Employee Size" class="chosen-select form-control" onfocus="MinCharAlert(this.name)" onblur="MinCharAlertHide(this.name)" multiple>
+
+                                    @foreach (var list in Model.EmployeesSizeRange)
+                                    {
+                                        <option value="@list">@list</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="top-mar-15">
+                                <button class="btn btn-outline-primary btn-rounded" onclick="GetResult()">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                                <button id="cnt-hd-employee" class="btn btn-outline-primary btn-rounded">
+                                    <i class="fa fa-times"></i> Clear
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!--Employee-->
+                <!--Title -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <a class="collapsed" data-toggle="collapse" data-parent="#contacts" href="#cnt-main-title">
+                            <i class="fa fa-briefcase"></i>
+                            Title
+                            <i class="fa fa-chevron-down right-icon"></i>
+                        </a>
+                    </div>
+                    <div id="cnt-main-title" class="panel-collapse collapse">
+                        <div class="panel-body">
+
+                            <!-- sub accordion start here-->
+                            <div class="subContact-filter" id="cnt-subparent-title">
+                                <!--Job Title-->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-title" href="#cnt-sub-jtitle">
+                                            Job Title
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-jtitle" class="panel-collapse collapse" data-parent="#cnt-subparent-title">
+                                        <div class="panel-body">
+                                            <p id="clicontErrtitleSpanId" class="text-danger bottom-mar-5 small font-bold" hidden> * Enter valid title </p>
+                                            <p class="text-danger bottom-mar-5 small font-bold v-hide" id="cntTitle">
+                                                * Max 10 values are allowed
+                                            </p>
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">Job Title</label>*@
+                                                <select id="TitleId" name="Title" data-placeholder="Title" class="chosen-select form-control" multiple>
+                                                </select>
+                                                <div class="" id="divaddttl" hidden>
+                                                    <button class=" btn-outline-light btn full-width" onclick="Addtitleindropdown()">
+                                                        <i class="fa pull-left" id="addtitle">start typing to add title </i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="top-mar-15" hidden>
+                                                <input type="hidden" id="Titletxt" class="form-control" placeholder="Enter title" @*maxlength="50"*@ @*onKeyUp="addttl()"*@ />
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                                <!--Job Title-->
+                                <!-- Job Function empdept-->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-title" href="#cnt-sub-jfunction">
+                                            Employee Department
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-jfunction" class="panel-collapse collapse" data-parent="#cnt-subparent-title">
+                                        <div class="panel-body">
+
+                                            <p class="text-danger bottom-mar-5 small font-bold v-hide" id="cntEdept">
+                                                * Press Enter Key to get Employee Department
+                                            </p>
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">Employee Department</label>*@
+                                                <select id="EmployeesDepartmentId" name="EmployeesDepartment" data-placeholder="Employee Department" class="chosen-select form-control" onfocus="" onblur="" multiple>
+                                                    @foreach (var list in Model.DepartmentList)
+                                                    {
+                                                        <option value="@list">@list</option>
+
+                                                    }
+                                                </select>
+                                            </div>
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Job Function empdept-->
+                                <!-- Seniority Level -->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-title" href="#cnt-sub-slevel">
+                                            Seniority Level
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-slevel" class="panel-collapse collapse" data-parent="#cnt-subparent-title">
+                                        <div class="panel-body">
+
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">Seniority Level</label>*@
+                                                <select id="SeniorityLevelId" name="SeniorityLevel" data-placeholder="Seniority Level" class="chosen-select form-control" multiple>
+                                                    @foreach (var list in Model.SeniorityLevelList)
+                                                    {
+                                                        <option value="@list">@list</option>
+                                                    }
+                                                </select>
+                                            </div>
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Seniority Level-->
+                            </div>
+                            <!-- sub accordion end here-->
+
+                            <div class="top-mar-15">
+                                <button class="btn btn-outline-primary btn-rounded" onclick="GetResult()">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                                <button id="cnt-hd-title" class="btn btn-outline-primary btn-rounded">
+                                    <i class="fa fa-times"></i> Clear
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!--Title -->
+                <!--Company-->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <a class="collapsed" data-toggle="collapse" data-parent="#contacts" href="#cnt-main-company">
+                            <i class="fa fa-building"></i>
+                            Company
+                            <i class="fa fa-chevron-down right-icon"></i>
+                        </a>
+                    </div>
+                    <div id="cnt-main-company" class="panel-collapse collapse">
+                        <div class="panel-body">
+
+                            <!-- sub accordion start here-->
+                            <div class="subContact-filter" id="cnt-subparent-company">
+                                <!--Company Name-->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-company" href="#cnt-sub-companyname">
+                                            Company Name
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-companyname" class="panel-collapse collapse" data-parent="#cnt-subparent-company">
+                                        <div class="panel-body">
+
+                                            <p class="text-danger bottom-mar-5 small font-bold v-hide" id="cntCname">
+                                                * Press Enter Key to get Company Name
+                                            </p>
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">Company Name</label>*@
+                                                <select id="CompanyNameId" name="CompanyName" data-placeholder="Company Name" class="chosen-select form-control" multiple>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--Company Name-->
+                                <!--Company URL-->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-company" href="#cnt-sub-companyurl">
+                                            Company URL
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-companyurl" class="panel-collapse collapse" data-parent="#cnt-subparent-company">
+                                        <div class="panel-body">
+
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">Company URL</label>*@
+                                                @*<input type="text" id="CmpURLId" class="form-control" placeholder="Example https://www.ibm.com" maxlength="35" />*@
+                                                <select id="CmpURLId" name="CmpURL" data-placeholder="Company URL" class="form-control chosen-select">
+                                                    <option></option>
+
+                                                </select>
+                                            </div>
+                                            <div class="checkbox">
+                                                <label class="font-bold">
+                                                    <input type="checkbox" data-toggle="toggle" data-style="ios" id="CompanyUrlToggleId">
+                                                    Exclude
+                                                </label>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--Company URL-->
+                            </div>
+                            <!-- sub accordion end here-->
+
+                            <div class="top-mar-15">
+                                <button class="btn btn-outline-primary btn-rounded" onclick="GetResult()">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                                <button id="cnt-hd-company" class="btn btn-outline-primary btn-rounded">
+                                    <i class="fa fa-times"></i> Clear
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!--Company -->
+                <!--Industry-->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <a class="collapsed" data-toggle="collapse" data-parent="#contacts" href="#cnt-main-industry">
+                            <i class="fa fa-industry"></i>
+                            Industry
+                            <i class="fa fa-chevron-down right-icon"></i>
+                        </a>
+                    </div>
+                    <div id="cnt-main-industry" class="panel-collapse collapse">
+                        <div class="panel-body">
+
+                            <!-- sub accordion start here-->
+                            <div class="subContact-filter" id="cnt-subparent-industry">
+                                <!--Industry-->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-industry" href="#cnt-sub-industryname">
+                                            Industry
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-industryname" class="panel-collapse collapse" data-parent="#cnt-subparent-industry">
+                                        <div class="panel-body">
+
+                                            <p class="text-danger bottom-mar-5 small font-bold v-hide" id="cntIndstry">
+                                                * Press Enter Key to get Industry
+                                            </p>
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">Industry</label>*@
+                                                <select id="IndustryId" name="Industry" data-placeholder="Industry" class="chosen-select form-control" multiple>
+                                                    @foreach (var list in Model.IndustryList)
+                                                    {
+                                                        <option value="@list">@list</option>
+
+                                                    }
+                                                </select>
+                                            </div>
+
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--Industry-->
+                                <!--Sub Industry-->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-industry" href="#cnt-sub-industrysub">
+                                            Sub Industry
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-industrysub" class="panel-collapse collapse" data-parent="#cnt-subparent-industry">
+                                        <div class="panel-body">
+
+                                            @*<p class="text-danger bottom-mar-5 small font-bold v-hide" id="cntSindustry">
+                                                * Press Enter Key to get Sub Industry
+                                            </p>*@
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">Sub Industry</label>*@
+                                                <select id="SubIndustryId" name="SubIndustry" data-placeholder="Sub Industry" class="chosen-select form-control" multiple>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--Sub Industry-->
+                                <!--Sic Code-->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-industry" href="#cnt-sub-codesic">
+                                            SIC Code
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-codesic" class="panel-collapse collapse" data-parent="#cnt-subparent-industry">
+                                        <div class="panel-body">
+
+                                            <p class="text-danger bottom-mar-5 small font-bold v-hide" id="cntScode">
+                                                * Press Enter Key to get SIC Code
+                                            </p>
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">Sic Code</label>*@
+                                                <select id="SicCodeId" name="SicCode" data-placeholder="Sic Code" class="chosen-select form-control" multiple>
+                                                    @*<option></option>*@
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--Sic Code-->
+
+                            </div>
+                            <!-- sub accordion end here-->
+
+                            <div class="top-mar-15">
+                                <button class="btn btn-outline-primary btn-rounded" onclick="GetResult()">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                                <button id="cnt-hd-industry" class="btn btn-outline-primary btn-rounded">
+                                    <i class="fa fa-times"></i> Clear
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!--Industry -->
+                <!--Location -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <a class="collapsed" data-toggle="collapse" data-parent="#contacts" href="#cnt-main-location">
+                            <i class="fa fa-map-marker"></i>
+                            Location
+                            <i class="fa fa-chevron-down right-icon"></i>
+                        </a>
+                    </div>
+                    <div id="cnt-main-location" class="panel-collapse collapse">
+                        <div class="panel-body">
+
+                            <!-- sub accordion start here-->
+                            <div class="subContact-filter" id="cnt-subparent-location">
+                                <!--Country-->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-location" href="#cnt-sub-country">
+                                            Country
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-country" class="panel-collapse collapse" data-parent="#cnt-subparent-location">
+                                        <div class="panel-body">
+
+                                            <p class="text-danger bottom-mar-5 small font-bold v-hide" id="cntCntry">
+                                                * Press Enter Key to get Country
+                                            </p>
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">Country</label>*@
+
+                                                <select id="CountryId" name="Country" data-placeholder="Country" class="chosen-select form-control" multiple>
+                                                    @foreach (var list in Model.CountryList)
+                                                    {
+                                                        <option value="@list">@list</option>
+                                                    }
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--Country-->
+                                <!--State-->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-location" href="#cnt-sub-state">
+                                            State
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-state" class="panel-collapse collapse" data-parent="#cnt-subparent-location">
+                                        <div class="panel-body">
+
+                                            <p class="text-danger bottom-mar-5 small font-bold v-hide" id="cntState">
+                                                * Press Enter Key to get State
+                                            </p>
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">State</label>*@
+                                                <select id="StateId" name="State" data-placeholder="State" class="chosen-select form-control" multiple>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--State-->
+                                <!--city-->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-location" href="#cnt-sub-city">
+                                            City
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-city" class="panel-collapse collapse" data-parent="#cnt-subparent-location">
+                                        <div class="panel-body">
+
+                                            <p class="text-danger bottom-mar-5 small font-bold v-hide" id="cntCty">
+                                                * Press Enter Key to get City
+                                            </p>
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">City</label>*@
+                                                <select id="CityId" name="City" data-placeholder="City" class="chosen-select form-control" multiple>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--city-->
+                                <!--zipcode-->
+                                <div class="panel">
+                                    <div class="panel-heading">
+                                        <a class="collapsed" data-toggle="collapse" data-parent="#cnt-subparent-location" href="#cnt-sub-zipcode">
+                                            Zip Code
+                                            <i class="fa fa-chevron-down right-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div id="cnt-sub-zipcode" class="panel-collapse collapse" data-parent="#cnt-subparent-location">
+                                        <div class="panel-body">
+
+                                            <p class="text-danger bottom-mar-5 small font-bold v-hide" id="cntZcode">
+                                                * Press Enter Key to get Zip Code
+                                            </p>
+                                            <div class="form-group">
+                                                @*<label class="font-noraml">Zip Code</label>*@
+                                                <select id="ZipCodeId" name="ZipCode" data-placeholder="Zip Code" class="chosen-select form-control" multiple>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--zipcode-->
+
+                            </div>
+                            <!-- sub accordion end here-->
+
+                            <div class="top-mar-15">
+                                <button class="btn btn-outline-primary btn-rounded" onclick="GetResult()">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                                <button id="cnt-hd-location" class="btn btn-outline-primary btn-rounded">
+                                    <i class="fa fa-times"></i> Clear
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!--Location  -->
+                <!--Revenue  -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <a class="collapsed" data-toggle="collapse" data-parent="#contacts" href="#cnt-main-revenue">
+                            <i class="fa fa-usd"></i>
+                            Revenue
+                            <i class="fa fa-chevron-down right-icon"></i>
+                        </a>
+                    </div>
+                    <div id="cnt-main-revenue" class="panel-collapse collapse">
+                        <div class="panel-body">
+
+                            <p id="cntRevne" class="text-danger bottom-mar-5 small font-bold v-hide">
+                                * Press Enter Key to get Revenue
+                            </p>
+                            <div class="form-group">
+                                @*<label class="font-noraml">Enter Revenue</label>*@
+                                <select id="RevenueId" name="Revenue" data-placeholder="Revenue" class="chosen-select form-control" multiple>
+                                    @foreach (var list in Model.RevenueRange)
+                                    {
+                                        <option value="@list">@list</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div>
+                                <button class="btn btn-outline-primary btn-rounded" onclick="GetResult()">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                                <button id="cnt-hd-revenue" class="btn btn-outline-primary btn-rounded">
+                                    <i class="fa fa-times"></i> Clear
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!--Revenue-->
+                <!--Technology-->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <a class="collapsed" data-toggle="collapse" data-parent="#contacts" href="#cnt-main-technology">
+                            <i class="fa fa-laptop"></i>
+                            Technology
+                            <i class="fa fa-chevron-down right-icon"></i>
+                        </a>
+                    </div>
+                    <div id="cnt-main-technology" class="panel-collapse collapse">
+                        <div class="panel-body">
+                            <p class="text-danger bottom-mar-5 small font-bold" id="cnttechn">
+                                * Press Enter Key to get Technology
+                            </p>
+                            @*<p id="TechSpanId" class="text-danger bottom-mar-5 small font-bold" hidden>* Please separate values with comma </p>
+                                <p id="TechnologyErrorId" class="text-danger bottom-mar-5 small font-bold" hidden>* Only four values are allowed </p>*@
+
+                            <div class="form-group">
+                                @*<label class="font-noraml">Technology</label>*@
+                                <select id="TechnologyId" name="Technology" data-placeholder="Technology" class="form-control chosen-select" multiple>
+                                </select>
+                            </div>
+
+                            <div>
+                                <button class="btn btn-outline-primary btn-rounded" onclick="GetResult()">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                                <button id="cnt-hd-technology" class="btn btn-outline-primary btn-rounded">
+                                    <i class="fa fa-times"></i> Clear
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!--Technology-->
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <a class="collapsed" data-toggle="collapse" data-parent="#contacts" href="#cnt-main-adsearch">
+                            <i class="fa fa-filter"></i>
+                            Advance Filter
+                            <i class="fa fa-chevron-down right-icon"></i>
+                        </a>
+                    </div>
+                    <div id="cnt-main-adsearch" class="panel-collapse collapse">
+                        <div class="panel-body">
+
+                            <div class="checkbox top-mar-0 bottom-mar-0">
+                                <label class="font-bold">
+                                    <input type="checkbox" data-toggle="toggle" data-style="ios" id="HasDirectPhoneId">
+                                    Has - Phone
+                                </label>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group top-mar-10">
+                    @*<button type="submit" class="btn btn-primary btn-rounded btn-block" onclick="ValidateContactSearch()">
+                            <i class="fa fa-search"></i> Search
+                        </button>*@
+                    <button type="reset" class="btn btn-primary btn-rounded btn-block" onclick="ClearContactFilters()">
+                        <i class="fa fa-times"></i> Clear
+                    </button>
+                </div>
+            </div>
+            <!--end tab content-->
+        </div>
+    </div>
+    <!--end left side -->
+    <!--start right side -->
+    <div class="col-lg-9 col-md-8">
+        <div class="ibox ibox-custom">
+            @if (@HttpContext.Current.Session["EnableDownload"].ToString().ToLower().Equals("true"))
+            {
+                <div class="ibox-title">
+                    <h5>@*Result*@</h5>
+                    <button class="btn btn-outline-primary btn-sm rounded btn-h-auto pull-right " id="DownloadBtnId" onclick="ValidateContactDownload()" data-toggle="tooltip" data-placement="top" title="Create download">
+                        <i class="fa fa-cloud-download"></i>
+                    </button>
+                </div>
+            }
+            <div class="ibox-content all-pad-3" id="ContactsResult">
+                <!--datatable start here-->
+                <div class="table-responsive">
+                    <table id="nwcnt-search-result" class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Contacts Information</th>
+                                <th>Company</th>
+                                <th>Email and Phone</th>
+                                <th>Location</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model.headers)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <ul class="tableList">
+                                            <li class="font-bold">
+                                                <span>@item.FirstName</span>
+                                                <span>@item.LastName</span>
+                                            </li>
+                                            <li>
+                                                @item.Title
+                                            </li>
+                                            @*<li>
+                                                    @item.Department
+                                                </li>*@
+                                        </ul>
+                                        @if (@item.EmployeeLinkedIn == "")
+                                        {
+                                            <a disabled class="btn btn-social-icon btn-linkedin btn-circle btn-h-auto">
+                                                <span class="fa fa-linkedin "></span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="@item.EmployeeLinkedIn" class="btn btn-social-icon btn-linkedin btn-circle btn-h-auto" target="_blank">
+                                                <span class="fa fa-linkedin"></span>
+                                            </a>
+                                        }
+                                        @if (@item.EmployeeFacebook == "")
+                                        {
+                                            <a disabled class="btn btn-social-icon btn-facebook btn-circle btn-h-auto ">
+                                                <span class="fa fa-facebook"></span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="@item.EmployeeFacebook" class="btn btn-social-icon btn-facebook btn-circle btn-h-auto" target="_blank">
+                                                <span class="fa fa-facebook"></span>
+                                            </a>
+                                        }
+
+                                        @if (@item.EmployeeTwitter == "")
+                                        {
+                                            <a disabled class="btn btn-social-icon btn-twitter btn-circle btn-h-auto ">
+                                                <span class="fa fa-twitter"></span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="@item.EmployeeTwitter" class="btn btn-social-icon btn-twitter btn-circle btn-h-auto" target="_blank">
+                                                <span class="fa fa-twitter"></span>
+                                            </a>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <ul class="tableList">
+                                            <li class="font-bold">
+                                                <i class="fa fa-building"></i>
+                                                @item.CompanyName
+                                            </li>
+                                            <li>
+                                                <i class="fa fa-link"></i>
+                                                @item.CompanyURL
+                                            </li>
+                                            @*<li>
+                                                    <i class="fa fa-dollar"></i>
+                                                    @item.Revenue
+                                                </li>
+                                                <li>
+                                                    <i class="fa fa-users"></i>
+                                                    @item.EmployeeSize
+                                                </li>*@
+                                        </ul>
+
+                                        @if (@item.CompanyLinkedin == "")
+                                        {
+                                            <a disabled class="btn btn-social-icon btn-linkedin btn-circle btn-h-auto ">
+                                                <span class="fa fa-linkedin "></span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="@item.CompanyLinkedin" class="btn btn-social-icon btn-linkedin btn-circle btn-h-auto" target="_blank">
+                                                <span class="fa fa-linkedin"></span>
+                                            </a>
+                                        }
+                                        @if (@item.CompanyFacebook == "")
+                                        {
+                                            <a disabled class="btn btn-social-icon btn-facebook btn-circle btn-h-auto">
+                                                <span class="fa fa-facebook"></span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="@item.CompanyFacebook" class="btn btn-social-icon btn-facebook btn-circle btn-h-auto" target="_blank">
+                                                <span class="fa fa-facebook"></span>
+                                            </a>
+                                        }
+                                        @if (@item.Companytwitter == "")
+                                        {
+                                            <a disabled class="btn btn-social-icon btn-twitter btn-circle btn-h-auto ">
+                                                <span class="fa fa-twitter"></span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="@item.Companytwitter" class="btn btn-social-icon btn-twitter btn-circle btn-h-auto" target="_blank">
+                                                <span class="fa fa-twitter"></span>
+                                            </a>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <ul class="tableList">
+                                            <li>
+                                                <i class="fa fa-envelope"></i>
+                                                @item.Email
+                                            </li>
+                                            @*<li>
+                                                    <i class="fa fa-mobile-phone"></i>
+                                                    @item.DirectPhone
+                                                </li>*@
+                                            <li>
+                                                <i class="fa fa-phone"></i>
+                                                @item.Phone
+                                            </li>
+                                            <li>
+                                                <i class="fa fa-fax"></i>
+                                                @item.Fax
+                                            </li>
+                                        </ul>
+                                    </td>
+
+                                    <td>
+                                        <ul class="tableList">
+                                            @*<li>
+                                                    <i class="fa fa-map-marker"></i>
+                                                    @item.Address
+                                                </li>*@
+                                            <li class="font-bold">
+                                                @item.Country
+                                            </li>
+                                            <li>@item.State</li>
+                                            <li>
+                                                @item.City
+                                            </li>
+
+                                        </ul>
+                                    </td>
+
+                                </tr>
+
+                            }
+                        </tbody>
+                    </table>
+
+                    @*<table id="search-result" class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
+                                    <th>Title</th>
+                                    <th>Email</th>
+                                    <th>Direct Phone</th>
+                                    <th>Employee Linkedin</th>
+                                    <th>Department</th>
+                                    <th>Employee Facebook</th>
+                                    <th>Employee twitter</th>
+                                    <th>Company Name</th>
+                                    <th>Country</th>
+                                    <th>Company URL</th>
+                                    <th>Address</th>
+                                    <th>City</th>
+                                    <th>Phone</th>
+                                    <th>Fax</th>
+                                    <th>Zip Code</th>
+                                    <th>State</th>
+                                    <th>Employee Size</th>
+                                    <th>Timezone</th>
+                                    <th>Sub Industry</th>
+                                    <th>Industry Type</th>
+                                    <th>Company Linkedin</th>
+                                    <th>Company Facebook</th>
+                                    <th>Company Twitter</th>
+                                    <th>SIC Code</th>
+                                    <th>Revenue</th>
+                                    <th>About</th>
+                                    <th>Extension</th>
+                                    <th>Region Code</th>
+                                    <th>Technology</th>
+                                    <th>Keywords</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (var item in Model.headers)
+                                {
+
+                                    <tr>
+                                        <td class="fNameCls">@item.FirstName</td>
+                                        <td class="lNameCls">@item.LastName</td>
+                                        <td class="titleCls">@item.Title</td>
+                                        <td class="emailCls">@item.Email</td>
+                                        <td class="phoneCls">@item.DirectPhone</td>
+                                        <td class="linkedInCLs">@item.EmployeeLinkedIn</td>
+                                        <td class="departmentCls">@item.Department</td>
+                                        <td class="fbCls">@item.EmployeeFacebook</td>
+                                        <td class="twitterCls">@item.EmployeeTwitter</td>
+                                        <td>@item.CompanyName</td>
+                                        <td>@item.Country</td>
+                                        <td>@item.CompanyURL</td>
+                                        <td>@item.Address</td>
+                                        <td>@item.City</td>
+                                        <td>@item.Phone</td>
+                                        <td>@item.Fax</td>
+                                        <td>@item.ZipCode</td>
+                                        <td>@item.State</td>
+                                        <td>@item.EmployeeSize</td>
+                                        <td>@item.TimeZone</td>
+                                        <td>@item.SubIndustry</td>
+                                        <td>@item.IndustryType</td>
+                                        <td>@item.CompanyLinkedin</td>
+                                        <td>@item.CompanyFacebook</td>
+                                        <td>@item.Companytwitter</td>
+                                        <td>@item.SIC_code</td>
+                                        <td>@item.Revenue</td>
+                                        <td>@item.About</td>
+                                        <td class="extensionCls">@item.Extension</td>
+                                        <td>@item.RegionCode</td>
+                                        <td>@item.Technology</td>
+                                        <td>@item.Keywords</td>
+
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>*@
+                </div>
+                <!--datatable end here-->
+            </div>
+        </div>
+    </div>
+    <!--end right side -->
+</div>
+
+
+<!--start update single record modal-->
+<div id="contact-show-record" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+
+        <!--modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" onclick="ContactsClose()" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title">
+                    Contacts Information
+                </h3>
+            </div>
+            <div class="modal-body all-pad-0">
+                <div class="modal-size">
+
+                    <table id="Contacts-Details" class="table">
+
+                        <tbody>
+
+                            @*@foreach (var item in Model.headers)
+                                {*@
+
+                            <tr>
+                                <th>First Name</th>
+                                <td id="fnameId"></td>
+                            </tr>
+                            <tr>
+                                <th>Last Name</th>
+                                <td id="lnameId"></td>
+                            </tr>
+                            <tr>
+                                <th>Title</th>
+                                <td id="TitleDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Email</th>
+                                <td id="emailDetailsId"></td>
+                            </tr>
+
+                            <tr>
+                                <th>Direct Phone</th>
+                                <td id="DirectPhoneDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Employee Linkedin </th>
+                                <td id="EmpLinkedinDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th> Department</th>
+                                <td id="DepartmentDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Employee Facebook</th>
+                                <td id="EmpFbDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Employee twitter</th>
+                                <td id="EmpTwitterDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Company Name</th>
+                                <td id="CmpNameDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Country</th>
+                                <td id="CountryDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Company URL</th>
+                                <td id="UrlDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Address</th>
+                                <td id="AddressDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>City</th>
+                                <td id="CityDetailsId"></td>
+                            </tr>
+
+                            <tr>
+                                <th>Phone</th>
+                                <td id="PhoneDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Fax</th>
+                                <td id="FaxDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Zip Code</th>
+                                <td id="ZipCodeDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>State</th>
+                                <td id="StateDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Employee Size</th>
+                                <td id="EmpSizeDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Timezone</th>
+                                <td id="TimezoneDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Sub Industry</th>
+                                <td id="SubIndustryDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Industry Type</th>
+                                <td id="IndustryDetailsId"> </td>
+                            </tr>
+                            <tr>
+                                <th>Company Linkedin</th>
+                                <td id="CmpLinkedinDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th> Company Facebook</th>
+                                <td id="CmpFbDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Company Twitter</th>
+                                <td id="CmpTwitterDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>SIC Code</th>
+                                <td id="SicCodeDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Revenue</th>
+                                <td id="RevenueDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>About</th>
+                                <td id="AboutId"></td>
+                            </tr>
+
+                            <tr>
+                                <th>Extension</th>
+                                <td id="ExtensionDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Region Code</th>
+                                <td id="RegionCodeDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Technology</th>
+                                <td id="TechnologyDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Keywords</th>
+                                <td id="KeywordsDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Seniority Level</th>
+                                <td id="SLevelDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>EmployeeSize Range</th>
+                                <td id="EmpSizeRangeDetailsId"></td>
+                            </tr>
+                            <tr>
+                                <th>Revenue Range</th>
+                                <td id="RevenueRangeDetailsId"></td>
+                            </tr>
+                            @*<tr>
+                                    <th>LeadProfileID</th>
+                                    <t" hidden></td>
+                                </tr>*@
+
+                            @*}*@
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+        <!--modal content-->
+
+    </div>
+</div>
+
+<!--modal content-->
+<div id="contact-update-record" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+
+        <!--modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" onclick="ContactsClose()" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title">
+                    Update Record
+                </h3>
+                <h5 class="text-danger">
+                    Updated records will reflect after one week.
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="modal-size">
+                    <!--upadate content-->
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" id="CUpdateFirstName" class="form-control" />
+                                <p id="FirstNameAlert" class="text-danger" hidden>Invalid First Name</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" id="CUpdateLastName" class="form-control" />
+                                <p id="LastNameAlert" class="text-danger" hidden>Invalid Last Name</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input type="text" id="CUpdateTitle" class="form-control" />
+                                <p id="TitleAlert" class="text-danger" hidden>Invalid Title</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="text" id="CUpdateEmail" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Direct Phone</label>
+                                <input type="text" id="CUpdateDirectPhone" class="form-control" />
+                                <p id="DirectPhoneAlert" class="text-danger" hidden>Invalid Direct Phone</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Employee Linkedin</label>
+                                <input type="text" id="CUpdateEmployeeLinkedin" class="form-control" />
+                                <p id="EmployeeLinkedInAlert" class="text-danger" hidden>Invalid Employee Linkedin</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Department</label>
+                                <input type="text" id="CUpdateDepartment" class="form-control" />
+                                <p id="departmentAlert" class="text-danger" hidden>Invalid Department</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Employee Facebook</label>
+                                <input type="text" id="CUpdateEmployeeFacebook" class="form-control" />
+                                <p id="EmployeeFacebookAlert" class="text-danger" hidden>Invalid Employee Facebook</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Employee twitter</label>
+                                <input type="text" id="CUpdateEmployeeTwitter" class="form-control" />
+                                <p id="EmployeeTwitterAlert" class="text-danger" hidden>Invalid Employee twitter</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Extension</label>
+                                <input type="text" id="CExtension" class="form-control" />
+                                <p id="ExtensionAlert" class="text-danger" hidden>Invalid Extension</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Seniority Level</label>
+                                <input type="text" id="CSeniorityLevel" class="form-control" />
+                                <p id="SeniorityLevelAlert" class="text-danger" hidden>Invalid Seniority Level</p>
+                            </div>
+                        </div>
+                        <input type="hidden" id="leadprofileId" class="form-control" />
+                    </div>
+
+
+                    <!--upadate content-->
+                </div>
+            </div>
+            <div class="modal-footer">
+                @*<button type="button" onclick="ContactsClose()" class="btn btn-primary btn-rounded" data-dismiss="modal">Close</button>*@
+                <button type="button" id="ContactsSaveBtn" class="btn btn-primary btn-rounded">Save</button>
+            </div>
+        </div>
+        <!--modal content-->
+
+    </div>
+</div>
+
+
+<!--end update single record modal-->
+<!--start update single record modal-->
+<div id="contact-show-record" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+
+        <!--modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" onclick="ContactsClose()" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title">
+                    Contacts Information
+                </h3>
+            </div>
+            <div class="modal-body all-pad-0">
+                <div class="modal-size">
+
+                    <table id="Contacts-Details-Bulk" class="table">
+
+                        <tbody>
+
+                            @*@foreach (var item in Model.headers)
+                                {*@
+                            <tr>
+                                <th>Title</th>
+                                <td id="TitleDetailsIdBulk"></td>
+                            </tr>
+                            <tr>
+                                <th>SeniorityLevel</th>
+                                <td id="SeniorityLevelDetailsIdBulk"></td>
+                            </tr>
+                            <tr>
+                                <th> Department</th>
+                                <td id="DepartmentDetailsId"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+        <!--modal content-->
+
+    </div>
+</div>
+
+<!--modal content-->
+<div id="contact-update-record-Bulk" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+
+        <!--modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" onclick="ContactsClose()" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title">
+                    Update Record
+                </h3>
+                <h5 class="text-danger">
+                    Updated records will reflect after few hours.
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="modal-size">
+                    <!--upadate content-->
+                    <div class="row">
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input type="text" id="BUpdateTitle" class="form-control" />
+                                <p id="BTitleAlert" class="text-danger" hidden>Invalid Title</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Department</label>
+                                <input type="text" id="BUpdateDepartment" class="form-control" />
+                                <p id="BdepartmentAlert" class="text-danger" hidden>Invalid Department</p>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Seniority Level</label>
+                                <input type="text" id="BSeniorityLevel" class="form-control" />
+                                <p id="BSeniorityLevelAlert" class="text-danger" hidden>Invalid Seniority Level</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!--upadate content-->
+                </div>
+            </div>
+            <div class="modal-footer">
+                @*<button type="button" onclick="ContactsClose()" class="btn btn-primary btn-rounded" data-dismiss="modal">Close</button>*@
+                <button type="button" id="ContactsSaveBtnBulk" class="btn btn-primary btn-rounded">Save</button>
+            </div>
+        </div>
+        <!--modal content-->
+
+    </div>
+</div>
+<!--multiselect plugins-->
+<link href="~/Content/plugins/chosen_multiselect/chosen.css" rel="stylesheet" />
+<script src="~/Content/plugins/chosen_multiselect/chosen.jquery.js"></script>
+
+<!--multiselect plugins-->
+<!--kendoTooltip plugins-->
+<link href="~/Content/plugins/tooltip/common.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/rtl.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/silver.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/mobile.all.min.css" rel="stylesheet" />
+<script src="~/Content/plugins/tooltip/all.min.js"></script>
+<!--kendoTooltip plugins-->
+<!--start sweet alert plugins-->
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+<!--end sweet alert plugins-->
+<!--bootstrap toggle master*/-->
+<link href="~/Content/plugins/bootstrap-toggle-master/bootstrap-toggle.min.css" rel="stylesheet" />
+<script src="~/Content/plugins/bootstrap-toggle-master/bootstrap-toggle.min.js"></script>
+<!--bootstrap toggle master*/-->
+
+<!--New plugin link*/-->
+@*<link rel="stylesheet" href="/path/to/cdn/bootstrap.min.css" />
+    <link href="magicsuggest.css" rel="stylesheet" />*@
+
+<script type="text/javascript">
+    //chosen start here multiselect plugins
+    var config = {
+        '.chosen-select': { max_selected_options: 10 },
+        '.chosen-select-deselect': { allow_single_deselect: true },
+        '.chosen-select-no-single': { disable_search_threshold: 10 },
+        '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+        '.chosen-select-width': { width: "95%" }
+    }
+    for (var selector in config) {
+        $(selector).chosen(config[selector]);
+    }
+
+
+
+
+    /*chosen end here  multiselect plugins*/
+    /*start data display tooltip kendoTooltip plugins*/
+    $("#nwcnt-search-result").kendoTooltip({
+        filter: "td ul.tableList li",
+        show: function (e) {
+            if (this.content.text() != "") {
+                $('[role="tooltip"]').css("visibility", "visible");
+            }
+        },
+        hide: function () {
+            $('[role="tooltip"]').css("visibility", "hidden");
+        },
+        content: function (e) {
+            var element = e.target[0];
+            if (element.offsetWidth < element.scrollWidth) {
+                return e.target.text();
+            } else {
+                return "";
+            }
+        }
+    });
+    /*end data display tooltip kendoTooltip plugins*/
+
+
+
+
+    /*datatables start here*/
+    $(document).ready(function () {
+        $('#nwcnt-search-result').DataTable
+            ({
+                "paging": false,
+                "info": false,
+                "filter": true, // this is for disable filter (search box)
+                "orderMulti": false,
+                "searching": false,
+                "scrollX": true, //true
+                "scrollY": 'calc(100vh - 150px)',//true
+                "bSort": false
+            });
+    });
+    /*datatables end here*/
+</script>
+
+<script>
+
+    $(document).ready(function () {
+        //$(".ValTitle").attr('hidden', true);
+        //$(".ValTitle").attr('readonly', true);
+
+
+    /*display messages on click textbox Contacts*/
+        //$('.ValTitle').click(function () {
+        //    $('#cntTitle').removeClass('v-hide');
+        //});
+        $('.ValTitle').blur(function () {
+            $('#cntTitle').addClass('v-hide');
+        });
+
+        $('.ValCompanyName, #CompanyNameId_chosen').click(function () {
+            $('#cntCname').removeClass('v-hide');
+        });
+        $('.ValCompanyName, #CompanyNameId_chosen').blur(function () {
+            $('#cntCname').addClass('v-hide');
+        });
+
+        //$('.ValEmployeesSize, #EmployeesSizeId_chosen').click(function () {
+        //    $('#cntEmpsize').removeClass('v-hide');
+        //});
+        //$('.ValEmployeesSize, #EmployeesSizeId_chosen').blur(function () {
+        //    $('#cntEmpsize').addClass('v-hide');
+        //});
+
+        $('.ValEmployeesDepartment, #EmployeesDepartmentId_chosen').click(function () {
+            $('#cntEdept').removeClass('v-hide');
+        });
+        $('.ValEmployeesDepartment, #EmployeesDepartmentId_chosen').blur(function () {
+            $('#cntEdept').addClass('v-hide');
+        });
+
+        $('.ValPer, #PerCompanyId_chosen').click(function () {
+            $('#cntCmp').removeClass('v-hide');
+        });
+        $('.ValPer, #PerCompanyId_chosen').blur(function () {
+            $('#cntCmp').addClass('v-hide');
+        });
+
+        $('.ValIndustry, #IndustryId_chosen').click(function () {
+            $('#cntIndstry').removeClass('v-hide');
+        });
+        $('.ValIndustry, #IndustryId_chosen').blur(function () {
+            $('#cntIndstry').addClass('v-hide');
+        });
+
+        //$('.ValSubIndustry, #SubIndustryId_chosen').click(function () {
+        //    $('#cntSindustry').removeClass('v-hide');
+        //});
+        //$('.ValSubIndustry, #SubIndustryId_chosen').blur(function () {
+        //    $('#cntSindustry').addClass('v-hide');
+        //});
+
+        $('.ValCountry, #CountryId_chosen').click(function () {
+            $('#cntCntry').removeClass('v-hide');
+        });
+        $('.ValCountry, #CountryId_chosen').blur(function () {
+            $('#cntCntry').addClass('v-hide');
+        });
+
+        $('.ValState, #StateId_chosen').click(function () {
+            $('#cntState').removeClass('v-hide');
+        });
+        $('.ValState, #StateId_chosen').blur(function () {
+            $('#cntState').addClass('v-hide');
+        });
+
+        $('.ValCity, #CityId_chosen').click(function () {
+            $('#cntCty').removeClass('v-hide');
+        });
+        $('.ValCity, #CityId_chosen').blur(function () {
+            $('#cntCty').addClass('v-hide');
+        });
+
+        $('.ValZipCode, #ZipCodeId_chosen').click(function () {
+            $('#cntZcode').removeClass('v-hide');
+        });
+        $('.ValZipCode, #ZipCodeId_chosen').blur(function () {
+            $('#cntZcode').addClass('v-hide');
+        });
+
+        $('.ValRevenue, #RevenueId_chosen').click(function () {
+            $('#cntRevne').removeClass('v-hide');
+        });
+        $('.ValRevenue, #RevenueId_chosen').blur(function () {
+            $('#cntRevne').addClass('v-hide');
+        });
+
+        $('.ValSicCode, #SicCodeId_chosen').click(function () {
+            $('#cntScode').removeClass('v-hide');
+        });
+        $('.ValSicCode, #SicCodeId_chosen').blur(function () {
+            $('#cntScode').addClass('v-hide');
+        });
+    /*display messages on click textbox Contacts*/
+
+
+    /*display messages on click textbox Accounts*/
+
+        $('.ValCompanyName, #AccCompanyNameId_chosen').click(function () {
+            $('#acntCname').removeClass('v-hide');
+        });
+        $('.ValCompanyName, #AccCompanyNameId_chosen').blur(function () {
+            $('#acntCname').addClass('v-hide');
+        });
+
+        $('.ValEmployeesSize, #AccEmployeesSizeId_chosen').click(function () {
+            $('#acntEsize').removeClass('v-hide');
+        });
+        $('.ValEmployeesSize, #AccEmployeesSizeId_chosen').blur(function () {
+            $('#acntEsize').addClass('v-hide');
+        });
+
+        $('.ValAccountIndustry, #AccIndustryId_chosen').click(function () {
+            $('#acntIndstry').removeClass('v-hide');
+        });
+        $('.ValAccountIndustry, #AccIndustryId_chosen').blur(function () {
+            $('#acntIndstry').addClass('v-hide');
+        });
+
+        //$('.ValAccountSubIndustry, #AccSubIndustryId_chosen').click(function () {
+        //    $('#acntSindustry').removeClass('v-hide');
+        //});
+        //$('.ValAccountSubIndustry, #AccSubIndustryId_chosen').blur(function () {
+        //    $('#acntSindustry').addClass('v-hide');
+        //});
+
+        $('.ValCountry, #AccCountryId_chosen').click(function () {
+            $('#acntCntry').removeClass('v-hide');
+        });
+        $('.ValCountry, #AccCountryId_chosen').blur(function () {
+            $('#acntCntry').addClass('v-hide');
+        });
+
+        $('.ValAccountState, #AccStateId_chosen').click(function () {
+            $('#acntState').removeClass('v-hide');
+        });
+        $('.ValAccountState, #AccStateId_chosen').blur(function () {
+            $('#acntState').addClass('v-hide');
+        });
+
+        $('.ValAccountCity, #AccCityId_chosen').click(function () {
+            $('#acntCity').removeClass('v-hide');
+        });
+        $('.ValAccountCity, #AccCityId_chosen').blur(function () {
+            $('#acntCity').addClass('v-hide');
+        });
+
+        $('.ValAccountZipCode, #AccZipCodeId_chosen').click(function () {
+            $('#acntZcode').removeClass('v-hide');
+        });
+        $('.ValAccountZipCode, #AccZipCodeId_chosen').blur(function () {
+            $('#acntZcode').addClass('v-hide');
+        });
+
+        $('.ValAccountRevenue, #AccRevenueId_chosen').click(function () {
+            $('#acntRevne').removeClass('v-hide');
+        });
+        $('.ValAccountRevenue, #AccRevenueId_chosen').blur(function () {
+            $('#acntRevne').addClass('v-hide');
+        });
+
+        $('.ValAccountSicCode, #AccSicCodeId_chosen').click(function () {
+            $('#acntScode').removeClass('v-hide');
+        });
+        $('.ValAccountSicCode, #AccSicCodeId_chosen').blur(function () {
+            $('#acntScode').addClass('v-hide');
+        });
+
+
+
+
+
+
+
+        /*contacts refresh all buttons start here*/
+        $("#cnt-hd-keywords").click(function () {
+            $(".clrkeywords").click();
+        });
+        $("#cnt-hd-fname").click(function () {
+            $("#FirstName").val('');
+            $("#LastName").val('');
+        });
+        $("#cnt-hd-employee").click(function () {
+            $(".clrEmployee").click();
+        });
+        $("#cnt-hd-title").click(function () {
+            $(".clrTitle").click();
+            $(".Department").click();
+            $(".clrSeniority").click();
+        });
+        $("#cnt-hd-company").click(function () {
+          $(".clrCompany").click();
+            $("#CmpURLId option:selected").text('').trigger('chosen:updated');
+            $('#CompanyUrlToggleId').prop('checked', false).change();
+           // $("#CmpURLId").val('').trigger('chosen:updated');
+        });
+        $("#cnt-hd-industry").click(function () {
+             $(".clrIndustry").click();
+            $(".clrSub").click();
+            $(".clrSic").click();
+        });
+        $("#cnt-hd-location").click(function () {
+           $(".clrCountry").click();
+            $(".clrState").click();
+            $(".clrCity").click();
+            $(".clrZipcode").click();
+        });
+        $("#cnt-hd-revenue").click(function () {
+             $(".clrRevenue").click();
+        });
+        $("#cnt-hd-technology").click(function () {
+           $(".clrTechnology").click();
+        });
+        /*contacts refresh all buttons end here*/
+    });
+
+    $(".search-field").on('keyup', 'input', function (e) {
+        if (e.keyCode == 13) {
+
+              var text = $(this).val().trim();
+              var searchVal = text;
+              var regex = /^[a-zA-Z0-9-$,&.'\/ ]+$/;
+              if (regex.test(text) == true) {
+                  var value = $(this).attr('value');
+                  if (value.includes("Account")) {
+                      var AccFieldType = value.substring(7);
+                      GetAccountValues(searchVal, AccFieldType);
+                  }
+                  else if (value == "SubIndustry" || value == "State" || value == "City" || value == "ZipCode") {
+                      if (value == "SubIndustry") {
+                          var Industry = $("#IndustryId").val();
+
+                          GetValues_Depedancy(text, value, Industry);
+
+
+                      }
+                      if (value == "State") {
+                          var Country = $("#CountryId").val();
+                          if (Country != "") {
+                              GetValues_Depedancy(text, value, Country);
+
+                          }
+                      }
+                      if (value == "City") {
+                          var State = $("#StateId").val();
+                          if (State != "") {
+
+                              GetValues_Depedancy(text, value, State);
+
+                          }
+
+                      }
+                      if (value == "ZipCode") {
+                          var City = $("#CityId").val();
+                          if (City != "") {
+                              GetValues_Depedancy(text, value, City);
+                          }
+
+                      }
+
+
+
+                  }
+                  else {
+
+                      GetValues(text, value);
+                  }
+              }
+          }
+        else {
+
+            var value = $(this).attr('value');
+            if (value == "Title") {
+                var Titleall = $("#TitleId").chosen().val();
+                if (Titleall.length < 10) {
+                    $("#addtitle").addClass('fa-plus-square');
+                    var text1 = $(this).val().trim();
+                    $("#addtitle").text(" Add '" + text1 + "'");
+                    $("#Titletxt").val(text1);
+                    $(".Drop-Title").attr('hidden', true);
+                }
+                else
+                {
+                     $('#cntTitle').removeClass('v-hide');
+                }
+            }
+            if (value == "keywords") {
+                var Keywords = $("#keywordsId").chosen().val();
+                if (Keywords.length < 10)
+                {
+                     $("#addkeywords").addClass('fa-plus-square');
+                    var text1 = $(this).val().trim();
+                    $("#addkeywords").text(" Add '" + text1 + "'");
+                    $("#keywordstxt").val(text1);
+                    $(".Drop-keywords").attr('hidden', true);
+                }
+                else
+                {
+                     $('#KeywordErrorId').show();
+                }
+
+            }
+          }
+    });
+
+
+     $("#TitleId").change(function () {
+        $("#Titletxt").val("");
+    });
+    $( ".ValTitle" ).focus(function() {
+        $("#divaddttl").attr('hidden', false);
+    });
+
+
+    function Addtitleindropdown() {
+         $(".ValTitle").attr('hidden', false);
+        var titletxtboxval = $("#Titletxt").val();
+         var regex = /^[a-zA-Z-$,&.']+$([^\s]*)/;
+        if (regex.test(titletxtboxval) == true) {
+              $("#clicontErrtitleSpanId").hide();
+            $("#TitleId").prepend('<option value="' + titletxtboxval + '" selected>' + titletxtboxval + '</option>');
+            $("#TitleId").trigger("chosen:updated");
+            $("#Titletxt").val('');
+            $("#addtitle").text("");
+            $(".ValTitle").focus();
+        }
+        else
+        {
+              $("#clicontErrtitleSpanId").show();
+            $("#Titletxt").val('');
+            $("#addtitle").text("");
+             $(".ValTitle").focus();
+        }
+    }
+
+      $("#keywordsId").change(function () {
+        $("#keywordstxt").val("");
+    });
+    $( ".Valkeywords" ).focus(function() {
+        $("#divaddkeywords").attr('hidden', false);
+});
+     function Addkeywordsindropdown() {
+         $(".Valkeywords").attr('hidden', false);
+        var keywordstxtboxval = $("#keywordstxt").val();
+         var regex = /^[a-zA-Z0-9-$,&.']+$([^\s]*)/;
+         if (regex.test(keywordstxtboxval) == true) {
+            $("#clicontErrKeySpanId").hide();
+            $("#keywordsId").prepend('<option value="' + keywordstxtboxval + '" selected>' + keywordstxtboxval + '</option>');
+            $("#keywordsId").trigger("chosen:updated");
+            $("#keywordstxt").val('');
+            $("#addkeywords").text("");
+            $(".Valkeywords").focus();
+         }
+          else
+         {
+             $("#clicontErrKeySpanId").show();
+              $("#keywordstxt").val('');
+             $("#addkeywords").text(" ");
+             $(".Valkeywords").focus();
+         }
+         
+    }
+     $(".chosen-search input").keyup(function (e) {
+        if (e.keyCode == 13) {
+            var text = $(this).val().trim();
+            var regex = /^[a-zA-Z0-9-,&.'\/ ]+$/;
+            if (regex.test(text) == true) {
+                var FieldType = $(this).attr('value');
+                if (FieldType.includes("Account"))
+                {
+                    var AcFieldType = FieldType.substring(7);
+                    GetAccountValues(text, AcFieldType);
+                }
+                else
+                {
+                     GetValues(text, FieldType);
+                }
+            }
+        }
+     });
+     $(".ValIndustry").blur(function () {
+        var Industry = $("#IndustryId").val();
+                        GetValues_Depedancy("", "SubIndustry", Industry);
+
+     });
+    var isLoading_GetValues_Depedancy = false;
+    function GetValues_Depedancy(text, value, DepedentValue) {
+        if (!isLoading_GetValues_Depedancy) {
+            isLoading_GetValues_Depedancy = true;
+            $.ajax({
+                type: "Post",
+                url: '@Url.Action("BindSearchFiltersDepedent", "Search")',
+                data: { 'search': text, 'FieldType': value, 'DepedentValue': DepedentValue },
+                dataType: 'text',
+                success: function (resp) {
+
+                    var json = $.parseJSON(resp);
+                    var jsondata = JSON.parse(json);
+                    $.each(jsondata, function (index, val) {
+                        if (val != null) {
+                            $("#" + value + "Id").prepend('<option value="' + val + '">' + val + '</option>');
+                            $("#" + value + "Id").trigger("chosen:updated");
+                        }
+                    });
+                    isLoading_GetValues_Depedancy = false;
+                },
+                failure: function (resp) {
+                    isLoading_GetValues_Depedancy = false;
+                },
+                error: function (jqXHR, exception) {
+                    isLoading_GetValues_Depedancy = false;
+                    ErrorFunc(jqXHR, exception);
+                }
+            });
+    }
+    }
+
+    function ClearContactFilters() {
+        $("#FirstName").val('');
+        $("#LastName").val('');
+        $("#clicontErrKeySpanId").hide();
+        //$("#EmployeesSizeId").val('').trigger('chosen:updated');
+          $("#clicontErrtitleSpanId").hide();
+        //$("#TitleId").val('').trigger('chosen:updated');
+        //$("#EmployeesDepartmentId").val('').trigger('chosen:updated');
+        //$("#SeniorityLevelId").val('').trigger('chosen:updated');
+
+        //$("#TitleId").val('').trigger('chosen:updated');
+        //$("#EmployeesDepartmentId").val('').trigger('chosen:updated');
+        //$("#SeniorityLevelId").val('').trigger('chosen:updated');
+
+        //$("#CompanyNameId option:selected").text('').trigger('chosen:updated');
+        //$("#CmpURLId").val('').trigger('chosen:updated');
+
+        //$("#IndustryId").chosen().val('').trigger('chosen:updated');
+        //$("#SubIndustryId").chosen().val('').trigger('chosen:updated');
+        //$("#SicCodeId").chosen().val('').trigger('chosen:updated');
+
+        //$("#CountryId").chosen().val('').trigger('chosen:updated');
+        //$("#StateId").chosen().val('').trigger('chosen:updated');
+        //$("#CityId").chosen().val('').trigger('chosen:updated');
+        //$("#ZipCodeId").val('').trigger('chosen:updated');
+
+        //$("#RevenueId").chosen().val('').trigger('chosen:updated');
+        //$("#TechnologyId").val('').trigger('chosen:updated');
+
+        $(".search-choice-close").click();
+        /*toggle*/
+        $('#CompanyUrlToggleId').prop('checked', false).change();
+        $('#HasDirectPhoneId').prop('checked', false).change();
+
+
+    }
+
+
+
+    var isLoading_GetValues = false;
+    function GetValues(text, value) {
+        if (!isLoading_GetValues) {
+            isLoading_GetValues = true;
+            $.ajax({
+                type: "Post",
+                url: '@Url.Action("BindSearchFilters", "Search")',
+                data: { 'search': text, 'FieldType': value },
+                dataType: 'text',
+                success: function (resp) {
+
+                    var json = $.parseJSON(resp);
+                    var jsondata = JSON.parse(json);
+                    $.each(jsondata, function (index, val) {
+                        if (val != null) {
+                            $("#" + value + "Id").prepend('<option value="' + val + '">' + val + '</option>');
+                            $("#" + value + "Id").trigger("chosen:updated");
+                        }
+                    });
+                    isLoading_GetValues = false;
+                },
+                failure: function (resp) {
+                    isLoading_GetValues = false;
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                        alert('Requested JSON parse failed.');
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                }
+            });
+    }
+
+    }
+     function GetAccountValues(text, value) {
+
+         $.ajax({
+                type: "Post",
+                url: '@Url.Action("BindSearchFilters", "Search")',
+                data: { 'search': text, 'FieldType': value },
+                dataType: 'text',
+                success: function (resp) {
+                    var json = $.parseJSON(resp);
+                    var jsondata = JSON.parse(json);
+                    $.each(jsondata, function (index, val) {
+                        if (val != null) {
+                            $("#Acc" + value + "Id").prepend('<option value="' + val + '">' + val + '</option>');
+                            $("#Acc" + value + "Id").trigger("chosen:updated");
+                        }
+                    });
+
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                        alert('Requested JSON parse failed.');
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                }
+            });
+
+    }
+
+        function IsValidName(Name) {
+        var re = new RegExp("^[a-zA-Z]{0,50}$");
+        if (re.test(Name)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+
+    function GetResult() {
+
+        var FirstName = $("#FirstName").val().trim();
+        var LastName = $("#LastName").val().trim();
+        if (FirstName != null || FirstName != "") {
+            var isValidFname = IsValidName(FirstName);
+            if (isValidFname == false) {
+                $("#FnameErr").show();
+            }
+        }
+        if (LastName != null || LastName != "") {
+            var isValidLname = IsValidName(LastName);
+            if (isValidLname == false) {
+                $("#LnameErr").show();
+            }
+        }
+        if (isValidFname == true && isValidLname == true) {
+            //var FullName = strName.replace(/\s/g, '');
+            var Title = $("#TitleId").chosen().val();
+        var SeniorityLevel = $("#SeniorityLevelId").chosen().val();
+        var SicCode = $("#SicCodeId").chosen().val();
+        var CompanyName = $("#CompanyNameId").chosen().val();
+        var CompantNameToggleOn = $("#CompanyNameToggleId").is(":Checked");
+        if (CompantNameToggleOn == true) {
+            CompanyName = CompanyName + '`true';
+        }
+        var CompanyUrl = $("#CmpURLId").val().trim();
+        var CompanyUrlToggle = $("#CompanyUrlToggleId").is(":Checked");
+        if (CompanyUrlToggle == true) {
+            CompanyUrl = CompanyUrl;
+
+        }
+        var EmployeeSize = $("#EmployeesSizeId").chosen().val();
+        var EmpSizeToggle = $("#EmployeesSizeToggleId").is(":Checked");
+        if (EmpSizeToggle == true) {
+            EmployeeSize = EmployeeSize + '`true';
+        }
+
+        var EmpDepartment = $("#EmployeesDepartmentId").chosen().val();
+        var PerCompanyContact = $("#PerCompanyId").val();
+        var Industry = $("#IndustryId").chosen().val();
+        var SubIndustry = $("#SubIndustryId").chosen().val();
+        var Country = $("#CountryId").chosen().val();
+        var State = $("#StateId").chosen().val();
+        var City = $("#CityId").chosen().val();
+        var Revenue = $("#RevenueId").chosen().val();
+        var Technology = $("#TechnologyId").chosen().val();
+        //var splitTech = Technology.split(',');
+        // $("#TechnologyErrorId").hide();
+
+        var Keywords = $("#keywordsId").chosen().val();
+        //var Keyword = $("#KeywordId").val().trim();
+        $("#KeywordErrorId").hide();
+        var HasDirectPhone = $("#HasDirectPhoneId").is(":checked");
+        var ZipCode = $("#ZipCodeId").chosen().val();
+
+        var model = { "FirstName": FirstName, "LastName": LastName, "CompanyName": CompanyName, "PerCompanyContact": PerCompanyContact, "EmployeeSize": EmployeeSize, "Title": Title, "SeniorityLevel": SeniorityLevel, "CompanyUrl": CompanyUrl, "EmployeeDepartment": EmpDepartment, "IndustryType": Industry, "SubIndustry": SubIndustry, "Keywords": Keywords, "City": City, "State": State, "Country": Country, "ZipCode": ZipCode, "Revenue": Revenue, "Technology": Technology, "HasDirectPhone": HasDirectPhone, "SicCode": SicCode, "CompanyUrlToggle": CompanyUrlToggle };
+
+        if ((LastName == "") && (HasDirectPhone == false) && (FirstName == "") && (Title.length == 0) && (SeniorityLevel.length == 0) && (CompanyName == "") && (CompanyUrl == "") && (EmployeeSize == "") && (EmpDepartment.length == 0) && (Industry.length == 0) && (SubIndustry.length == 0) && (Country == "") && (State == "") && (City == "") && (Technology == "") && (Keywords.length == "") && (ZipCode.length == 0) && (SicCode.length == 0) && (Revenue.length == 0)) {
+            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgNoFiltersSelected' + "", "warning");
+
+        }
+        else {
+            //if ( splitKeyword.length > 4) {
+
+            //    if (splitKeyword.length > 4) {
+            //        $("#KeywordErrorId").show();
+            //    }
+            //}
+            //else {
+            if (model != null) {
+                $(".loader").show();
+            }
+            $.ajax({
+
+                type: "Post",
+                url: '@Url.Action("GetContactsSearchResult", "Search")',
+                data: { "model": model },
+                success: function (resp) {
+
+                    if (resp == "Error Partial") {
+                        window.location.href = "@Url.Action("Error", "Error")";
+                    } else {
+
+                        $("#ContactsResult").html(resp);
+                        $('#demo-table').hide();
+                        var table = $('#contacts-search-result').DataTable
+                            ({
+                                "pagingType": "simple",
+                                "info": false,
+                                "filter": true,
+                                "orderMulti": false,
+                                "searching": true,
+                                "scrollX": true, //true
+                                "scrollY": 'calc(100vh - 150px)'//true
+                                //"pageLength": pageLen,
+                                //"bSort": true
+                            });
+
+                        var recordCount = table.rows().count();
+                        if (recordCount == 0) {
+                            $("#DownloadBtnId").hide();
+                            $("#contacts-search-result_length").hide();
+                        }
+                        else {
+                            $("#DownloadBtnId").show();
+                            $("#contacts-search-result_length").show();
+                        }
+                        if (recordCount < 10) {
+                            $("#contacts-search-result_next").hide();
+                        }
+                        if (recordCount == 0) {
+                            $("#contacts-search-result_previous").hide();
+                        }
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                        window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                }
+
+            });
+            //}
+        }
+    }
+        }
+
+</script>
+
+<script>
+
+
+
+
+    $("#ContactsSaveBtn").click(function () {
+
+        var fName =   $('#CUpdateFirstName').val().trim();
+        var lName = $('#CUpdateLastName').val().trim();
+        var Title = $('#CUpdateTitle').val().trim();
+        var Email = $('#CUpdateEmail').val().trim();
+        var Phone = $('#CUpdateDirectPhone').val().trim();
+        var LinkedIn = $('#CUpdateEmployeeLinkedin').val().trim();
+        var Department = $('#CUpdateDepartment').val().trim();
+        var EmpFb = $('#CUpdateEmployeeFacebook').val().trim();
+        var EmpTwitter = $('#CUpdateEmployeeTwitter').val().trim();
+        var extension = $('#CExtension').val().trim();
+        var Senioritylevel = $('#CSeniorityLevel').val().trim();
+        var leadprofileId = $('#leadprofileId').val().trim();
+
+        var entity = { "FirstName": fName, "LastName": lName, "Title": Title, "Email": Email, "DirectPhone": Phone, "EmployeeLinkedIn": LinkedIn, "Department": Department, "EmployeeFacebook": EmpFb, "EmployeeTwitter": EmpTwitter, "Extension": extension, "LeadProfileID": leadprofileId, "SeniorityLevel": Senioritylevel }
+
+        $.ajax({
+            type: "Post",
+            url: '@Url.Action("UpdateContacts", "Search")',
+            data: { "entity": entity},
+            success: function (result) {
+                if (result.IsValid == true) {
+                    swal({
+                        title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                        text:  "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgUpdateSuccessfully' + "",
+                        type: "success"
+                    }, function () {
+                            GetResult();
+                            ContactsClose();
+                    });
+                    $('#contact-update-record').modal('hide');
+                }
+                else {
+
+                    $.each(result.Message, function (index, val) {
+                        if (val != null) {
+                            val = val.substring(8);
+                            $("#" + val + "Alert").show();
+                        }
+                    });
+                }
+            },
+            error: function (jqXHR, exception) {
+                if (jqXHR.status === 0) {
+                    alert('Not connect.\n Verify Network.');
+                } else if (jqXHR.status == 404) {
+                    alert('Requested page found. [404]');
+                } else if (jqXHR.status == 500) {
+                    alert('Internal Server Error [500]');
+                } else if (exception === 'parsererror') {
+                     window.location.href = "@Url.Action("Login", "Account")";
+                } else if (exception === 'timeout') {
+                    alert('Time out error.');
+                } else if (exception === 'abort') {
+                    alert('Ajax request aborted.');
+                } else {
+                    alert('Uncaught Error.\n' + jqXHR.responseText);
+                }
+            }
+
+            });
+
+    });
+
+
+    $("#ContactsSaveBtnBulk").click(function () {
+        var Title = $('#BUpdateTitle').val().trim();
+        var Department = $('#BUpdateDepartment').val().trim();
+        var Senioritylevel = $('#BSeniorityLevel').val().trim();
+        var entity = { "Title": Title,"Department": Department, "SeniorityLevel": Senioritylevel }
+        $.ajax({
+            type: "Post",
+            url: '@Url.Action("UpdateBulkContacts", "Search")',
+            data: { "entity": entity},
+            success: function (result) {
+                if (result.IsValid == true) {
+                    swal({
+                        title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                        text:  "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgUpdateSuccessfully' + "",
+                        type: "success"
+                    }, function () {
+                            GetResult();
+                            ContactsClose();
+                    });
+                    $('#contact-update-record-Bulk').modal('hide');
+                }
+                else {
+
+                    $.each(result.Message, function (index, val) {
+                        if (val != null) {
+                            val = val.substring(8);
+                            $("#B" + val + "Alert").show();
+                        }
+                    });
+                }
+            },
+            error: function (jqXHR, exception) {
+                if (jqXHR.status === 0) {
+                    alert('Not connect.\n Verify Network.');
+                } else if (jqXHR.status == 404) {
+                    alert('Requested page found. [404]');
+                } else if (jqXHR.status == 500) {
+                    alert('Internal Server Error [500]');
+                } else if (exception === 'parsererror') {
+                     window.location.href = "@Url.Action("Login", "Account")";
+                } else if (exception === 'timeout') {
+                    alert('Time out error.');
+                } else if (exception === 'abort') {
+                    alert('Ajax request aborted.');
+                } else {
+                    alert('Uncaught Error.\n' + jqXHR.responseText);
+                }
+            }
+
+            });
+
+    });
+
+
+</script>
+
+<script>
+
+
+
+
+
+
+    function ContactsClose() {
+        $("#LastNameAlert").hide();
+        $("#FirstNameAlert").hide();
+        $("#TitleAlert").hide();
+        $("#DirectPhoneAlert").hide();
+        $("#EmployeeLinkedInAlert").hide();
+        $("#EmployeeFacebookAlert").hide();
+        $("#departmentAlert").hide();
+        $("#EmployeeTwitterAlert").hide();
+        $("#ExtensionAlert").hide();
+        $("#SeniorityLevelAlert").hide();
+    }
+
+
+
+
+
+</script>
+
+
+<script>
+
+    function ValidateContactDownload() {
+        var StaticData = $('#nwcnt-search-result').html();
+        var IsSelectAll = $(".c_selectAll").is(":checked");
+         if (StaticData != undefined) {
+            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgNoRecords' + "", "warning");
+        }
+         else if (!IsSelectAll)
+         {
+                $.ajax({
+                    type: "Post",
+                    url: '@Url.Action("GetCheckboxCount", "Search")',
+                    data: { "IsContact": true },
+                    success: function (count) {
+
+                        if (count > 0) {
+                            ContactDownload();
+                        }
+                        else {
+                            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectRecords' + "", "warning");
+
+                        }
+                    }
+                });
+            }
+        else
+        {
+            ContactDownload();
+
+            }
+
+
+    }
+
+    function ContactDownload() {
+        var IsMinus = $(".selectminus").is(":checked");
+        var Limit = $("#DownloadLimitID").text().trim();
+        var DownloadLimit = parseInt(Limit);
+
+        @*if (StaticData != undefined) {
+            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgNoRecords' + "", "warning");
+        }
+        else
+        {*@
+                  var PagStr = $("#PaginationStrId").text().trim();
+                  var split = PagStr.split("of ");
+                  var split_1 = split[1].split(" ");
+                  var PageCount = split_1[0];
+                if (PageCount > DownloadLimit) {
+                    swal("Oops!", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDownloadLimit' + "", "warning");
+                }
+               else {
+                var FirstName = $("#FirstName").val().trim();
+                var LastName = $("#LastName").val().trim();
+                var Title = $("#TitleId").chosen().val();
+                var SeniorityLevel = $("#SeniorityLevelId").chosen().val();
+                var CompanyName = $("#CompanyNameId").chosen().val();
+                var CompanyUrl = $("#CmpURLId option:selected").text();
+                var EmpSize = $("#EmployeesSizeId").chosen().val();
+                var EmpDepartment = $("#EmployeesDepartmentId").chosen().val();
+                var PerCompanyContact = $("#PerCompanyId").val();
+                var Industry = $("#IndustryId").chosen().val();
+                var SubIndustry = $("#SubIndustryId").chosen().val();
+                var Country = $("#CountryId").chosen().val();
+                var State = $("#StateId").chosen().val();
+                var City = $("#CityId").chosen().val();
+                var ZipCode = $("#ZipCodeId").chosen().val();
+                var HasDirectPhone = $("#HasDirectPhoneId").is(":checked");
+                var SicCode = $("#SicCodeId").chosen().val();
+                var Revenue = $("#RevenueId").chosen().val();
+                var Technology = $("#TechnologyId").val();
+                var Keyword = $("#KeywordId").val();
+
+
+                var model = { "FirstName": FirstName, "LastName": LastName, "CompanyName": CompanyName, "PerCompanyContact": PerCompanyContact, "EmployeeSize": EmpSize, "Title": Title, "SeniorityLevel": SeniorityLevel, "CompanyUrl": CompanyUrl, "EmployeeDepartment": EmpDepartment, "IndustryType": Industry, "SubIndustry": SubIndustry, "Keyword": Keyword, "City": City, "State": State, "Country": Country, "ZipCode": ZipCode, "Revenue": Revenue, "Technology": Technology, "HasDirectPhone": HasDirectPhone, "SicCode": SicCode };
+                $(".loader").show();
+                $.ajax({
+                    type: "POST",
+                    url: '@(Url.Action("DownloadEntireContactsResult", "Search"))',
+                    data: { "model": model },
+                    success: function (resp) {
+                                 swal({
+                           title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProcessing' + "",
+                           text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDownloadInProgress' + "",
+                                type: "warning"
+                       }, function () {
+                       });
+                    },
+                    complete: function () {
+                        $(".loader").hide('slow');
+                    },
+                    error: function (jqXHR, exception) {
+                        if (jqXHR.status === 0) {
+                            alert('Not connect.\n Verify Network.');
+                        } else if (jqXHR.status == 404) {
+                            alert('Requested page found. [404]');
+                        } else if (jqXHR.status == 500) {
+                            alert('Internal Server Error [500]');
+                        } else if (exception === 'parsererror') {
+                            // alert('Requested JSON parse failed.');
+                            alert('Data Not Found');
+                        } else if (exception === 'timeout') {
+                            alert('Time out error.');
+                        } else if (exception === 'abort') {
+                            alert('Ajax request aborted.');
+                        } else {
+                            alert('Uncaught Error.\n' + jqXHR.responseText);
+                        }
+                    }
+                });
+            }
+        //}
+    }
+
+    function downloadContacts() {
+
+        var AccountData = $('#accounts-search-result').html();
+        var ContactData = $('#contacts-search-result').html();
+        var StaticData = $('#nwcnt-search-result').html();
+        var Limit = $("#DownloadLimitID").text().trim();
+        var DownloadLimit = parseInt(Limit);
+
+
+        if (StaticData != undefined) {
+            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgNoRecords' + "", "warning");
+        }
+
+
+        else if (ContactData != undefined) {
+            var PagStr = $("#PaginationStrId").text().trim();
+            var split = PagStr.split("of ");
+            var split_1 = split[1].split(" ");
+            var PageCount = split_1[0];
+            if (PageCount > DownloadLimit) {
+                swal("Oops!", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDownloadLimit' + "", "warning");
+            }
+            else {
+                var FirstName = $("#FirstName").val().trim();
+                var LastName = $("#LastName").val().trim();
+              //  var FullName = strName.replace(/\s/g, '');
+                var Title = $("#TitleId").chosen().val();
+                var SeniorityLevel = $("#SeniorityLevelId").chosen().val();
+                var CompanyName = $("#CompanyNameId").chosen().val();
+                var CompanyUrl = $("#CmpURLId option:selected").text();
+                var EmpSize = $("#EmployeesSizeId").chosen().val();
+                var EmpDepartment = $("#EmployeesDepartmentId").chosen().val();
+                var PerCompanyContact = $("#PerCompanyId").val();
+                var Industry = $("#IndustryId").chosen().val();
+                var SubIndustry = $("#SubIndustryId").chosen().val();
+                var Country = $("#CountryId").chosen().val();
+                var State = $("#StateId").chosen().val();
+                var City = $("#CityId").chosen().val();
+                var ZipCode = $("#ZipCodeId").chosen().val();
+                var HasDirectPhone = $("#HasDirectPhoneId").is(":checked");
+                var SicCode = $("#SicCodeId").chosen().val();
+                var Revenue = $("#RevenueId").chosen().val();
+                var Technology = $("#TechnologyId").val();
+                var Keyword = $("#KeywordId").val();
+
+
+                var model = { "FirstName": FirstName, "LastName": LastName, "CompanyName": CompanyName, "PerCompanyContact": PerCompanyContact, "EmployeeSize": EmpSize, "Title": Title, "SeniorityLevel": SeniorityLevel, "CompanyUrl": CompanyUrl, "EmployeeDepartment": EmpDepartment, "IndustryType": Industry, "SubIndustry": SubIndustry, "Keyword": Keyword, "City": City, "State": State, "Country": Country, "ZipCode": ZipCode, "Revenue": Revenue, "Technology": Technology, "HasDirectPhone": HasDirectPhone, "SicCode": SicCode };
+
+                $.ajax({
+                    type: "POST",
+                    url: '@(Url.Action("DownloadEntireContactsResult", "Search"))',
+                    data: { "model": model },
+                    //dataType: "json",
+                    success: function (resp) {
+                        @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProcessing' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDownloadInProgress' + "", "warning");
+                        window.location.reload();*@
+                                 swal({
+                           title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProcessing' + "",
+                           text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDownloadInProgress' + "",
+                                type: "warning"
+                       }, function () {
+                                   // window.location.reload();
+                       });
+                    },
+                    complete: function () {
+                        $(".loader").hide('slow');
+                    },
+                    error: function (jqXHR, exception) {
+                        if (jqXHR.status === 0) {
+                            alert('Not connect.\n Verify Network.');
+                        } else if (jqXHR.status == 404) {
+                            alert('Requested page found. [404]');
+                        } else if (jqXHR.status == 500) {
+                            alert('Internal Server Error [500]');
+                        } else if (exception === 'parsererror') {
+                            // alert('Requested JSON parse failed.');
+                            alert('Data Not Found');
+                        } else if (exception === 'timeout') {
+                            alert('Time out error.');
+                        } else if (exception === 'abort') {
+                            alert('Ajax request aborted.');
+                        } else {
+                            alert('Uncaught Error.\n' + jqXHR.responseText);
+                        }
+                    }
+                });
+            }
+        }
+        else
+        {
+            @*swal("Processing!", "Download in Progress.Once Download gets completed you can get file from My Downloads", "warning");
+            var CompanyName = $("#AccCompanyNameId").chosen().val();
+            var EmpSize = $("#AccEmployeesSizeId").chosen().val();
+            var Industry = $("#AccIndustryId").chosen().val();
+            var SubIndustry = $("#AccSubIndustryId").chosen().val();
+            var Keyword = $("#AccKeywordId").val();
+            var splitKeyword = Keyword.split(',');
+            var Country = $("#AccCountryId").chosen().val();
+            var State = $("#AccStateId ").chosen().val();
+            var City = $("#AccCityId ").chosen().val();
+            var Revenue = $("#AccRevenueId").chosen().val();
+            var Technology = $("#AccTechnologyId").val();
+            //var splitTech = Technology.split(',');
+            var HasLinkedIn = $("#HasLinkedInId").is(":checked");
+            var ZipCode = $("#AccZipCodeId").chosen().val();
+            var SicCode = $("#AccSicCodeId").chosen().val();
+
+
+            var model = { "CompanyName": CompanyName, "SicCode": SicCode, "EmployeeSize": EmpSize, "IndustryType": Industry, "SubIndustry": SubIndustry, "Keyword": Keyword, "City": City, "State": State, "Country": Country, "Revenue": Revenue, "Technology": Technology, "HasLinkedIn": HasLinkedIn, "ZipCode": ZipCode };
+           //    if (model != null) { $(".loader").show();  }
+            $.ajax({
+                type: "POST",
+                url: '@(Url.Action("DownloadAccountsResult", "Search"))',
+                data: { "model": model },
+                dataType: "json",
+                success: function (resp) {
+                   // DownloadAccountAttachment(resp);
+                },
+                 complete: function () {
+                    $(".loader").hide('slow');
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                        // alert('Requested JSON parse failed.');
+                        alert('Data Not Found');
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                }
+            });*@
+
+        }
+    }
+
+
+
+
+
+</script>
+
+<script>
+    function SeparateAlertHide(name) {
+        $("#" + name + "").hide();
+    }
+    function SeparateAlert(name) {
+        $("#" + name + "").show();
+    }
+
+</script>
+<script>
+    function selectAll_Con() {
+        var val = $(".c_selectAll").is(":checked");
+        var IsMinusSign = $(".c_selectAll").hasClass("selectminus");
+        if (IsMinusSign) {
+            var IsMinusSign = $(".c_selectAll").removeClass("selectminus");
+            var data = { "IsSelectAll": false, "IsChecked": false, "LeadProfileId": "" };
+
+          $.ajax({
+            type: "Post",
+             url: '@Url.Action("RecordsHandling", "Search")',
+             data: data ,
+              success: function (resp) {
+
+                }
+            });
+
+        }
+
+            if (val == true) {
+                $(".checkall").prop("checked", true);
+            var data = { "IsSelectAll": val, "IsChecked": false, "LeadProfileId": "" };
+            $.ajax({
+            type: "Post",
+             url: '@Url.Action("RecordsHandling", "Search")',
+             data: data ,
+              success: function (resp) {
+
+                }
+            });
+
+            }
+            else {
+                $(".checkall").prop("checked", false);
+                 var data = { "IsSelectAll": val, "IsChecked": false, "LeadProfileId": "" };
+            $.ajax({
+            type: "Post",
+             url: '@Url.Action("RecordsHandling", "Search")',
+             data: data ,
+              success: function (resp) {
+
+                }
+            });
+            }
+        }
+
+
+
+</script>

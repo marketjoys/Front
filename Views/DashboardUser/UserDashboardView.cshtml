@@ -1,0 +1,288 @@
+﻿@model InfoJoy.WebUI.Models.UserDashboardModel
+@{
+    ViewBag.Title = "UserDashboardView";
+}
+
+@{
+    Layout = "~/Views/Shared/_InfoJoyLayout.cshtml";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title> InfoJoy &mdash; Dashboard  </title>
+</head>
+<body>
+    <div id="app">
+        <div class="main-wrapper">
+         
+            <!-- Main Content -->
+            <div class="main-content">
+                <section class="section">
+                    <div style="height:30px;">
+                        <!--<h1>Dashboard</h1> class="section-header"-->
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                            <div class="card card-statistic-1">
+
+                                <div class="card-wrap">
+                                    <div class="card-header">
+                                        <h4 style="color:#bfbfbf;">Total Contacts</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <h2>@Model.TotalContactsDownload</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                            <div class="card card-statistic-1">
+
+                                <div class="card-wrap">
+                                    <div class="card-header">
+                                        <h4 style="color:#bfbfbf;">Total Accounts</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <h2>@Model.TotalAccountsDownload</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                            <div class="card card-statistic-1">
+
+                                <div class="card-wrap">
+                                    <div class="card-header">
+                                        <h4 style="color:#bfbfbf;">New Contacts This Month</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <h2>@Model.MonthlyContactsDownload</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                            <div class="card card-statistic-1">
+
+                                <div class="card-wrap">
+                                    <div class="card-header">
+                                        <h4 style="color:#bfbfbf;">New Accounts This Month</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <h2>@Model.MonthlyAccountsDownload</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-12 col-sm-12">
+                        <div class="card-body">
+                            <ul class="nav nav-pills" id="myTab3" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="home-tab3" data-toggle="tab" href="#home3" role="tab" aria-controls="home" aria-selected="true">Contact</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="profile-tab3" data-toggle="tab" href="#profile3" role="tab" aria-controls="profile" aria-selected="false">Account</a>
+                                </li>
+
+                            </ul>
+                            <div class="tab-content" id="myTabContent2">
+                                <div class="tab-pane fade show active" id="home3" role="tabpanel" aria-labelledby="home-tab3">
+                                    <div class="row">
+                                        @foreach (var item in Model.dummycontacts.Take(4))
+                                        {
+
+                                            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                                                <div class="card ">
+                                                    <div class="card-wrap" style="padding-top:20px;">
+                                                        <h5 style="float:left;margin-left:10px;">@item.FirstName @item.LastName</h5>
+
+                                                        <div style="margin-top:40px;margin-left:10px;display:block;width:100%;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.Title</span>
+                                                            <span style="font-size:12px;font-weight:bold;display:block;">@item.Department</span>
+                                                        </div>
+                                                        <div style="margin-top:20px;float:left;width:50%;margin-left:10px;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.SubIndustry</span>
+                                                            <span style="font-size:12px;font-weight:bold;display:block;">@item.CompanyName</span>
+                                                        </div>
+                                                        <div style="margin-top:20px;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.IndustryType</span>
+                                                            <span style="font-size:12px;font-weight:bold;display:block;">@item.CompanyURL</span>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="card card-secondary" style="margin:10px;box-shadow:none;">
+                                                        <div style="float:left; width:50%;position:relative;padding:15px;">
+                                                            <a href="@item.EmployeeLinkedIn">
+                                                                <i class="fab fa-linkedin" style="font-size:16pt;"></i>
+                                                            </a>
+                                                            <a href="@item.EmployeeFacebook">
+                                                                <i class="fab fa-facebook" style="font-size:16pt;margin-left:10px;"></i>
+                                                            </a>
+                                                            <a href="@item.EmployeeTwitter">
+                                                                <i class="fab fa-twitter" style="font-size:16pt;margin-left:10px;"></i>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+
+                                    </div>
+                                    <div class="row">
+                                        @foreach (var item in Model.dummycontacts.Skip(4))
+                                        {
+
+                                            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                                                <div class="card ">
+                                                    <div class="card-wrap" style="padding-top:20px;">
+                                                        <h5 style="float:left;margin-left:10px;">@item.FirstName @item.LastName</h5>
+
+                                                        <div style="margin-top:40px;margin-left:10px;display:block;width:100%;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.Title</span>
+                                                            <span style="font-size:12px;font-weight:bold;display:block;">@item.Department</span>
+                                                        </div>
+                                                        <div style="margin-top:20px;float:left;width:50%;margin-left:10px;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.SubIndustry</span>
+                                                            <span style="font-size:12px;font-weight:bold;display:block;">@item.CompanyName</span>
+                                                        </div>
+                                                        <div style="margin-top:20px;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.IndustryType</span>
+                                                            <span style="font-size:12px;font-weight:bold;display:block;">@item.CompanyURL</span>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="card card-secondary" style="margin:10px;box-shadow:none;">
+                                                        <div style="float:left; width:50%;position:relative;padding:15px;">
+                                                            <a href="@item.EmployeeLinkedIn">
+                                                                <i class="fab fa-linkedin" style="font-size:16pt;"></i>
+                                                            </a>
+                                                            <a href="@item.EmployeeFacebook">
+                                                                <i class="fab fa-facebook" style="font-size:16pt;margin-left:10px;"></i>
+                                                            </a>
+                                                            <a href="@item.EmployeeTwitter">
+                                                                <i class="fab fa-twitter" style="font-size:16pt;margin-left:10px;"></i>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+
+                                </div>
+                                <div class="tab-pane fade" id="profile3" role="tabpanel" aria-labelledby="profile-tab3">
+                                    <div class="row">
+                                        @foreach (var item in Model.dummyaccounts.Take(4))
+                                        {
+                                            //change div class col-lg-3 only
+                                            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                                                <div class="card ">
+                                                    <div class="card-wrap" style="padding-top:20px;">
+                                                        <h5 style="float:left;margin-left:10px;">@item.CompanyName</h5>
+
+                                                        <div style="margin-top:40px;margin-left:10px;display:block;width:100%;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.IndustryType</span>
+                                                            <span style="font-size:12px;font-weight:bold;display:block;">@item.RevenueRange</span>
+                                                        </div>
+                                                        <div style="margin-top:20px;float:left;width:50%;margin-left:10px;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.EmployeeSizeRange</span>
+                                                            <span style="font-size:12px;font-weight:bold;display:block;">@item.State</span>
+                                                        </div>
+                                                        <div style="margin-top: 20px; margin-left: 10px;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.Phone</span>
+                                                            <span style="font-size:12px;font-weight:bold;display:block;">@item.Country</span>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="card card-secondary" style="margin:10px;box-shadow:none;">
+                                                        <div style="float:left; width:50%;position:relative;padding:15px;">
+                                                            <a href="@item.EmployeeLinkedIn">
+                                                                <i class="fab fa-linkedin" style="font-size:16pt;"></i>
+                                                            </a>
+                                                            <a href="@item.EmployeeFacebook">
+                                                                <i class="fab fa-facebook" style="font-size:16pt;margin-left:10px;"></i>
+                                                            </a>
+                                                            <a href="@item.EmployeeTwitter">
+                                                                <i class="fab fa-twitter" style="font-size:16pt;margin-left:10px;"></i>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                    <div class="row">
+                                        @foreach (var item in Model.dummyaccounts.Skip(4))
+                                        {
+
+                                            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                                                <div class="card ">
+                                                    <div class="card-wrap" style="padding-top:20px;">
+                                                        <h5 style="float:left;margin-left:10px;">@item.CompanyName</h5>
+
+                                                        <div style="margin-top:40px;margin-left:10px;display:block;width:100%;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.IndustryType</span>
+                                                            <span style="font-size:14px;font-weight:bold;display:block;">@item.RevenueRange</span>
+                                                        </div>
+                                                        <div style="margin-top:20px;float:left;width:50%;margin-left:10px;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.EmployeeSizeRange</span>
+                                                            <span style="font-size:14px;font-weight:bold;display:block;">@item.State</span>
+                                                        </div>
+                                                        <div style="margin-top: 20px; margin-left: 10px;">
+                                                            <span style="font-size:10pt;font-style:normal;color:#bfbfbf;">@item.Phone</span>
+                                                            <span style="font-size:14px;font-weight:bold;display:block;">@item.Country</span>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="card card-secondary" style="margin:10px;box-shadow:none;">
+                                                        <div style="float:left; width:50%;position:relative;padding:15px;">
+                                                            <a href="@item.EmployeeLinkedIn">
+                                                                <i class="fab fa-linkedin" style="font-size:16pt;"></i>
+                                                            </a>
+                                                            <a href="@item.EmployeeFacebook">
+                                                                <i class="fab fa-facebook" style="font-size:16pt;margin-left:10px;"></i>
+                                                            </a>
+                                                            <a href="@item.EmployeeTwitter">
+                                                                <i class="fab fa-twitter" style="font-size:16pt;margin-left:10px;"></i>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                </section>
+            </div>
+
+            <!--- right side bar-->
+            <div class="nav-right visible-xs">
+                <div class="button1" id="btn">
+                    <div class="bar top"></div>
+                    <div class="bar middle"></div>
+                    <div class="bar bottom"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+</body>
+</html>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>

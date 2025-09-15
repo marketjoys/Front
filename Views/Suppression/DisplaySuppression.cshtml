@@ -1,0 +1,410 @@
+﻿@model InfoJoy.WebUI.Models.SuppressionListModel
+@{
+    ViewBag.Title = "DisplaySuppression";
+}
+@{
+    Layout = "~/Views/Shared/_InfoJoyLayout.cshtml";
+}
+<div id="overlay">
+    <div class="cv-spinner">
+        <span class="spinner"></span>
+    </div>
+</div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    <title> InfoJoy &mdash; Display Suppression  </title>
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.16/sl-1.2.5/datatables.min.css">
+    <link rel="stylesheet" type="text/css" href="https://gyrocode.github.io/jquery-datatables-checkboxes/1.2.10/css/dataTables.checkboxes.css">
+
+</head>
+
+<body>
+    <!-- Main Content -->
+    <div class="main-content">
+        <section class="section">
+            <div class="section-header">
+                <h1>Display Suppression</h1>
+                <div class="section-header-breadcrumb">
+                    <div class="breadcrumb-item active"><a href="~/DashboardUser/UserDashboardView">Dashboard</a></div>
+
+                    <div class="breadcrumb-item"> Display Suppression</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-5 shadow-primary">
+                    <div class="card-body">
+                        <ul class="nav nav-pills" id="myTab3" role="tablist">
+                            <li class="nav-item">
+
+
+                                <a class="nav-link active" id="home-tab3" onclick="Getdata(true)" data-toggle="tab" href="#home3" role="tab" aria-controls="home" aria-selected="true">Email</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="profile-tab3" onclick="Getdata(false)" data-toggle="tab" href="#profile3" role="tab" aria-controls="profile" aria-selected="false">Domain</a>
+                            </li>
+
+                        </ul>
+                        <div class="tab-content s-scroll" id="myTabContent2" style="padding-left:10px;">
+                            <div class="tab-pane fade show active" id="home3" role="tabpanel" aria-labelledby="home-tab3" style="height:300px;">
+
+                                <!--start List here-->
+                                <ul style="list-style: none;line-height:45px;margin-left:-10px;">
+                                    @{
+                                        var count = 1;
+                                        foreach (var item in Model.SuppListWithCount)
+                                        {
+                                            if (item.IsEmailSuppressionList == true)
+                                            {
+                                                <li class="col-12 bg-set bg_@count" id="li_@item.SuppListID" style="margin-left:-35px;padding-top:10px">
+                                                    <a onclick="GetSuppressionEmailDetails('@item.SuppListID', '@item.SuppListName',true)" class="col-lg-8 btn btn-outline-light" style="width:150px;display:block;float:left;text-align:left;">
+                                                        @item.SuppListName
+                                                    </a>
+                                                    <input type="hidden" id="FirstEmaillistid_@count" name="@item.SuppListName" value="@item.SuppListID">
+
+                                                    <span class="col-2">
+                                                        <i class="fas fa-angle-right" style="color:#3399FF"></i>
+                                                        <a>
+                                                            <span id="ListCnt_@item.SuppListID" class="badge badge-transparent">@item.SuppressionDataCount</span>
+                                                        </a>
+                                                    </span>
+                                                    <span class="col-4"></span>
+                                                    <span class="col-2" style="float:right;" onclick="DeleteSuppressionDetails('@item.SuppListID',true)">
+                                                        <i class="fas fa-trash" style="color:#3399FF;"></i>
+                                                    </span>
+
+                                                    <span class="col-2" style="float:right;" onclick="DwownloadSuppressionList('@item.SuppListID',true)">
+                                                        <i class="fas fa-cloud-download-alt" style="color:#3399FF;"></i>
+                                                    </span>
+                                                </li>
+                                            }
+                                        }
+                                    }
+
+                                </ul>
+                                <!--end list here-->
+
+
+                            </div>
+                            <div class="tab-pane fade" id="profile3" role="tabpanel" aria-labelledby="profile-tab3">
+                                <div class="fixedViewHeight" data-mcs-theme="minimal-dark">
+                                    <!--start List here-->
+                                    <ul class="col-12 nicsScroll" style="list-style: none;line-height:45px;">
+                                        @{
+                                            var counter = 1;
+                                            foreach (var item in Model.SuppListWithCount)
+                                            {
+                                                if (item.IsEmailSuppressionList == false)
+                                                {
+                                                    <li class="col-lg-12 bg-set bg_@count" id="li_@item.SuppListID" style="margin-left:-35px;padding-top:10px;">
+                                                        <a onclick="GetSuppressionEmailDetails('@item.SuppListID', '@item.SuppListName',false)" class="col-lg-8 btn btn-outline-light" style="width:150px;display:block;float:left;text-align:left;">
+                                                            @item.SuppListName
+                                                        </a>
+                                                        <input type="hidden" id="FirstDomainlistid_@counter" name="@item.SuppListName" value="@item.SuppListID">
+                                                        <span class="col-2">
+                                                            <i class="fas fa-angle-right" style="color:#3399FF"></i>
+                                                            <span id="DmListCnt_@item.SuppListID" class="label label-primary">@item.SuppressionDataCount</span>
+                                                        </span>
+                                                        <span class="col-4"></span>
+                                                        <span class="col-2" style="float:right;" onclick="DeleteSuppressionDetails('@item.SuppListID',false)">
+                                                            <i class="fas fa-trash" style="color:#3399FF;"></i>
+                                                        </span>
+
+
+                                                        <span class="col-2" style="float:right;" onclick="DwownloadSuppressionList('@item.SuppListID',false)">
+                                                            <i class="fas fa-cloud-download-alt" style="color:#3399FF;"></i>
+                                                        </span>
+
+
+
+                                                    </li>
+                                                }
+                                            }
+                                            counter++;
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 shadow-primary" style="margin-left:10px;padding-top:20px;">
+
+                    <div class="ibox ibox-custom" id="DisplaySuppressionDivId">
+
+                    </div>
+
+
+                </div>
+
+                <div class="col-lg-6 shadow-primary" style="margin-left:10px;padding-top:20px;display:none;">
+
+                    <div class="ibox ibox-custom" id="DisplaySuppressionDivId">
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+        </section>
+    </div>
+
+
+
+    <!-- Page Specific JS File -->
+
+</body>
+</html>
+<!--kendoTooltip plugins-->
+@*<link href="~/Content/plugins/tooltip/common.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/rtl.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/silver.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/mobile.all.min.css" rel="stylesheet" />
+    <script src="~/Content/plugins/tooltip/all.min.js"></script>*@
+<!--kendoTooltip plugins-->
+<!--start sweet alert plugins-->
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+<!--end sweet alert plugins-->
+<!--Custom SlimScroll-->
+@*<link href="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.css" rel="stylesheet" />
+    <script src="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.concat.min.js"></script>*@
+<!--Custom SlimScroll-->
+@*<script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.5.1.js"></script>*@
+
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/v/dt/dt-1.10.16/sl-1.2.5/datatables.min.js"></script>
+<script type="text/javascript" charset="utf8" src="https://gyrocode.github.io/jquery-datatables-checkboxes/1.2.10/js/dataTables.checkboxes.min.js"></script>
+
+
+<script type="text/javascript">
+
+
+        (function ($) {
+        $(window).on("load", function () {
+
+            //$(".fixedViewHeight").mCustomScrollbar({
+            //    axis: "yx"
+            //});
+
+            var Id = $("#FirstEmaillistid_1").val();
+            if (Id == null || Id == "" || Id == 0)
+            {
+            }
+            else
+            {
+                var liname = $("#FirstEmaillistid_1").attr('name');
+                GetSuppressionEmailDetails(Id, liname, true);
+            }
+        });
+    })(jQuery);
+
+    jQuery(function ($) {
+        $(document).ajaxSend(function () {
+            $("#overlay").fadeIn(300);
+        });
+    });
+    jQuery(function ($) {
+        $(document).ajaxComplete(function () {
+            $("#overlay").fadeOut(300);
+        });
+    });
+
+    /*start data display tooltip kendoTooltip plugins*/
+    //$("#suppression-resultEmail").kendoTooltip({
+    //    filter: "td",
+    //    show: function (e) {
+    //        if (this.content.text() != "") {
+    //            $('[role="tooltip"]').css("visibility", "visible");
+    //        }
+    //    },
+    //    hide: function () {
+    //        $('[role="tooltip"]').css("visibility", "hidden");
+    //    },
+    //    content: function (e) {
+    //        var element = e.target[0];
+    //        if (element.offsetWidth < element.scrollWidth) {
+    //            return e.target.text();
+    //        } else {
+    //            return "";
+    //        }
+    //    }
+    //});
+
+
+    /*end data display tooltip kendoTooltip plugins*/
+    function DeleteSuppressionDetails(listid, isemail)
+    {
+        swal({
+            title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgAreYouSure' + "",
+            text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDeleteRequest' + "",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-primary",
+            confirmButtonText: "OK",
+            closeOnConfirm: false
+        },
+            function () {
+
+            $.ajax({
+            type: "POST",
+            url: '@Url.Action("DeleteSuppressionList", "Suppression")',
+            data: { "SuppListId": listid, "Is_Email": isemail },
+            success: function (resp)
+            {
+                //alert(resp);
+                //swal("Good Job!", "Records Deleted Successfully", "success");
+
+                       swal({
+                           title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                           text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDeleteSuccess' + "",
+                           type: "success"
+                       }, function () {
+                    /*       $('[id="li_' + listid + '"]').remove();*/
+                           $("#li_" + listid + "").attr('hidden', true);
+                           Getdata(false);
+                       });
+
+                @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDeleteSuccess' + "", "success");*@
+
+            }
+            });
+        });
+    }
+        function DwownloadSuppressionList(listid, isemail)
+    {
+            $.ajax({
+            type: "POST",
+            url: '@Url.Action("DownloadSuppressionList", "Suppression")',
+            data: { "SuppListId": listid, "Is_Email": isemail },
+            success: function (resp)
+            {
+                DownloadAttachment(resp);
+
+            }
+        });
+    }
+    function Getdata(IsEmailValue) {
+        if (IsEmailValue == true)
+            var Id = $("#FirstEmaillistid_1").val();
+        else
+            var Id = $("#FirstDomainlistid_1").val();
+        if (Id == null || Id == "" || Id == 0) {
+            var liname = $("#FirstEmaillistid_1").attr('name');
+            GetSuppressionEmailDetails("", liname, IsEmailValue);
+        }
+        else {
+            var liname = $("#FirstEmaillistid_1").attr('name');
+            GetSuppressionEmailDetails(Id, liname, IsEmailValue);
+        }
+
+    }
+
+    function DownloadAttachment(data) {
+
+        var date = new Date();
+        var year = date.getFullYear();
+        var month = date.getMonth() + 1;
+        var day = date.getDate();
+        var hour = date.getHours();
+        var minutes = date.getMinutes();
+        var seconds = date.getSeconds();
+
+        var seedatetime = month + '.' + day + '.' + year + ' - ' + hour + ':' + minutes + ':' + seconds;
+
+        var name = "Suppression_" + seedatetime + ".csv";
+        var byteArray = new Uint8Array(data);
+        var a = window.document.createElement('a');
+        a.href = window.URL.createObjectURL(new Blob([byteArray], { type: 'application/octet-stream' }));
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+
+    function GetSuppressionEmailDetails(ListId,ListName,IsEmail)
+    {
+        $(".bg-set").removeClass('set-bg-color');
+        $("#li_" + ListId).addClass('set-bg-color');
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("GetSuppressionDetails", "Suppression")',
+            data: { "SuppListId": ListId, "Is_Email": IsEmail },
+            success: function (resp)
+            {
+                $('#DisplaySuppressionDivId').html(resp);
+                var table = $('#suppression-resultEmail').DataTable
+                    ({
+
+                        "pagingType": "simple",
+                        "info": true,
+                        "filter": true,
+                        "orderMulti": false,
+                        "searching": true,
+                        "scrollCollapse": true,
+                        "scrollX": true, //true
+                        "sorting":false,
+                        "scrollY": 'calc(100vh - 277px)'
+
+
+                    });
+            }
+        });
+    }
+    function GetSuppressionEmail(ListId,IsEmail)
+    {
+        $(".bg-set").removeClass('set-bg-color');
+        $("#li_" + ListId).addClass('set-bg-color');
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("GetSuppressionDetails", "Suppression")',
+            data: { "SuppListId": ListId, "Is_Email": IsEmail },
+            success: function (resp)
+            {
+                $('#DisplaySuppressionDivId').html(resp);
+                var table = $('#suppression-resultEmail').DataTable
+                    ({
+                        "pagingType": "simple",
+                        "info": true,
+                        "filter": true,
+                        "orderMulti": false,
+                        "searching": true,
+                        "scrollCollapse": true,
+                        "scrollX": true, //true
+                        "sorting": false,
+                        "scrollY": 'calc(100vh - 277px)'
+                    });
+                var recordCount = table.rows().count();
+                if (IsEmail) {
+                    $("#ListCnt_" + ListId + "").text(recordCount);
+
+                }
+                else {
+                    $("#DmListCnt_" + ListId + "").text(recordCount);
+
+                }
+
+
+            }
+        });
+    }
+
+
+
+    function DownloadSuppression(){
+
+        var table = $('#suppression-resultEmail').dataTable();
+        alert(table);
+
+    }
+</script>

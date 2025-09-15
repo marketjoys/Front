@@ -1,0 +1,138 @@
+﻿
+@{
+    ViewBag.Title = "_SequenceView";
+}
+
+
+    <table id="sequencePartial" class="table table-bordered">
+        <thead>
+            <tr>
+                <th>
+                    Name
+                </th>
+                <th hidden>
+                    ID
+                </th>
+                <th>
+                    Sequence 
+                </th>
+                <th>
+                    Set Order
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int count = 1;
+            }
+            @foreach (var item in Model.Sequencing)
+            {
+                var TotalModelCount = Model.Sequencing.Count;
+
+                <tr id="row_@count">
+                    @if (Model.SequenceOn == "SeniorityLevel")
+                    {
+                        <td>@item.SeniorityLevel </td>
+                        <td id="SwapWithID_@count" hidden>@item.SeniorityID</td>
+                        <td id="seq_@count">@item.SequenceID</td>
+
+                        <td>
+                            @if (count != 1)
+                            {
+                                <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveUp('@item.SeniorityID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                    <i class="fa fa-arrow-up"></i>
+                                </button>
+                            }
+                            @if (TotalModelCount != count)
+                            {
+                                <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveDown('@item.SeniorityID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                    <i class="fa fa-arrow-down"></i>
+                                </button>
+                            }
+                        </td>
+
+                    }
+                    else if (Model.SequenceOn == "EmployeeSize")
+                    {
+                        <td>@item.NumberOfEmployees</td>
+                        <td id="SwapWithID_@count" hidden>@item.EmployeeNumberID</td>
+                        <td id="seq_@count">@item.SequenceID</td>
+
+                        <td>
+                            @if (count != 1)
+                            {
+                                <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveUp('@item.EmployeeNumberID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                    <i class="fa fa-arrow-up"></i>
+                                </button>
+                            }
+
+                            @if (TotalModelCount != count)
+                            {
+                                <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveDown('@item.EmployeeNumberID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                    <i class="fa fa-arrow-down"></i>
+                                </button>
+                            }
+                            </td>
+
+                    }
+                    else if (Model.SequenceOn == "Revenue")
+                    {
+                        <td>@item.RevenueRange</td>
+                        <td id="SwapWithID_@count" hidden>@item.RevenueID</td>
+                        <td id="seq_@count" >@item.SequenceID</td>
+
+                        <td>
+                            @if (count != 1)
+                            {
+                                <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveUp('@item.RevenueID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                    <i class="fa fa-arrow-up"></i>
+                                </button>
+                            }
+
+                            @if (TotalModelCount != count)
+                            {
+                                <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveDown('@item.RevenueID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                    <i class="fa fa-arrow-down"></i>
+                                </button>
+                            }
+                            </td>
+
+                    }
+                    else if (Model.SequenceOn == "Department")
+                    {
+                        <td>@item.JobFunction</td>
+                        <td id="SwapWithID_@count" hidden>@item.JobFunctionID</td>
+                        <td id="seq_@count" >@item.SequenceID</td>
+
+                        <td>
+                            @if (count != 1)
+                            {
+                                <button class="btn btn-primary btn-circle btn-h-auto " onclick="MoveUp('@item.JobFunctionID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                    <i class="fa fa-arrow-up"></i>
+                                </button>
+                            }
+
+                            @if (TotalModelCount != count)
+                            {
+                                <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveDown('@item.JobFunctionID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                    <i class="fa fa-arrow-down"></i>
+                                </button>
+                            }
+                            </td>
+
+                    }
+                    @*<td>
+                    <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveUp()">
+                        <i class="fa fa-arrow-up"></i>
+                    </button>
+                    <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveDown()">
+                        <i class="fa fa-arrow-down"></i>
+                    </button>
+                </td>*@
+
+                </tr>
+                count++;
+            }
+
+        </tbody>
+    </table>

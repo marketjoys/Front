@@ -1,0 +1,416 @@
+﻿@model InfoJoy.WebUI.Models.ListDownloadHistoryModel
+@{
+    ViewBag.Title = "GetDownloadHistory";
+}
+@{
+    Layout = "~/Views/Shared/_InfoJoyLayout.cshtml";
+}
+<div id="overlay">
+    <div class="cv-spinner">
+        <span class="spinner"></span>
+    </div>
+</div>
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    <title> InfoJoy &mdash; My Downloads  </title>
+
+
+</head>
+
+<body>
+    <!--<div class="navbar-bg"></div>-->
+    <!-- Main Content -->
+
+    <div class="main-content">
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h1 class="col-12">Download History</h1>
+                    <span style=";margin-left:20px;">Contacts/Accounts file History</span>
+                </div>
+
+                <div class="section-header-breadcrumb">
+                    <div class="breadcrumb-item active"><a href="~/DashboardUser/UserDashboardView">Dashboard</a></div>
+
+                    <div class="breadcrumb-item"> Downoad history</div>
+                </div>
+
+            </div>
+            <div class="col-lg-12 text-center" style="height:100%;float:left;margin-right:50px;">
+                <div class="btn-group mb-3 btn-group-sm" role="group" aria-label="Basic example">
+                    @*<button type="button" class="btn btn-primary">Contact</button>
+                        <button type="button" class="btn btn-primary">Account</button>*@
+
+
+
+                    <a data-toggle="tab" href="#tab1-contacts" class="btn btn-primary" id="tab-contact">
+                        Contacts
+                    </a>
+
+                    <a data-toggle="tab" href="#tab2-accounts" class="btn btn-primary" id="tab-account">
+                        Accounts
+                    </a>
+                </div>
+
+                <div class="card-body s-scroll" id="tab1-contacts">
+                    <table class="table" id="TbldownloadHistory">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Time</th>
+                                <th scope="col">Result</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model.downloadHistoryLeadModels)
+                            {
+                                var arr = item.CreatedOn.ToString().Split(' ');
+                                <tr id="@item.FileId">
+                                    <td scope="row" style="text-align:left;">@item.FileName</td>
+                                    @*<td>@item.FileName</td>*@
+                                    <td>
+                                        <i class="fas fa-calendar-alt" style="color:#3399FF"></i>
+                                        @arr[0]
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-clock" style="color:#3399FF"></i>  @arr[1]
+                                    </td>
+                                    <td><button class="btn btn-primary">@item.DownloadCount</button></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-primary" title="Download" onclick="DownloadLeadReport('@item.FileId','@item.FileName')">
+                                            <i class="fas fa-cloud-download-alt"></i>
+                                        </button>
+
+                                        <button class="btn btn-icon btn-primary" title="Delete" onclick="deletefile('@item.FileId',true,'@item.FileName')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <div class="card-body s-scroll" id="tab2-accounts" hidden>
+                    <table class="table" id="TbldownloadHistory">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Time</th>
+                                <th scope="col">Result</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model.downloadHistoryCompanyModels)
+                            {
+                                var arr = item.CreatedOn.ToString().Split(' ');
+                            <tr id="@item.FileId">
+                                
+                                <td scope="row" style="text-align:left;">@item.FileName</td>
+                                @*<td>@item.FileName</td>*@
+                                <td>
+                                    <i class="fas fa-calendar-alt" style="color:#3399FF"></i>
+                                    @arr[0]
+                                </td>
+                                <td>
+                                    <i class="fas fa-clock" style="color:#3399FF"></i>  @arr[1]
+                                </td>
+                                <td><button class="btn btn-primary">@item.DownloadCount</button></td>
+                                <td>
+
+
+                                    @*<a href="#" class="btn btn-icon btn-primary"><i class="fas fa-cloud-download-alt"></i></a>
+            <a href="#" class="btn btn-icon btn-primary" style="margin-left:10px;"><i class="fas fa-trash"></i></a>*@
+                                    <button class="btn btn-icon btn-primary" title="Download" onclick="DownloadCompanyReport('@item.FileId','@item.FileName')">
+                                        <i class="fas fa-cloud-download-alt"></i>
+                                    </button>
+
+                                    <button class="btn btn-icon btn-primary" title="Delete" onclick="deletefile('@item.FileId',false,'@item.FileName')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+
+
+            </div>
+        </section>
+    </div>
+
+
+
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--download history-->
+<!--download history-->
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+
+<!--Custom SlimScroll-->
+@*<link href="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.css" rel="stylesheet" />
+    <script src="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.concat.min.js"></script>*@
+<!--Custom SlimScroll-->
+<!--kendoTooltip plugins-->
+@*<link href="~/Content/plugins/tooltip/common.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/rtl.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/silver.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/tooltip/mobile.all.min.css" rel="stylesheet" />
+    <script src="~/Content/plugins/tooltip/all.min.js"></script>*@
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<!--kendoTooltip plugins-->
+
+<script>
+
+     /*start data display tooltip kendoTooltip plugins*/
+    //$("#TbldownloadHistory, .contacts, .accounts").kendoTooltip({
+    //    filter: "td",
+    //    show: function (e) {
+    //        if (this.content.text() != "") {
+    //            $('[role="tooltip"]').css("visibility", "visible");
+    //        }
+    //    },
+    //    hide: function () {
+    //        $('[role="tooltip"]').css("visibility", "hidden");
+    //    },
+    //    content: function (e) {
+    //        var element = e.target[0];
+    //        if (element.offsetWidth < element.scrollWidth) {
+    //            return e.target.text();
+    //        } else {
+    //            return "";
+    //        }
+    //    }
+    //});
+    /*end data display tooltip kendoTooltip plugins*/
+
+
+    $('#tab-contact').click(function () {
+        $('#tab2-accounts').attr('Hidden', true);
+        $('#tab1-contacts').removeAttr('Hidden');
+
+
+});
+
+       $('#tab-account').click(function () {
+        $('#tab2-accounts').removeAttr('Hidden');
+        $('#tab1-contacts').attr('Hidden' , true);
+
+
+       });
+    jQuery(function ($) {
+        $(document).ajaxSend(function () {
+            $("#overlay").fadeIn(300);
+        });
+    });
+    jQuery(function ($) {
+        $(document).ajaxComplete(function () {
+            $("#overlay").fadeOut(300);
+        });
+    });
+
+    /*$('.fixedView').slimscroll({
+         width: 'auto',
+         height: 'auto',
+         railVisible: true,
+         axis: 'both'
+    });*/ /*class for slimscroll rucha*/
+
+
+  //  (function($){
+		//	$(window).on("load",function(){
+
+		//		$(".fixedViewAll").mCustomScrollbar({
+		//			axis:"yx"
+  //              });
+
+
+
+		//	});
+		//})(jQuery);
+
+    function DownloadCompanyReport(FileId,FileName)
+    {
+        $.ajax({
+            method: 'POST',
+            url: '@Url.Action("DownloadCompanyReport", "DownloadHistory")',
+            contentType: "application/json; charset=utf-8",
+            async: true,
+            traditional: true,
+            data: JSON.stringify({ "FileID": FileId }),
+            dataType: "json",
+            success: function (resp) {
+                if (resp.Success != 'True') {
+                    swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                } else {
+                    window.location.href=resp.Data;
+                    //DownloadAttachment(resp.Data, FileName);
+                }
+            },
+            complete: function () {
+            },
+            error: function (jqXHR, exception) {
+                if (jqXHR.status === 0) {
+                    alert('Not connect.\n Verify Network.');
+                } else if (jqXHR.status == 404) {
+                    alert('Requested page found. [404]');
+                } else if (jqXHR.status == 500) {
+                    alert('Internal Server Error [500]');
+                } else if (exception === 'parsererror') {
+                    window.location.href = "@Url.Action("Login", "Account")";
+                } else if (exception === 'timeout') {
+                    alert('Time out error.');
+                } else if (exception === 'abort') {
+                    alert('Ajax req uest aborted.');
+                } else {
+                    alert('Uncaught Error.\n' + jqXHR.responseText);
+                }
+            }
+        });
+    }
+    function deletefile(FileId, IsLead, DownloadName)
+    {
+        $(".loader").show();
+        $.ajax({
+            method: 'POST',
+            url: '@Url.Action("DeleteDownload", "DownloadHistory")',
+            contentType: "application/json; charset=utf-8",
+            async: true,
+            traditional: true,
+            data: JSON.stringify({ "FileID": FileId , "IsLead":IsLead,"DownloadName":DownloadName}),
+            dataType: "json",
+            success: function (resp) {
+                if (resp.IsValid != true) {
+                    swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                } else {
+                         swal({
+                           title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                           text: ""+DownloadName+ " " + ' @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDeleteSuccess' + "",
+                           type: "success"
+                            },function() {
+                               $('#'+FileId).remove();
+                           });
+
+
+                    //DownloadAttachment(resp.Data, FileName);
+                }
+            },
+            complete: function () {
+                $(".loader").hide('slow');
+            },
+            error: function (jqXHR, exception) {
+                if (jqXHR.status === 0) {
+                    alert('Not connect.\n Verify Network.');
+                } else if (jqXHR.status == 404) {
+                    alert('Requested page found. [404]');
+                } else if (jqXHR.status == 500) {
+                    alert('Internal Server Error [500]');
+                } else if (exception === 'parsererror') {
+                    window.location.href = "@Url.Action("Login", "Account")";
+                } else if (exception === 'timeout') {
+                    alert('Time out error.');
+                } else if (exception === 'abort') {
+                    alert('Ajax request aborted.');
+                } else {
+                    alert('Uncaught Error.\n' + jqXHR.responseText);
+                }
+            }
+        });
+    }
+    function DownloadLeadReport(FileId,FileName)
+    {
+        $(".loader").show();
+        $.ajax({
+            method: 'POST',
+            url: '@Url.Action("DownloadLeadReport", "DownloadHistory")',
+            contentType: "application/json; charset=utf-8",
+            async: true,
+            traditional: true,
+            data: JSON.stringify({ "FileID": FileId }),
+            dataType: "json",
+            success: function (resp) {
+                if (resp.Success != 'True') {
+                    swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                } else {
+                    window.location.href=resp.Data;
+                    //DownloadAttachment(resp.Data, FileName);
+                }
+            },
+            complete: function () {
+                $(".loader").hide('slow');
+            },
+            error: function (jqXHR, exception) {
+                if (jqXHR.status === 0) {
+                    alert('Not connect.\n Verify Network.');
+                } else if (jqXHR.status == 404) {
+                    alert('Requested page found. [404]');
+                } else if (jqXHR.status == 500) {
+                    alert('Internal Server Error [500]');
+                } else if (exception === 'parsererror') {
+                     window.location.href = "@Url.Action("Login", "Account")";
+                } else if (exception === 'timeout') {
+                    alert('Time out error.');
+                } else if (exception === 'abort') {
+                    alert('Ajax request aborted.');
+                } else {
+                    alert('Uncaught Error.\n' + jqXHR.responseText);
+                }
+            }
+        });
+    }
+    function DownloadAttachment(data, FileName) {
+        var name = "DownloadHistory_" + FileName+".csv" ;
+        var byteArray = new Uint8Array(data);
+        var a = window.document.createElement('a');
+        a.href = window.URL.createObjectURL(new Blob([byteArray], { type: 'application/octet-stream' }));
+        a.download = name;
+        // Append anchor to body.
+        document.body.appendChild(a);
+        a.click();
+        // Remove anchor from body
+        document.body.removeChild(a);
+    }
+</script>

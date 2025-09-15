@@ -1,0 +1,972 @@
+﻿@model InfoJoy.WebUI.Models.UserProfileDetailsModel
+@{
+    ViewBag.Title = "UserProfile";
+}
+<div class="loader" hidden></div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="ibox ibox-custom" id="userprofile">
+            <div class="ibox-content">
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="media">
+                            <div class="media-left">
+                                <img class="img-responsive user-img" src=@Model.ImgSrc />
+                                <button class="btn btn-primary btn-sm btn-h-auto btn-circle user-btn all-pad-5">
+                                    <i class="fa fa-camera"></i>
+                                </button>
+                                <input class="user-file" type="file" id="profile_image" accept="image/x-png,image/gif,image/jpeg" />
+                            </div>
+                            <div class="media-body">
+
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <h3 id="FullName">@Model.FirstName  @Model.LastName</h3>
+                                        <h5 id="PhoneVal">
+                                            <i class="fa fa-phone"></i>
+                                            @Model.ContactNo
+                                        </h5>
+                                        <h5>
+                                            <i class="fa fa-envelope"></i>
+                                            @Model.Emailid
+                                        </h5>
+                                        <h5 id="FullAddress" hidden>
+                                            <i class="fa fa-map-marker"></i>
+                                            @Model.City  @Model.State  @Model.Country
+                                        </h5>
+                                        @if (Model.City != "")
+                                        {
+                                            <h5>
+                                                <i class="fa fa-map-marker"></i>
+                                                City: @Model.City
+                                            </h5>
+                                        }
+                                        @if (Model.State != "")
+                                        {
+                                            <h5>
+                                                <i class="fa fa-map-marker"></i>
+                                                State: @Model.State
+                                            </h5>
+                                        }
+                                        @if (Model.Country != "")
+                                        {
+                                            <h5>
+                                                <i class="fa fa-map-marker"></i>
+                                                Country: @Model.Country
+                                            </h5>
+                                        }
+                                        </div>
+                                    <div class="col-lg-6">
+                                        <div class="user-activity-btn">
+                                            <button class="btn btn-primary btn-h-auto btn-circle" data-toggle="tooltip" data-placement="bottom" title="Profile" onclick="editprofile()">
+                                                <i class="fa fa-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-primary btn-h-auto btn-circle" data-toggle="tooltip" data-placement="bottom" title="Change Password" onclick="editpassword()">
+                                                <i class="fa fa-key"></i>
+                                            </button>
+                                            @if (@HttpContext.Current.Session["UserRole"].ToString().Equals("Admin"))
+                                            {
+                                                <button class="btn btn-primary btn-h-auto btn-circle" data-toggle="tooltip" data-placement="bottom" title="Add User" onclick="edituseradd()">
+                                                    <i class="fa fa-user-plus"></i>
+                                                </button>
+                                                <button class="btn btn-primary btn-h-auto btn-circle" data-toggle="tooltip" data-placement="bottom" title="User List" onclick="edituserlist()">
+                                                    <i class="fa fa-list"></i>
+                                                </button>
+                                            }
+                                        </div>
+
+                                        <div class="row">
+                                            @foreach (var item in Model.Themes)
+                                            {
+                                                <div class="col-md-4">
+                                                    <div class="panel @item.ThemeName">
+                                                        <div class="panel-heading text-center">
+                                                            @item.ThemeName 
+                                                        </div>
+                                                        <div class="panel-body text-center">
+                                                            <button class="btn btn-@item.ThemeName.ToLower() " value="@item.ThemeName" onclick="UpdateTheme('@item.ThemeID', '@item.CSSClassName')">Apply</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                               
+                                                
+                                              
+                                            </div>
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--start collapse here-->
+<div class="panel-group" id="userdetails">
+
+    <div class="ibox ibox-custom d-hide" id="cuprofile">
+        <div class="ibox-title">
+            <h5>
+                Profile
+            </h5>
+            @*<div class="ibox-tools">
+                <a class="close-ibox" onclick="closeCprofile()">
+                    <i class="fa fa-times"></i>
+                </a>
+            </div>*@
+        </div>
+
+        <div class="ibox-content">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="font-noraml">First Name</label>
+                        <input type="text" class="form-control" id="FirstName" value='@Model.FirstName' maxlength="50">
+                        <input type="hidden" class="form-control" id="IsAfterSaveProfile" value='@Model.IsAfterSaveProfile' maxlength="50">
+                        <div class="help-block text-danger" role="alert" id="FirstNameError">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-noraml">Last Name</label>
+                        <input type="text" class="form-control" id="LastName" value='@Model.LastName' maxlength="50">
+                        <div class="help-block text-danger" role="alert" id="LastNameError">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-noraml">Title</label>
+                        <input type="text" class="form-control" id="Title" maxlength="50" value='@Model.Title'>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-noraml">Contact</label>
+                        <input type="text" class="form-control" id="ContactNo" maxlength="20" value='@Model.ContactNo'>
+                        <div class="help-block text-danger" role="alert" id="InvalidContactError">
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <label class="font-noraml">Email ID</label>
+                        <input type="text" class="form-control" id="Email" value='@Model.Emailid' readonly disabled>
+                    </div>
+                </div>
+                <div class="col-md-6">
+
+                    <div class="form-group">
+                        <label class="font-noraml">Company Name</label>
+                        <input type="text" class="form-control" id="CompanyName" maxlength="50" value='@Model.CompanyName'>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="font-noraml">City</label>
+                        <input type="text" class="form-control" id="City" maxlength="50" value='@Model.City'>
+                        <div class="help-block text-danger" role="alert" id="InvalidCityError">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-noraml">State</label>
+                        <input type="text" class="form-control" id="State" maxlength="50" value='@Model.State'>
+                        <div class="help-block text-danger" role="alert" id="InvalidStateError">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-noraml">Country</label>
+                        <select id="Country" class="form-control">
+                            @foreach (var item in Model.Countries)
+                            {
+                                if (item.Value == Model.Country)
+                                {
+                                    <option selected="selected" value=@item.Key>@item.Value</option>
+                                }
+                                else
+                                {
+                                    <option value=@item.Key>@item.Value</option>
+                                }
+                            }
+                        </select>
+                        <div class="help-block text-danger" role="alert" id="InvalidCountryError">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-noraml">Time zone</label>
+                        <select class="form-control" id="TimeZoneId">
+
+                            @foreach (var item in Model.TimeZones)
+                            {
+                                if (Model.TimeZoneId == item.Key)
+                                {
+                                    <option value="@item.Key" selected>@item.Value</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.Key">@item.Value</option>
+                                }
+
+
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="block">&nbsp;</label>
+                        <button type="button" name="Save" value="Save" class="btn btn-primary btn-rounded" onclick="SaveProfileData()">
+                            Save
+                        </button>
+                        @*<button type="reset" name="Clear" value="Clear" class="btn btn-secondary btn-rounded " onclick="ClearAllFields()">
+            Clear
+        </button>*@
+                        <button type="button" name="Cancel" value="Cancel" class="btn btn-primary btn-rounded " onclick="closeCprofile()">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ibox ibox-custom d-hide" id="cpassword">
+        <div class="ibox-title">
+            <h5>
+                Change Password
+            </h5>
+            @*<div class="ibox-tools">
+                <a class="close-ibox" onclick="closeCpassword()">
+                    <i class="fa fa-times"></i>
+                </a>
+            </div>*@
+        </div>
+
+        <div class="ibox-content">
+            <div class="alert alert-danger alert-dismissable" id="PassError">
+                <i class="fa fa-exclamation-triangle"></i>
+                The password and confirmation password do not match.
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="font-noraml">Old Password</label>
+                        <input type="password" name="OldPass" id="OldPass" class="form-control" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label class="font-noraml">New Password</label>
+                        <input type="password" name="NewPass" id="NewPass" class="form-control" maxlength="20">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group ">
+                        <label class="font-noraml">Confirm Password</label>
+                        <input type="password" name="ReEnteredPass" id="ReEnteredPass" class="form-control" maxlength="20">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="block">&nbsp;</label>
+                        <button type="button" name="Save" value="Save" class="btn btn-primary btn-rounded" onclick="ChangePassword()">
+                            Save
+                        </button>
+                        @*<button type="reset" name="Clear" value="Clear" class="btn btn-secondary btn-rounded" onclick="ClearFieldsofChangePass()">
+                            Clear
+                        </button>*@
+                        <button type="button" name="Cancel" value="Cancel" class="btn btn-primary btn-rounded " onclick="closeCpassword()">
+                            Cancel
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+  
+
+</div>
+<!--end collapse here-->
+<!--Reset Password Modal Start-->
+<div id="reset-password" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header all-pad-10">
+
+                <h4 class="text-left font-bold">Reset Password</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group disabled">
+                    <label class="font-noraml">Email ID</label>
+                    <input type="text" class="form-control input-sm" id="EmailResetPass" disabled />
+                </div>
+                <div class="form-group">
+                    <label class="font-noraml">New Password</label>
+                    <input type="password" id="resetpwd" class="form-control input-sm" />
+                </div>
+                <div class="form-group">
+                    <label class="font-noraml">Confirm Password</label>
+                    <input type="password" id="resetcpwd" class="form-control input-sm" />
+                </div>
+            </div>
+            <div class="modal-footer all-pad-10">
+                <button type="button" class="btn btn-primary btn-sm" onclick="resetpwdclear()">Clear</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="ResetPassword()">Reset Password</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!--Reset Password Modal End-->
+<!--kendoTooltip plugins-->
+<link href="~/Content/plugins/tooltip/common.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/rtl.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/silver.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/mobile.all.min.css" rel="stylesheet" />
+<script src="~/Content/plugins/tooltip/all.min.js"></script>
+<!--kendoTooltip plugins-->
+<!--datepicker-->
+<link href="~/Content/plugins/bootstrap-datepicker/datepicker3.css" rel="stylesheet" />
+<script src="~/Content/plugins/bootstrap-datepicker/bootstrap-datepicker.js"></script>
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+<!--datepicker-->
+<!--Custom SlimScroll-->
+<link href="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.css" rel="stylesheet" />
+<script src="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+<!--Custom SlimScroll-->
+
+
+<script type="text/javascript">
+
+    function editprofile() {
+        document.getElementById('cuprofile').style.display = "block";
+        document.getElementById('cpassword').style.display = "none";
+
+    }
+    function closeCprofile() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "none";
+
+    }
+    function editpassword() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "block";
+
+    }
+    function closeCpassword() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "none";
+
+    }
+    function edituseradd() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "none";
+
+    }
+    function closeCadduser() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "none";
+
+    }
+    function edituserlist() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "none";
+
+    }
+    function closeCuserlist() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "none";
+
+    }
+
+    /*file upload*/
+    $(document).ready(function () {
+        var readURL = function (input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                   // $('.user-img').attr('src', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        $(".user-file").on('change', function () {
+            readURL(this)
+        });
+        $(".user-btn").on('click', function () {
+            $(".user-file").click();
+        });
+    });
+    /*file upload*/
+
+   /*start data display tooltip kendoTooltip plugins*/
+    $("#displayUserlist").kendoTooltip({
+        filter: "td",
+        show: function (e) {
+            if (this.content.text() != "") {
+                $('[role="tooltip"]').css("visibility", "visible");
+            }
+        },
+        hide: function () {
+            $('[role="tooltip"]').css("visibility", "hidden");
+        },
+        content: function (e) {
+            var element = e.target[0];
+            if (element.offsetWidth < element.scrollWidth) {
+                return e.target.text();
+            } else {
+                return "";
+            }
+        }
+    });
+    /*end data display tooltip kendoTooltip plugins*/
+
+    (function($){
+			$(window).on("load",function(){
+
+				$(".fixedViewAll").mCustomScrollbar({
+					axis:"yx"
+                });
+                var SaveProfileValue = $("#IsAfterSaveProfile").val();
+                if (SaveProfileValue.toLowerCase() == "true") {
+                    editprofile();
+                }
+
+			});
+		})(jQuery);
+
+
+    /**/
+
+    function HideAllErrorMessage() {
+        $("#PassError").hide();
+        $("#FirstNameError").hide();
+        $("#LastNameError").hide();
+        $("#InvalidCityError").hide();
+        $("#InvalidStateError").hide();
+        $("#NotValidPassError").hide();
+        $("#InvalidDateError").hide();
+        $("#InvalidContactError").hide();
+        $("#InvalidCountryError").hide();
+        $("#AddFirstNameError").hide();
+        $("#AddLastNameError").hide();
+       $("#AddInvalidContactError").hide();
+       $("#AddTitleError").hide();
+        $("#AddEmailError").hide();
+        $("#AddPassError").hide();
+       $("#AddInvalidCountryError").hide();
+    }
+    $(document).ready(function () {
+        HideAllErrorMessage();
+        //datepicker
+        $('.datepick').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            endDate: "today"
+        });
+        //GetProfileInfo();
+        //datepicker
+
+    });
+    /*change password*/
+    function ChangePassword() {
+        HideAllErrorMessage();
+
+        var oldPass = $("#OldPass").val();
+        var newPass = $("#NewPass").val();
+        var ReEnteredPass = $("#ReEnteredPass").val();
+        if ((oldPass.length > 0) && (newPass.length > 0) && (ReEnteredPass.length>0)) {
+            {
+                var data = { "OldPassword": oldPass, "NewPassword": newPass, "ConfirmPassword": ReEnteredPass };
+                if (ReEnteredPass === newPass) {
+                    $("#PassError").hide();
+                    $(".loader").show();
+                    $.ajax({
+                        method: "POST",
+                        url: '@Url.Action("ChangePassword", "Account")',
+                        traditional: true,
+                        async: true,
+                        contentType: "application/json; charset=utf-8",
+                        data: JSON.stringify({ "model": data }),
+                        dataType: 'json',
+                        success: function (resp) {
+                            if (resp.Success == 'True') {
+                                swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "", resp.Message, "success");
+                                ClearFieldsofChangePass();
+                            }
+                            else {
+                                swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                            }
+                        },
+                        error: function (jqXHR, exception) {
+                            if (jqXHR.status === 0) {
+                                alert('Not connect.\n Verify Network.');
+                            } else if (jqXHR.status == 404) {
+                                alert('Requested page found. [404]');
+                            } else if (jqXHR.status == 500) {
+                                alert('Internal Server Error [500]');
+                            } else if (exception === 'parsererror') {
+                                 window.location.href = "@Url.Action("Login", "Account")";
+                            } else if (exception === 'timeout') {
+                                alert('Time out error.');
+                            } else if (exception === 'abort') {
+                                alert('Ajax request aborted.');
+                            } else {
+                                alert('Uncaught Error.\n' + jqXHR.responseText);
+                            }
+                        },
+                        complete: function () {
+                            $(".loader").hide('slow');
+                        },
+                    });
+                }
+                else  {
+                    $("#PassError").show();
+                }
+
+            }
+        } else {
+                swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgPasswordFieldsRequired' + "", "error");
+        }
+
+    }
+    function ClearFieldsofChangePass() {
+        HideAllErrorMessage();
+        $("#OldPass").val("");
+        $("#NewPass").val("");
+        $("#ReEnteredPass").val("");
+
+    }
+    function ClearAllFields() {
+        HideAllErrorMessage();
+        $("#FirstName").val("");
+        $("#CompanyName").val("");
+        $("#Title").val("");
+        $("#LastName").val("");
+        $("#ContactNo").val("");
+        $("#City").val("");
+        $("#State").val("");
+        $("#Country").val("0");
+    }
+
+    function SaveProfileData() {
+        HideAllErrorMessage();
+        var FirstName = $("#FirstName").val().trim();
+        var LastName = $("#LastName").val().trim();
+        var ContactNo = $("#ContactNo").val();
+        var City = $("#City").val().trim();
+        var State = $("#State").val().trim();
+        var CompanyName = $("#CompanyName").val().trim();
+        var Title = $("#Title").val().trim();
+        var Country = $("#Country option:selected").text(); /*$("#Country").text();*/
+        var isValid = ValidateAllFields();
+        var TimeZone = $("#TimeZoneId option:selected").val();
+
+        if (isValid) {
+            HideAllErrorMessage();
+            $(".loader").show();
+            var model = { "FirstName": FirstName, "LastName": LastName, "ContactNo": ContactNo, "City": City, "State": State, "Country": Country, "CompanyName": CompanyName, "Title": Title, "TimeZoneId": TimeZone };
+            $.ajax({
+                method: "POST",
+                url: '@Url.Action("SaveProfileData", "UserProfile")',
+                traditional: true,
+                async: true,
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ "model": model }),
+                dataType: 'json',
+                success: function (resp) {
+                    if (resp.Success == 'True') {
+                        @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "","" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProfileUpdateSuccess' + "" , "success");*@
+                          swal({
+                           title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                           text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProfileUpdateSuccess' + "",
+                           type: "success"
+                       }, function () {
+                                  location.reload();
+                                  GetProfileInfo(model);
+                       });
+
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+
+                    }
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                         window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+            });
+        }
+    }
+
+    $(function () {
+    $('#profile_image').change(function (e) {
+        var formData = new FormData();
+        var img = URL.createObjectURL(e.target.files[0]);
+        var file = document.getElementById("profile_image").files[0];
+        formData.append("Image", file);
+
+        if (file.name.endsWith(".jpeg") || file.name.endsWith(".JPEG") || file.name.endsWith(".jpg") || file.name.endsWith(".JPG") || file.name.endsWith(".png") || file.name.endsWith(".PNG")) {
+            $(".loader").show();
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("UploadProfilePic", "UserProfile")',
+                contentType: false,
+                processData: false,
+                data: formData,
+                dataType: 'json',
+                success: function (resp) {
+                    swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "","" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgImageUploadSuccess' + "", "success");
+                   $('.user-img').attr('src', img);
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                        window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                }
+            });
+        }
+        else {
+            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectImageFile' + "", "error");
+
+        }
+
+    });
+    });
+
+
+
+
+    function GetProfileInfo(model) {
+
+        var FullName = model.FirstName + " " + model.LastName;
+        var FullAddress = model.Address + " " + model.City + " " + model.State + " " + model.Country;
+        var htmlContactNo = " <i class=" + 'fa ' + " id=IconContact></i>" + model.ContactNo;
+        var htmlAddress = " <i class=" + 'fa ' + " id=IconAddress></i>" + FullAddress;
+
+        $("#FullName").text(FullName);
+        $("#PhoneVal").html(htmlContactNo);
+        $("#IconContact").addClass("fa-phone");
+        $("#FullAddress").html(htmlAddress);
+        $("#IconAddress").addClass("fa-map-marker");
+    }
+    function ValidateAllFields() {
+        var FirstName = $("#FirstName").val().trim();
+        var LastName = $("#LastName").val().trim();
+        var Country = $("#Country option:selected").text();
+        var ContactNo = $("#ContactNo").val();
+        var City = $("#City").val().trim();;
+        var State = $("#State").val().trim();;
+        var IsValidFirst = IsValidFirstName(FirstName);
+        var SizeOfFirstName = FirstName.length;
+        var SizeOfLastName = LastName.length;
+        if (SizeOfLastName > 0) {
+            var IsValidLast = IsValidLastName(LastName);
+        }
+        else {
+            LastName = "";
+            var IsValidLast = true;
+        }
+        var IsValidCity = IsValidCityData(City);
+        var IsValidState = IsValidCityData(State);
+        var SizeOfLastName = LastName.length;
+        var IsValidContact = true;
+        if (ContactNo.length > 0) {
+            IsValidContact = IsValidContactNo(ContactNo);
+        }
+        if ((!IsValidFirst || SizeOfFirstName == 0) || (!IsValidLast ) || !IsValidCity || !IsValidState  || !IsValidContact || Country == 'Not Define' ) {
+            if (SizeOfFirstName < 3) {
+                var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgFirstNameLessThan2 ";
+                $("#FirstNameError").html(html);
+                $("#FirstNameError").show();
+            }
+            else if (SizeOfFirstName > 50) {
+                var html = "<i class='fa fa-exclamation-triangle'></i>   @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgFirstNameLessThan50";
+                $("#FirstNameError").html(html);
+                $("#FirstNameError").show();
+            }
+            else if (SizeOfFirstName == 0) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterFirstName";
+                $("#FirstNameError").html(html);
+                $("#FirstNameError").show();
+            }
+            else if (!IsValidFirst) {
+                var html = "<i class='fa fa-exclamation-triangle'></i>@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgInvalidFirstname";
+                $("#FirstNameError").html(html);
+                $("#FirstNameError").show();
+            }
+            //if (SizeOfLastName < 3) {
+            //    var html = "<i class='fa fa-exclamation-triangle'></i>  LastName must be greater than 2 characters!";
+            //    $("#LastNameError").html(html);
+            //    $("#LastNameError").show();
+            //}
+            //else
+                if (SizeOfLastName > 50) {
+                var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgLastNameLessthan50";
+                $("#LastNameError").html(html);
+                $("#LastNameError").show();
+            }
+            //else if (SizeOfLastName == 0) {
+            //    var html = "<i class='fa fa-exclamation-triangle'></i> Please enter LastName";
+            //    $("#LastNameError").html(html);
+            //    $("#LastNameError").show();
+            //}
+            else if (!IsValidLast) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgLastNameInvalid ";
+                $("#LastNameError").html(html);
+                $("#LastNameError").show();
+            }
+            if (City.length > 0) {
+                if (City.length < 3) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i>   @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgCityLessThan2";
+                    $("#InvalidCityError").html(html);
+                    $("#InvalidCityError").show();
+                }
+                else if (City.length > 50) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i>   @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgCityLessThan50char";
+                    $("#InvalidCityError").html(html);
+                    $("#InvalidCityError").show();
+                }
+                else if (!IsValidCity) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgInvalidCity";
+                    $("#InvalidCityError").html(html);
+                    $("#InvalidCityError").show();
+                }
+            }
+            if (State.length > 0) {
+                if (State.length < 3) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgStateLessThan2char";
+                    $("#InvalidStateError").html(html);
+                    $("#InvalidStateError").show();
+                }
+                else if (State.length > 50) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgStateLessThan50";
+                    $("#InvalidStateError").html(html);
+                    $("#InvalidStateError").show();
+                }
+                else if (!IsValidState) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgStateInvalid";
+                    $("#InvalidStateError").html(html);
+                    $("#InvalidStateError").show();
+                }
+            }
+
+            if (!IsValidContact) {
+                var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgPhoneInvalid";
+                $("#InvalidContactError").html(html);
+                $("#InvalidContactError").show();
+            }
+
+            if (Country == "Not Define") {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectOneOfTheseOptions";
+                $("#InvalidCountryError").html(html);
+                $("#InvalidCountryError").show();
+            }
+
+            return false;
+        }
+
+        else {
+            return true;
+        }
+    }
+
+    function IsValidFirstName(Name) {
+        var re = new RegExp("^[a-zA-Z]{3,50}$");
+        if (re.test(Name)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    function IsValidLastName(Name) {
+        var re = new RegExp("^[a-zA-Z]{3,50}$");
+        if (re.test(Name)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    function IsValidContactNo(ContactNo) {
+        var re = new RegExp("^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\.\/0-9]*$");
+        if (re.test(ContactNo)) {
+
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+    @*function IsValidEmail(email){
+      const regex = /^((?!\.)[\w-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/;
+      return regex.test(email);
+    }*@
+    function IsValidCityData(data) {
+        var res = IsValidFirstName(data);
+        if (!res) {
+            if (data.length == 0) {
+                return true;
+            }
+        }
+        else {
+            return res;
+        }
+    }
+
+
+
+/*delete table row*/
+    $('.deltablerow').click(function (e) {
+        $(this).closest('tr').remove();
+
+    });
+
+
+
+    function UpdateTheme(ThemeId,ThemeClass) {
+        $.ajax({
+                method: "POST",
+                url: '@Url.Action("UpdateTheme", "UserProfile")',
+                traditional: true,
+                async: true,
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ "ThemeId": ThemeId,"ThemeClass":ThemeClass }),
+                dataType: 'json',
+            success: function (resp) {
+                if (resp == 'true') {
+                        $("#themeCSS").attr("href", "/Content/css/"+ThemeClass);
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "", resp.Message, "success");
+
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                    }
+
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                         window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+            });
+    }
+ /*delete table row*/
+    function resetpwdclear() {
+        $('#resetpwd').val("");
+        $('#resetcpwd').val("");
+    }
+
+    function ResetPass(Email) {
+        $("#EmailResetPass").val(Email);
+    }
+
+    function ResetPassword() {
+        var email = $("#EmailResetPass").val();
+        var newPassword = $("#resetpwd").val();
+        var confirmPassword = $("#resetcpwd").val();
+        var model = { "Email": email, "Password": newPassword,  "ConfirmPassword": confirmPassword };
+
+        $.ajax({
+                method: "POST",
+                url: '@Url.Action("ResetPassword", "UserProfile")',
+                traditional: true,
+                async: true,
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ "model": model }),
+                dataType: 'json',
+                success: function (resp) {
+                    if (resp.Success == 'True') {
+                        @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "", resp.Message, "success");
+                        window.location.reload();*@
+                              swal({
+                                title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "",
+                                 text: resp.Message,
+                                type: "success"
+                             }, function () {
+                                     $("#reset-password").modal("hide");
+                                window.location.reload();
+                            });
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                    }
+
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                        window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+            });
+    }
+</script>

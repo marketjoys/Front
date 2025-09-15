@@ -1,0 +1,187 @@
+﻿@model InfoJoy.WebUI.Models.ClientListModel
+@{
+    ViewBag.Title = "ClientList";
+}
+<div class="loader" hidden></div>
+<div class="row">
+    <div class="col-md-12">
+
+        <div class="ibox ibox-custom">
+            <div class="ibox-title">
+                <h5>Exchange Data-Users</h5>
+            </div>
+            <div class="ibox-content all-pad-3">
+                <div class="table-responsive">
+                    <table id="tblListclient" class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Company</th>
+                                <th>Contact</th>
+                                <th>Plan</th>
+                                <th>Receipt Credit</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.ClientInfos)
+                            {
+                                <tr>
+                                    <td>
+                                        @if (item.IsActiveUser)
+                                        {
+                                            <label class="badge badge-primary badge-circle" title="Active">
+                                                <i class="fa fa-user"></i>
+                                            </label>
+                                                }
+                                                else
+                                                {
+                                            <label class="badge badge-primary badge-circle" title="Deactive">
+                                                <i class="fa fa-user-times"></i>
+                                            </label>
+                                        }
+                                    </td>
+                                    <td>
+                                        @item.FirstName  @item.LastName
+                                    </td>
+                                    <td>@item.Email</td>
+                                    <td>@item.CompanyName</td>
+                                    <td>@item.Phone</td>
+                                    <td>
+                                        <label class="label label-primary" title="Plan">
+                                            @item.SubscriptionName
+                                        </label>
+                                    </td>
+                                    <td>
+                                        @item.ReceiptCredit
+                                    </td>
+                                    <td>
+                                        <a role="button" href="~/ClientList/ClientProfile/@item.Id" class="btn btn-primary btn-xs btn-circle btn-h-auto" title="View">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        @*<button class="btn btn-primary btn-xs btn-circle btn-h-auto" title="Delete" onclick="DeleteTenant('@item.TenantId')">
+                                            <i class="fa fa-trash"></i>
+                                        </button>*@
+
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+<!--kendoTooltip plugins-->
+<link href="~/Content/plugins/tooltip/common.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/rtl.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/silver.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/mobile.all.min.css" rel="stylesheet" />
+<script src="~/Content/plugins/tooltip/all.min.js"></script>
+<script src="~/Content/plugins/dataTable - Copy/jquery.dataTables.min.js"></script>
+<!--kendoTooltip plugins-->
+
+
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+    /*start data display tooltip kendoTooltip plugins*/
+    $("#tblListclient").kendoTooltip({
+        filter: "td",
+        show: function (e) {
+            if (this.content.text() != "") {
+                $('[role="tooltip"]').css("visibility", "visible");
+            }
+        },
+        hide: function () {
+            $('[role="tooltip"]').css("visibility", "hidden");
+        },
+        content: function (e) {
+            var element = e.target[0];
+            if (element.offsetWidth < element.scrollWidth) {
+                return e.target.text();
+            } else {
+                return "";
+            }
+        }
+    });
+    /*end data display tooltip kendoTooltip plugins*/
+
+    /*datatables start here*/
+    $(document).ready(function () {
+        $('#tblListclient').DataTable
+            ({
+               "pagingType": "simple",
+                "info": true,
+                "filter": true,
+                "orderMulti": true,
+                "searching": true,
+                "scrollCollapse": true,
+                "scrollX": true, //true
+                "scrollY": 'calc(100vh - 277px)'//true
+
+            });
+    });
+    /*datatables end here*/
+
+function DeleteTenant(TenantId)
+    {
+        $(".loader").show();
+        $.ajax({
+            method: 'POST',
+            url: '@Url.Action("DeleteTenant", "ClientList")',
+            contentType: "application/json; charset=utf-8",
+            async: true,
+            traditional: true,
+            data: JSON.stringify({ "TenantId": TenantId }),
+            dataType: "json",
+            success: function (resp) {
+                if (resp.Success == 'True') {
+                    //swal("Done!", resp.Message, "success");
+                    //window.location.reload();
+                        swal({
+                            title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "",
+                            text: resp.Message,
+                           type: "success"
+                       }, function () {
+                                window.location.reload();
+                       });
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                    }
+
+            },
+            complete: function () {
+                $(".loader").hide('slow');
+            },
+            error: function (jqXHR, exception) {
+                if (jqXHR.status === 0) {
+                    alert('Not connect.\n Verify Network.');
+                } else if (jqXHR.status == 404) {
+                    alert('Requested page found. [404]');
+                } else if (jqXHR.status == 500) {
+                    alert('Internal Server Error [500]');
+                } else if (exception === 'parsererror') {
+                     window.location.href = "@Url.Action("Login", "Account")";
+                } else if (exception === 'timeout') {
+                    alert('Time out error.');
+                } else if (exception === 'abort') {
+                    alert('Ajax request aborted.');
+                } else {
+                    alert('Uncaught Error.\n' + jqXHR.responseText);
+                }
+            }
+        });
+    }
+</script>

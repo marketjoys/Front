@@ -1,0 +1,34 @@
+﻿
+@{
+    ViewBag.Title = "AccessDenied";
+}
+@{
+    Layout = "~/Views/Shared/_NewLoginLayout.cshtml";
+}
+
+<div class="modal inmodal" id="accessDenied" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content animated fadeIn">
+            <div class="modal-header text-danger">
+                <h4 class="modal-title bottom-mar-10">Access Denied</h4>
+                <p>Sorry, but you don't have permission to access this page.</p>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <i class="fa fa-exclamation-triangle fa-3x bottom-mar-10"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#accessDenied').modal('show');
+    });
+</script>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+
+

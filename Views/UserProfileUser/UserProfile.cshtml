@@ -1,0 +1,1877 @@
+﻿@model InfoJoy.WebUI.Models.UserProfileDetailsModel
+@{
+    ViewBag.Title = "UserProfile";
+}
+@{
+    Layout = "~/Views/Shared/_InfoJoyLayout.cshtml";
+}
+<div id="overlay">
+    <div class="cv-spinner">
+        <span class="spinner"></span>
+    </div>
+</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    <title> InfoJoy &mdash; User Profile  </title>
+
+
+</head>
+
+<body>
+    <div id="app">
+        <div class="main-wrapper">
+            <!--<div class="navbar-bg"></div>-->
+            <!-- Main Content -->
+            <div class="main-content">
+                <section class="section">
+                    <div style="height:30px;">
+                        <!--<h1>Dashboard</h1> class="section-header"-->
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12 ">
+                            <div class="card card-hero">
+                                <div class="card-header">
+                                    <div class="card-icon">
+                                        <i class="far fa-user"></i>
+                                    </div>
+                                    <img alt="image" src="~/assets/img/avatar/avatar-1.png" class="rounded-circle" style="width:80px;float:left;margin-right:30px;">
+                                    <h4>@Model.FirstName  @Model.LastName</h4>
+                                    <div class="card-description">@Model.CompanyName @Model.State,  @Model.Country</div>
+
+                                    <ul class="nav nav-tabs" id="myTab4" role="tablist" style="float:right;margin-bottom:-100px;color:#fff;">
+                                        <li class="nav-item">
+                                            <a class="nav-link " id="home-tab4" data-toggle="tab" href="#cuprofile" role="tab" aria-controls="home" aria-selected="true">Profile</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" id="profile-tab4" data-toggle="tab" href="#cpassword" role="tab" aria-controls="profile" aria-selected="false">Change Password</a>
+                                        </li>
+                                        @if (Model.subscriptionname == "Pro" && (Model.userrole == "Admin" || Model.IsOwner == true))
+                                        {
+
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="contact-tab3" data-toggle="tab" href="#cadduser" role="tab" aria-controls="contact" aria-selected="false">Add User</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="contact-tab4" data-toggle="tab" href="#cuserlist" role="tab" aria-controls="contact" aria-selected="false">User List</a>
+                                            </li>
+                                        }
+                                    </ul>
+
+                                </div>
+                                <div class="row">
+
+                                    <div class="card-body col-lg-4" style="float:left;">
+                                        <div class="tickets-list">
+                                            <a href="#" class="ticket-item">
+                                                <div class="ticket-title">
+                                                    <h4><i class="far fa-envelope"></i> Email </h4>
+                                                </div>
+                                                <div class="ticket-info">
+                                                    <div>  @Model.Emailid</div>
+
+                                                </div>
+                                            </a>
+
+
+
+
+
+
+                                            <a href="#" class="ticket-item">
+                                                <div class="ticket-title">
+                                                    <h4>Total Credits</h4>
+                                                </div>
+                                                <div class="ticket-info">
+                                                    <div class="badge badge-warning">@Model.availablecredit</div>
+
+                                                </div>
+                                            </a>
+
+                                        </div>
+                                    </div>
+                                    <div class="card-body col-lg-6">
+                                        <h4>Subscription</h4>
+                                        <div class=" row">
+                                            <div class="col-sm-4">
+                                                <div class="card">
+                                                    @*  *@
+                                                <div class="card-header text-center">
+                                                    <h6 style="color:#fff;">@Model.subscriptionname</h6>
+                                                    <a href="#" class="btn btn-icon btn-success" style="margin-top:20px;"><i class="fas fa-check"></i> Active</a>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        @*<div class="col-sm-4">
+                                                <div class="card">
+                                                    <div class="card-header text-center">
+                                                        <h6 style="color:#fff;">Growth Plan</h6>
+                                                        <a href="#" class="btn btn-icon btn-warning" style="margin-top:20px;"><i class="fas fa-check"></i> Upgrade</a>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="card">
+                                                    <div class="card-header text-center">
+                                                        <h6 style="color:#fff;">Growth Plan</h6>
+                                                        <a href="#" class="btn btn-icon btn-warning" style="margin-top:20px;"><i class="fas fa-check"></i> Upgrade</a>
+                                                    </div>
+
+                                                </div>
+                                            </div>*@
+                                    </div>
+
+
+                                </div>
+                                <div class="col-lg-12">
+                                    <!--<ul class="nav nav-pills" id="myTab3" role="tablist">
+                                      <li class="nav-item">
+                                        <a class="nav-link active show" id="home-tab3" data-toggle="tab" href="#home3" role="tab" aria-controls="home" aria-selected="true">Home</a>
+                                      </li>
+                                      <li class="nav-item">
+                                        <a class="nav-link" id="profile-tab3" data-toggle="tab" href="#profile3" role="tab" aria-controls="profile" aria-selected="false">Profile</a>
+                                      </li>
+                                      <li class="nav-item">
+                                        <a class="nav-link" id="contact-tab3" data-toggle="tab" href="#contact3" role="tab" aria-controls="contact" aria-selected="false">Contact</a>
+                                      </li>
+                                    </ul>-->
+                                    <div class="tab-content" id="myTabContent2">
+                                        <div class="tab-pane fade" id="cuprofile" role="tabpanel" aria-labelledby="home-tab3">
+                                            <h5>Profile</h5>
+                                            <form method="POST">
+
+                                                <div class="row">
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="last_name">Last Name</label>-->
+                                                        <input id="FirstName" value='@Model.FirstName' maxlength="50" type="text" class="form-control" placeholder="First Name" name="first_name">
+                                                        <div class="help-block text-danger" role="alert" id="FirstNameError">
+                                                            <input type="hidden" class="form-control" id="IsAfterAddingUser" value='@Model.IsAfterAddingUser' maxlength="50">
+                                                            <input type="hidden" class="form-control" id="IsAfterSaveProfile" value='@Model.IsAfterSaveProfile' maxlength="50">
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="last_name">Last Name</label>-->
+                                                        <input id="CompanyName" maxlength="50" value='@Model.CompanyName' type="text" class="form-control" placeholder="Company Name" name="company">
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+                                                        <input id="LastName" value='@Model.LastName' maxlength="50" type="text" class="form-control" placeholder="Last Name" name="last_name">
+                                                        <div class="help-block text-danger" role="alert" id="LastNameError">
+                                                            
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+                                                        <input id="City" maxlength="50" value='@Model.City' type="text" class="form-control" placeholder="City" name="city">
+                                                        <div class="help-block text-danger" role="alert" id="InvalidCityError">
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-6">
+                                                        <input id="Title" maxlength="50" value='@Model.Title' type="text" class="form-control" placeholder="Title" name="title">
+                                                        <div class="help-block text-danger" role="alert" id="InvalidTitleError">
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+                                                        <input id="State" maxlength="50" value='@Model.State' type="text" class="form-control" placeholder="State" name="state">
+                                                        <div class="help-block text-danger" role="alert" id="InvalidStateError">
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+                                                        <input id="ContactNo" maxlength="20" value='@Model.ContactNo' type="text" class="form-control" placeholder="Contact" name="title">
+                                                        <div class="help-block text-danger" role="alert" id="InvalidContactError">
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+                                                        <select id="Country" class="form-control">
+                                                            @foreach (var item in Model.Countries)
+                                                            {
+                                                                if (item.Value == Model.Country)
+                                                                {
+                                                                    <option selected="selected" value=@item.Key>@item.Value</option>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <option value=@item.Key>@item.Value</option>
+                                                                }
+                                                            }
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+                                                        <input id="Email" value='@Model.Emailid' readonly disabled type="email" class="form-control" placeholder="Email ID" name="email_id">
+                                                        <div class="invalid-feedback">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+                                                        <select class="form-control" id="TimeZoneId">
+
+                                                            @foreach (var item in Model.TimeZones)
+                                                            {
+                                                                if (Model.TimeZoneId == item.Key)
+                                                                {
+                                                                    <option value="@item.Key" selected>@item.Value</option>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <option value="@item.Key">@item.Value</option>
+                                                                }
+
+
+                                                            }
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+
+
+                                                <div class="form-group row">
+                                                    <button type="button" name="Save" value="Save" class="btn btn-primary  col-3" style="margin-right:20px;margin-left:20px;" onclick="SaveProfileData()">
+                                                        Save
+                                                    </button>
+
+                                                    <button type="button" name="Cancel" value="Cancel" class="btn btn-primary  col-3" onclick="closeCprofile()">
+                                                        Cancel
+                                                    </button>
+
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="tab-pane fade" id="cpassword" role="tabpanel" aria-labelledby="profile-tab3">
+                                            <h5>Change Password</h5>
+                                            <div class="alert alert-danger alert-dismissable" id="PassError">
+                                                <i class="fa fa-exclamation-triangle"></i>
+                                                The password and confirmation password do not match.
+                                            </div>
+                                            <div class="row">
+                                                <div class="form-group col-6">
+                                                    <!--<label for="last_name">Last Name</label>-->
+                                                    <input id="OldPass" maxlength="20" type="password" class="form-control" placeholder="Old Password" name="old_pwd">
+                                                </div>
+
+                                            </div>
+                                            <div class="row">
+                                                <div class="form-group col-6">
+                                                    <!--<label for="email">Email</label>-->
+                                                    <input id="NewPass" maxlength="20" type="password" class="form-control" placeholder="New Password" name="new_pwd">
+                                                    <div class="invalid-feedback">
+                                                    </div>
+                                                </div>
+                                                <div class="form-group col-6">
+                                                    <!--<label for="email">Email</label>-->
+                                                    <input id="ReEnteredPass" maxlength="20" type="password" class="form-control" placeholder="Confirm Password" name="confirm_pwd">
+                                                    <div class="invalid-feedback">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+
+
+                                            <div class="form-group row">
+                                                <button type="button" class="btn btn-primary  col-3" onclick="ChangePassword()" style="margin-right:20px;margin-left:20px;">
+                                                    Save
+                                                </button>
+                                                <button type="button" class="btn btn-primary  col-3" onclick="closeCprofile()">
+                                                    Cancel
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                        <div class="tab-pane fade" id="cadduser" role="tabpanel" aria-labelledby="contact-tab3">
+                                            <h5>Add User</h5>
+                                            <form method="POST">
+
+                                                <div class="row">
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="last_name">Last Name</label>-->
+                                                        <input type="text" class="form-control" id="FirstNameUser" maxlength="15" required placeholder="First Name" />
+                                                        <div class="help-block text-danger" role="alert" id="AddFirstNameError">
+                                                        </div>
+                                                        @*<input id="first_name" type="text" class="form-control" placeholder="First Name" name="first_name">*@
+                                                    </div>
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="last_name">Last Name</label>-->
+                                                        <input type="text" class="form-control" id="TitleUser" maxlength="15" min="2" required placeholder="Title" />
+                                                        <div class="help-block text-danger" role="alert" id="AddTitleError">
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+                                                        <input type="text" class="form-control" id="LastNameUser" maxlength="15" required placeholder="Last Name" />
+                                                        <div class="help-block text-danger" role="alert" id="AddLastNameError">
+                                                        </div>
+                                                        @*<input id="last_name" type="text" class="form-control" placeholder="Last Name" name="last_name">*@
+                                                        <div class="invalid-feedback">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+
+                                                        <input type="number" class="form-control" id="ContactNoUser" maxlength="20" required placeholder="Contact" />
+                                                        <div class="help-block text-danger" role="alert" id="AddInvalidContactError">
+                                                        </div>
+                                                        <div class="invalid-feedback">
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+
+                                                        <input type="email" class="form-control" id="EmailUser" maxlength="25" required placeholder="Email ID" />
+                                                        <div class="help-block text-danger" role="alert" id="AddEmailError">
+                                                        </div>
+                                                        <div class="invalid-feedback">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+                                                        <select id="Country" class="form-control" placeholder="Country">
+                                                            @foreach (var item in Model.Countries)
+                                                            {
+                                                                if (item.Value == Model.Country)
+                                                                {
+                                                                    <option selected="selected" value=@item.Key>@item.Value</option>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <option value=@item.Key>@item.Value</option>
+                                                                }
+                                                            }
+                                                        </select>
+                                                        @*<select class="form-control" placeholder="Country">
+                                                                <option>Option 1</option>
+                                                                <option>Option 2</option>
+                                                                <option>Option 3</option>
+                                                            </select>*@
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+
+                                                        <input type="password" class="form-control" id="PasswordUser" maxlength="20" required placeholder="Password" />
+                                                        <div class="help-block text-danger" role="alert" id="AddPassError">
+                                                        </div>
+                                                        <div class="invalid-feedback">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-6">
+                                                        <!--<label for="email">Email</label>-->
+                                                        <select class="form-control" id="TimeZoneIdadd">
+
+                                                            @foreach (var item in Model.TimeZones)
+                                                            {
+                                                                if (Model.TimeZoneId == item.Key)
+                                                                {
+                                                                    <option value="@item.Key" selected>@item.Value</option>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <option value="@item.Key">@item.Value</option>
+                                                                }
+
+
+                                                            }
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+
+
+                                                <div class="form-group row">
+
+
+                                                    <button type="button" class="btn btn-primary  col-3" style="margin-right:20px;margin-left:20px;" onclick="AddUser()">Save</button>
+
+                                                    <button type="button" name="Cancel" value="Cancel" class="btn btn-primary  col-3" onclick="closeCprofile()">
+                                                        Cancel
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="tab-pane fade" id="cuserlist" role="tabpanel" aria-labelledby="contact-tab4" style="height: 405px; overflow-y: scroll;">
+                                            <h5>User List</h5>
+                                            <table class="table table-striped">
+                                                <tr>
+
+                                                    <th>Name</th>
+                                                    <th>Email</th>
+                                                    <th>Title</th>
+                                                    <th>Country</th>
+                                                    <th>Role</th>
+                                                    <th>Action</th>
+
+                                                </tr>
+
+                                                @foreach (var item in Model.listOfUsers)
+                                                {
+                                                    <tr>
+                                                        <td>@item.FirstName @item.LastName</td>
+                                                        <td>@item.Email</td>
+                                                        <td>@item.Title</td>
+                                                        <td>@item.Country</td>
+
+                                                        <td>
+                                                            @if (item.IsAdmin == false && item.IsOwner == false)
+                                                            {
+                                                                <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="User">
+                                                                    <i class="fas fa-user"></i>
+                                                                </label>
+                                                            }
+                                                            @if (item.IsAdmin == true && item.IsOwner == false)
+                                                            {
+                                                                <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Admin">
+                                                                    <i class="fas fa-user-cog"></i>
+                                                                </label>
+                                                            }
+                                                            @if (item.IsAdmin == true && item.IsOwner == true)
+                                                            {
+                                                                <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Owner">
+                                                                    <i class="fas fa-crown"></i>
+                                                                </label>
+                                                            }
+
+                                                        </td>
+                                                        <td>
+                                                            @if (item.IsOwner == false)
+                                                            {
+                                                                <button class="btn btn-primary btn-h-auto btn-circle deltablerow" title="Delete User" onclick="DeleteUser('@item.Email')">
+                                                                    <i class="fas fa-trash"></i>
+                                                                </button>
+                                                            }
+                                                            @if (item.IsOwner == false && item.IsAdmin == false)
+                                                            {
+                                                                <button class="btn btn-primary btn-h-auto btn-circle" data-target="#reset-password" data-toggle="modal" title="Reset Password" onclick="ResetPass('@item.Email')">
+                                                                    <i class="fas fa-key"></i>
+                                                                </button>
+                                                            }
+                                                            @if (item.IsAdmin == false && item.IsOwner == false)
+                                                            {
+                                                                if (item.EmailConfirmed == true)
+                                                                {
+                                                                    <button class="btn btn-primary btn-h-auto btn-circle" data-target="#makeAdmin" data-toggle="modal" title="Make Admin" onclick="BindDetails('@item.Email','@item.FirstName','@item.LastName')">
+                                                                        <i class="fas fa-user-plus"></i>
+                                                                    </button>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <button class="btn btn-primary btn-h-auto btn-circle" data-target="#makeAdmin" data-toggle="modal" disabled title="Make Admin" onclick="BindDetails('@item.Email','@item.FirstName','@item.LastName')">
+                                                                        <i class="fas fa-user-plus"></i>
+                                                                    </button>
+                                                                }
+                                                            }
+                                                            @if (item.IsAdmin == true && item.IsOwner == false)
+                                                            {
+                                                                if (item.EmailConfirmed == true)
+                                                                {
+                                                                    <button class="btn btn-primary btn-h-auto btn-circle" title="Revoke Admin" onclick="revokeAdmin('@item.Email')">
+                                                                        <i class="fas fa-user-times"></i>
+                                                                    </button>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <button class="btn btn-primary btn-h-auto btn-circle" disabled title="Revoke Admin" onclick="revokeAdmin('@item.Email')">
+                                                                        <i class="fas fa-user-times"></i>
+                                                                    </button>
+                                                                }
+                                                            }
+                                                            @if (Model.IsOwner == true)
+                                                            {
+                                                                if (item.EmailConfirmed == true)
+                                                                {
+                                                                    <button class="btn btn-primary btn-h-auto btn-circle crownT" data-target="#transOwnership" data-toggle="modal" title="Transfer Ownership" onclick="BindOwnershipDetails('@item.Email','@item.FirstName','@item.LastName','@item.RoleName')">
+                                                                        <i class="fas fa-crown"></i>
+                                                                        <i class="fas fa-exchange transfer"></i>
+                                                                    </button>
+                                                                }
+                                                                else
+                                                                {
+
+                                                                    <button class="btn btn-primary btn-h-auto btn-circle crownT" disabled data-target="#transOwnership" data-toggle="modal" title="Transfer Ownership" onclick="BindOwnershipDetails('@item.Email','@item.FirstName','@item.LastName','@item.RoleName')">
+                                                                        <i class="fas fa-crown"></i>
+                                                                        <i class="fas fa-exchange transfer"></i>
+                                                                    </button>
+                                                                }
+                                                            }
+
+                                                        </td>
+
+                                                    </tr>
+                                                }
+
+
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    @*<div class="col-lg-6 shadow-primary" style="margin-left:10px;padding-top:20px;display:none;">
+                            <h4 style="float:left;">Domain</h4>
+                            <div class="form-group col-sm-10" style="float:left;width:300px;">
+                                <div class="input-group mb-3">
+                                    <input type="text" class="form-control" placeholder="" aria-label="">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-icon btn-primary" style="float:right;"><i class="fas fa-trash"></i></a>
+
+
+                            <span style="width:100%;float:right;" class="text-right">
+                                <i class="fas fa-less-than" style="font-size:16pt;margin-left:10px;"></i>
+                                <i class="fas fa-greater-than" style="font-size:16pt;margin-left:10px;"></i>
+                                1 - 10 of 30
+                            </span>
+
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <tr>
+                                        <th>
+                                            <div class="custom-checkbox custom-control">
+                                                <input type="checkbox" data-checkboxes="mygroup" data-checkbox-role="dad" class="custom-control-input" id="checkbox-all">
+                                                <label for="checkbox-all" class="custom-control-label">&nbsp;</label>
+                                            </div>
+                                        </th>
+                                        <th>Domain <i class="fas fa-globe"></i></th>
+
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="custom-checkbox custom-control">
+                                                <input type="checkbox" data-checkboxes="mygroup" class="custom-control-input" id="checkbox-0">
+                                                <label for="checkbox-0" class="custom-control-label">&nbsp;</label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            abcd.com
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                        </div>*@
+
+                </div>
+
+
+
+            </section>
+        </div>
+
+        <!--- right side bar-->
+
+
+
+    </div>
+</div>
+
+
+
+
+
+
+<!-- Page Specific JS File -->
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--Reset Password Modal End-->
+<!--transfer-ownership Modal Start-->
+<div id="transOwnership" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header all-pad-10">
+
+                <h4 class="text-left font-bold">Transfer Ownership</h4>
+                <button type="button" onclick="CloseTransferOwner()" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="text" class="form-control" id="trans_EmailId" disabled />
+                </div>
+                <div class="form-group">
+                    <label>User Name</label>
+                    <input type="text" class="form-control" id="trans_FullNameId" disabled />
+                    <input type="hidden" id="trans_rId" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" id="transfer-password" />
+                </div>
+                <div>
+                    <button type="button" class="btn btn-primary btn-rounded" id="TransOwnershipId">Transfer</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!--transfer-ownership Modal End-->
+<!--make admin Modal Start-->
+<div id="makeAdmin" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header all-pad-10">
+                <h4 class="text-left font-bold">Make Admin</h4>
+                <button type="button" onclick="CloseMakeAdmin()" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="text" class="form-control" id="A_EmailId" disabled />
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="form-control" id="A_FullNameId" disabled />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" id="madmin-password" />
+                </div>
+                <div>
+                    @*<button type="button" class="btn btn-secondary btn-rounded" data-dismiss="modal">Close</button>*@
+                    <button type="button" class="btn btn-primary btn-rounded" id="MakeAdminID">Make Admin</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div id="reset-password" class="modal fade inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header all-pad-10">
+
+                <h4 class="text-left font-bold">Reset Password</h4>
+                <button type="button" onclick="ResetButtonClose()" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group disabled">
+                    <label>Email ID</label>
+                    <input type="text" class="form-control input-sm" id="EmailResetPass" disabled />
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="resetpwd" class="form-control input-sm" />
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="resetcpwd" class="form-control input-sm" />
+                </div>
+                <div>
+                    @*<button type="button" class="btn btn-secondary btn-rounded" data-dismiss="modal">Close</button>*@
+                    <button type="button" class="btn btn-primary btn-rounded" onclick="ResetPassword()">Reset Password</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!--make admin Modal End-->
+
+<script src="https://kit.fontawesome.com/0d3038d040.js"></script>
+<!--kendoTooltip plugins-->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<link href="~/Content/plugins/tooltip/common.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/rtl.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/silver.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/mobile.all.min.css" rel="stylesheet" />
+<script src="~/Content/plugins/tooltip/all.min.js"></script>
+<!--kendoTooltip plugins-->
+<!--datepicker-->
+<link href="~/Content/plugins/bootstrap-datepicker/datepicker3.css" rel="stylesheet" />
+<script src="~/Content/plugins/bootstrap-datepicker/bootstrap-datepicker.js"></script>
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+<!--datepicker-->
+<!--Custom SlimScroll-->
+<link href="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.css" rel="stylesheet" />
+<script src="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+<!--Custom SlimScroll-->
+
+
+<script>
+
+    function editprofile() {
+        document.getElementById('cuprofile').style.display = "block";
+        document.getElementById('cpassword').style.display = "none";
+        document.getElementById('cadduser').style.display = "none";
+        document.getElementById('cuserlist').style.display = "none";
+    }
+    function closeCprofile() {
+        location.reload();
+        //document.getElementById('cuprofile').style.display = "none";
+        //document.getElementById('cpassword').style.display = "none";
+        //document.getElementById('cadduser').style.display = "none";
+        //document.getElementById('cuserlist').style.display = "none";
+    }
+    function editpassword() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "block";
+        document.getElementById('cadduser').style.display = "none";
+        document.getElementById('cuserlist').style.display = "none";
+    }
+    function closeCpassword() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "none";
+        document.getElementById('cadduser').style.display = "none";
+        document.getElementById('cuserlist').style.display = "none";
+    }
+    function edituseradd() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "none";
+        document.getElementById('cadduser').style.display = "block";
+        document.getElementById('cuserlist').style.display = "none";
+    }
+    function closeCadduser() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "none";
+        document.getElementById('cadduser').style.display = "none";
+        document.getElementById('cuserlist').style.display = "none";
+    }
+    function edituserlist() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "none";
+        document.getElementById('cadduser').style.display = "none";
+        document.getElementById('cuserlist').style.display = "block";
+    }
+    function closeCuserlist() {
+        document.getElementById('cuprofile').style.display = "none";
+        document.getElementById('cpassword').style.display = "none";
+        document.getElementById('cadduser').style.display = "none";
+        document.getElementById('cuserlist').style.display = "none";
+    }
+
+    /*file upload*/
+    $(document).ready(function () {
+        var readURL = function (input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                   // $('.user-img').attr('src', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        $(".user-file").on('change', function () {
+            readURL(this)
+        });
+        $(".user-btn").on('click', function () {
+            $(".user-file").click();
+        });
+    });
+    /*file upload*/
+
+   /*start data display tooltip kendoTooltip plugins*/
+    /*$("#displayUserlist").kendoTooltip({
+        filter: "td",
+        show: function (e) {
+            if (this.content.text() != "") {
+                $('[role="tooltip"]').css("visibility", "visible");
+            }
+        },
+        hide: function () {
+            $('[role="tooltip"]').css("visibility", "hidden");
+        },
+        content: function (e) {
+            var element = e.target[0];
+            if (element.offsetWidth < element.scrollWidth) {
+                return e.target.text();
+            } else {
+                return "";
+            }
+        }
+    });*/
+    /*end data display tooltip kendoTooltip plugins*/
+
+    (function($){
+			$(window).on("load",function(){
+
+				//$(".fixedViewAll").mCustomScrollbar({
+				//	axis:"yx"
+				//});
+                //var Adduservalue = $("#IsAfterAddingUser").val();
+                //if (Adduservalue.toLowerCase() == "true")
+                //{
+                //    edituserlist();
+                //}
+                //var SaveProfileValue = $("#IsAfterSaveProfile").val();
+                //if (SaveProfileValue.toLowerCase() == "true") {
+                //    editprofile();
+                //}
+                });
+		})(jQuery);
+
+
+    /**/
+
+    function HideAllErrorMessage() {
+        $("#PassError").hide();
+        $("#FirstNameError").hide();
+        $("#LastNameError").hide();
+        $("#InvalidCityError").hide();
+        $("#InvalidStateError").hide();
+        $("#NotValidPassError").hide();
+        $("#InvalidDateError").hide();
+        $("#InvalidContactError").hide();
+        $("#InvalidCountryError").hide();
+        $("#AddFirstNameError").hide();
+        $("#AddLastNameError").hide();
+       $("#AddInvalidContactError").hide();
+       $("#AddTitleError").hide();
+        $("#AddEmailError").hide();
+        $("#AddPassError").hide();
+       $("#AddInvalidCountryError").hide();
+    }
+    $(document).ready(function () {
+        HideAllErrorMessage();
+        //datepicker
+        $('.datepick').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            endDate: "today"
+        });
+        //GetProfileInfo();
+        //datepicker
+
+    });
+
+    jQuery(function ($) {
+        $(document).ajaxSend(function () {
+            $("#overlay").fadeIn(300);
+        });
+    });
+    jQuery(function ($) {
+        $(document).ajaxComplete(function () {
+            $("#overlay").fadeOut(300);
+        });
+    });
+    /*change password*/
+    function ChangePassword() {
+        HideAllErrorMessage();
+
+        var oldPass = $("#OldPass").val();
+        var newPass = $("#NewPass").val();
+        var ReEnteredPass = $("#ReEnteredPass").val();
+        if ((oldPass.length > 0) && (newPass.length > 0) && (ReEnteredPass.length>0)) {
+            {
+                var data = { "OldPassword": oldPass, "NewPassword": newPass, "ConfirmPassword": ReEnteredPass };
+                if (ReEnteredPass === newPass) {
+                    $("#PassError").hide();
+
+                    $.ajax({
+                        method: "POST",
+                        url: '@Url.Action("ChangePassword", "Account")',
+                        traditional: true,
+                        async: true,
+                        contentType: "application/json; charset=utf-8",
+                        data: JSON.stringify({ "model": data }),
+                        dataType: 'json',
+                        success: function (resp) {
+                            if (resp.Success == 'True') {
+                                swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "", resp.Message, "success");
+                                ClearFieldsofChangePass();
+                            }
+                            else {
+                                swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                            }
+                        },
+                        error: function (jqXHR, exception) {
+                            if (jqXHR.status === 0) {
+                                alert('Not connect.\n Verify Network.');
+                            } else if (jqXHR.status == 404) {
+                                alert('Requested page found. [404]');
+                            } else if (jqXHR.status == 500) {
+                                alert('Internal Server Error [500]');
+                            } else if (exception === 'parsererror') {
+                                window.location.href = "@Url.Action("Login", "Account")";
+                            } else if (exception === 'timeout') {
+                                alert('Time out error.');
+                            } else if (exception === 'abort') {
+                                alert('Ajax request aborted.');
+                            } else {
+                                alert('Uncaught Error.\n' + jqXHR.responseText);
+                            }
+                        },
+                        complete: function () {
+                        },
+                    });
+                }
+                else  {
+                    $("#PassError").show();
+                }
+
+            }
+        } else {
+                swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgPasswordFieldsRequired' + "", "error");
+        }
+
+    }
+    function ClearFieldsofChangePass() {
+        HideAllErrorMessage();
+        $("#OldPass").val("");
+        $("#NewPass").val("");
+        $("#ReEnteredPass").val("");
+
+    }
+    function ClearAllFields() {
+        HideAllErrorMessage();
+        $("#FirstName").val("");
+        $("#CompanyName").val("");
+        $("#Title").val("");
+        $("#LastName").val("");
+        $("#ContactNo").val("");
+        $("#City").val("");
+        $("#State").val("");
+        $("#Country").val("0");
+    }
+    function ClearAddUserFields() {
+        HideAllErrorMessage();
+        $("#FirstNameUser").val("");
+        $("#LastNameUser").val("");
+       $("#ContactNoUser").val("");
+       $("#CountryUser").val("0");
+        $("#EmailUser").val("");
+        $("#TitleUser").val("");
+        $("#PasswordUser").val("");
+        $("#sRole").val("0");
+        $("#townership").val("0");
+    }
+    function SaveProfileData() {
+        HideAllErrorMessage();
+        var FirstName = $("#FirstName").val().trim();
+        var LastName = $("#LastName").val().trim();
+        var ContactNo = $("#ContactNo").val();
+        var City = $("#City").val().trim();
+        var State = $("#State").val().trim();
+        var CompanyName = $("#CompanyName").val().trim();
+        var Title = $("#Title").val().trim();
+        var Country = $("#Country option:selected").text(); /*$("#Country").text();*/
+        var isValid = ValidateAllFields();
+        var TimeZone = $("#TimeZoneId option:selected").val();
+
+        if (isValid) {
+            HideAllErrorMessage();
+            $(".loader").show();
+            var model = { "FirstName": FirstName, "LastName": LastName, "ContactNo": ContactNo, "City": City, "State": State, "Country": Country, "CompanyName": CompanyName, "Title": Title, "TimeZoneId": TimeZone };
+            $.ajax({
+                method: "POST",
+                url: '@Url.Action("SaveProfileData", "UserProfileUser")',
+                traditional: true,
+                async: true,
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ "model": model }),
+                dataType: 'json',
+                success: function (resp) {
+                    if (resp.Success == 'True') {
+                        @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProfileUpdatedSuccessfully' + "", "success");*@
+                        //location.reload();
+                                    swal({
+                           title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                           text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProfileUpdatedSuccessfully' + "",
+                           type: "success"
+                       }, function () {
+                                  location.reload();
+                                  GetProfileInfo(model);
+                       });
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+
+                    }
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                               window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+            });
+        }
+    }
+
+    $(function () {
+    $('#profile_image').change(function (e) {
+        var formData = new FormData();
+        var img = URL.createObjectURL(e.target.files[0]);
+        var file = document.getElementById("profile_image").files[0];
+        formData.append("Image", file);
+
+        if (file.name.endsWith(".jpeg") || file.name.endsWith(".JPEG") || file.name.endsWith(".jpg") || file.name.endsWith(".JPG") || file.name.endsWith(".png") || file.name.endsWith(".PNG")) {
+            $(".loader").show();
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("UploadProfilePic", "UserProfileUser")',
+                contentType: false,
+                processData: false,
+                data: formData,
+                dataType: 'json',
+                success: function (resp) {
+                    swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "","" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgImageUploadSuccess' + "", "success");
+                   $('.user-img').attr('src', img);
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                         window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                }
+            });
+        }
+        else {
+            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectImageFile' + "", "error");
+
+        }
+
+    });
+    });
+
+    function AddUser() {
+        HideAllErrorMessage();
+        var FirstName = $("#FirstNameUser").val().trim();
+        var LastName = $("#LastNameUser").val().trim();
+        var ContactNo = $("#ContactNoUser").val();
+        var Country = $("#Country option:selected").text();
+        var Email = $("#EmailUser").val().trim();
+        var Title = $("#TitleUser").val().trim();
+        var Password = $("#PasswordUser").val();
+        var isValid=ValidateAddUserFields();
+
+        if (isValid) {
+            HideAllErrorMessage();
+            var model = { "FirstName": FirstName, "LastName": LastName,  "ContactNumber": ContactNo,"Email":Email,"Password":Password,"Title":Title, "Country": Country };
+            $.ajax({
+                method: "POST",
+                url: '@Url.Action("AddUser", "UserProfileUser")',
+                traditional: true,
+                async: true,
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ "model": model }),
+                dataType: 'json',
+                success: function (resp) {
+                    if (resp.Success == 'True') {
+                        @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "", resp.Message, "success");
+                        window.location.reload();*@
+                                   swal({
+                                       title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "",
+                                       text: resp.Message,
+                                       type: "success"
+                       }, function () {
+                                           window.location.reload();
+                       });
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                    }
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                         window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                },
+                complete: function () {
+                },
+            });
+        }
+    }
+
+
+    function GetProfileInfo(model) {
+
+        var FullName = model.FirstName + " " + model.LastName;
+        var FullAddress = model.Address + " " + model.City + " " + model.State + " " + model.Country;
+        var htmlContactNo = " <i class=" + 'fa ' + " id=IconContact></i>" + model.ContactNo;
+        var htmlAddress = " <i class=" + 'fa ' + " id=IconAddress></i>" + FullAddress;
+
+        $("#FullName").text(FullName);
+        $("#PhoneVal").html(htmlContactNo);
+        $("#IconContact").addClass("fa-phone");
+        $("#FullAddress").html(htmlAddress);
+        $("#IconAddress").addClass("fa-map-marker");
+    }
+    function ValidateAllFields() {
+        var FirstName = $("#FirstName").val().trim();
+        var LastName = $("#LastName").val().trim();
+        var Country = $("#Country option:selected").text();
+        var ContactNo = $("#ContactNo").val();
+        var City = $("#City").val().trim();;
+        var State = $("#State").val().trim();;
+        var IsValidFirst = IsValidFirstName(FirstName);
+        var SizeOfFirstName = FirstName.length;
+        /*var IsValidLast = IsValidFirstName(LastName);*/
+        var IsValidCity = IsValidCityData(City);
+        var IsValidState = IsValidstate(State);
+        var SizeOfLastName = LastName.length;
+        if (SizeOfLastName > 0) {
+            var IsValidLast = IsValidLastName(LastName);
+        }
+        else {
+            LastName = "";
+            var IsValidLast = true;
+        }
+        var IsValidContact = true;
+        if (ContactNo.length > 0) {
+            IsValidContact = IsValidContactNo(ContactNo);
+        }
+        if ((!IsValidFirst || SizeOfFirstName == 0) ||  (!IsValidLast ) || !IsValidCity || !IsValidState  || !IsValidContact || Country == 'Not Define' ) {
+            if (SizeOfFirstName < 3) {
+                var html = "<i class='fas fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgFirstNameLessThan2 ";
+                $("#FirstNameError").html(html);
+                $("#FirstNameError").show();
+            }
+            else if (SizeOfFirstName > 50) {
+                var html = "<i class='fas fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgFirstNameLessThan50";
+                $("#FirstNameError").html(html);
+                $("#FirstNameError").show();
+            }
+            else if (SizeOfFirstName == 0) {
+                var html = "<i class='fas fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterFirstName";
+                $("#FirstNameError").html(html);
+                $("#FirstNameError").show();
+            }
+            else if (!IsValidFirst) {
+                var html = "<i class='fas fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgInvalidFirstname";
+                $("#FirstNameError").html(html);
+                $("#FirstNameError").show();
+            }
+            //if (SizeOfLastName < 3) {
+            //    var html = "<i class='fa fa-exclamation-triangle'></i>  LastName must be greater than 2 characters!";
+            //    $("#LastNameError").html(html);
+            //    $("#LastNameError").show();
+            //}
+            //else
+                if (SizeOfLastName > 50) {
+                var html = "<i class='fas fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgLastNameLessthan50";
+                $("#LastNameError").html(html);
+                $("#LastNameError").show();
+            }
+            //else if (SizeOfLastName == 0) {
+            //    var html = "<i class='fa fa-exclamation-triangle'></i> Please enter LastName";
+            //    $("#LastNameError").html(html);
+            //    $("#LastNameError").show();
+            //}
+            else if (!IsValidLast) {
+                var html = "<i class='fas fa-exclamation-triangle'></i>@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgLastNameInvalid";
+                $("#LastNameError").html(html);
+                $("#LastNameError").show();
+            }
+            if (City.length > 0) {
+                if (City.length < 3) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgCityLessThan2";
+                    $("#InvalidCityError").html(html);
+                    $("#InvalidCityError").show();
+                }
+                else if (City.length > 50) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgCityLessThan50char";
+                    $("#InvalidCityError").html(html);
+                    $("#InvalidCityError").show();
+                }
+                else if (!IsValidCity) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgInvalidCity";
+                    $("#InvalidCityError").html(html);
+                    $("#InvalidCityError").show();
+                }
+            }
+            if (State.length > 0) {
+                if (State.length < 3) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgStateLessThan2char";
+                    $("#InvalidStateError").html(html);
+                    $("#InvalidStateError").show();
+                }
+                else if (State.length > 50) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgStateLessThan50";
+                    $("#InvalidStateError").html(html);
+                    $("#InvalidStateError").show();
+                }
+                else if (!IsValidState) {
+                    var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgStateInvalid";
+                    $("#InvalidStateError").html(html);
+                    $("#InvalidStateError").show();
+                }
+            }
+
+            if (!IsValidContact) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgPhoneInvalid";
+                $("#InvalidContactError").html(html);
+                $("#InvalidContactError").show();
+            }
+
+            if (Country == "Not Define") {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectOneOfTheseOptions";
+                $("#InvalidCountryError").html(html);
+                $("#InvalidCountryError").show();
+            }
+
+            return false;
+        }
+
+        else {
+            return true;
+        }
+    }
+    function ValidateAddUserFields() {
+        var FirstName = $("#FirstNameUser").val().trim();
+        var LastName = $("#LastNameUser").val().trim();
+        var ContactNo = $("#ContactNoUser").val();
+        var Country = $("#Country option:selected").text();
+        var Email = $("#EmailUser").val().trim();
+        var Title = $("#TitleUser").val().trim();
+        var Password = $("#PasswordUser").val();
+        var PassworLength = Password.length;
+        var IsValidFirst = IsValidFirstName(FirstName);
+        //var IsValidTitle = IsValidFirstName(Title);
+        var SizeOfFirstName = FirstName.length;
+        var SizeOfEmail = Email.length;
+        var SizeOfTitle = Title.length;
+        var IsValidLast = IsValidFirstName(LastName);
+        var SizeOfLastName = LastName.length;
+        var IsValidContact = true;
+        var ContactSize = ContactNo.length;
+        if (ContactNo.length > 0) {
+            IsValidContact = IsValidContactNo(ContactNo);
+        }
+        if ((!IsValidFirst || SizeOfFirstName == 0) || (!IsValidLast || SizeOfLastName == 0) || !IsValidContact || Country == 'Not Define' ||  SizeOfEmail == 0 || SizeOfTitle == 0 || PassworLength == 0 || ContactSize == 0) {
+            if (SizeOfFirstName < 3 & SizeOfFirstName>=1) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgFirstNameLessThan2  ";
+                $("#AddFirstNameError").html(html);
+                $("#AddFirstNameError").show();
+            }
+            else if (SizeOfFirstName > 50) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgFirstNameLessThan50";
+                $("#AddFirstNameError").html(html);
+                $("#AddFirstNameError").show();
+            }
+            else if (SizeOfFirstName == 0) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterFirstName";
+                $("#AddFirstNameError").html(html);
+                $("#AddFirstNameError").show();
+            }
+            else if (!IsValidFirst) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgInvalidFirstname";
+                $("#AddFirstNameError").html(html);
+                $("#AddFirstNameError").show();
+            }
+            if (SizeOfLastName < 3 & SizeOfLastName >=1) {
+                var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgLastNameGreaterThan2";
+                $("#AddLastNameError").html(html);
+                $("#AddLastNameError").show();
+            }
+            else if (SizeOfLastName > 50) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgLastNameLessthan50";
+                $("#AddLastNameError").html(html);
+                $("#AddLastNameError").show();
+            }
+            else if (SizeOfLastName == 0) {
+                var html = "<i class='fa fa-exclamation-triangle'></i>@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterLastName";
+                $("#AddLastNameError").html(html);
+                $("#AddLastNameError").show();
+            }
+            else if (!IsValidLast) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgLastNameInvalid";
+                $("#AddLastNameError").html(html);
+                $("#AddLastNameError").show();
+            }
+            @*if (SizeOfTitle < 3 & SizeOfTitle>=1) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgTitleGreaterThan2";
+                $("#AddTitleError").html(html);
+                $("#AddTitleError").show();
+            }*@
+            else if (SizeOfTitle > 50) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgTitleLessThan50";
+                $("#AddTitleError").html(html);
+                $("#AddTitleError").show();
+            }
+            else if (SizeOfTitle == 0) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgPleaseEnterTitle";
+                $("#AddTitleError").html(html);
+                $("#AddTitleError").show();
+            }
+
+            if (PassworLength == 0) {
+                var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterPassword";
+                $("#AddPassError").html(html);
+                $("#AddPassError").show();
+            }
+            if (SizeOfEmail == 0) {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterEmail";
+                $("#AddEmailError").html(html);
+                $("#AddEmailError").show();
+            }
+            if (ContactSize == 0) {
+                var html = "<i class='fa fa-exclamation-triangle'></i>@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterContactNumber ";
+                $("#AddInvalidContactError").html(html);
+                $("#AddInvalidContactError").show();
+            }else if (!IsValidContact) {
+                var html = "<i class='fa fa-exclamation-triangle'></i>  @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgPhoneInvalid";
+                $("#AddInvalidContactError").html(html);
+                $("#AddInvalidContactError").show();
+            }
+
+            if (Country == "Not Define") {
+                var html = "<i class='fa fa-exclamation-triangle'></i> @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectOneOfTheseOptions";
+                $("#AddInvalidCountryError").html(html);
+                $("#AddInvalidCountryError").show();
+            }
+
+            return false;
+        }
+
+        else {
+            return true;
+        }
+    }
+    function IsValidFirstName(Name) {
+        var re = new RegExp("^[a-zA-Z]{3,50}$");
+        if (re.test(Name)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+     function IsValidstate(Name) {
+        var re = new RegExp("^[a-z A-Z]{0,50}$");
+        if (re.test(Name)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    function IsValidContactNo(ContactNo) {
+        var re = new RegExp("^[+]{0,1}[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\.\/0-9]*$");
+        if (re.test(ContactNo)) {
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+    @*function IsValidEmail(email){
+      const regex = /^((?!\.)[\w-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/;
+      return regex.test(email);
+    }*@
+    function IsValidCityData(data) {
+        var res = IsValidFirstName(data);
+        if (!res) {
+            if (data.length == 0) {
+                return true;
+            }
+        }
+        else {
+            return res;
+        }
+    }
+
+     function IsValidLastName(Name) {
+        var re = new RegExp("^[a-zA-Z]{3,50}$");
+        if (re.test(Name)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+
+
+/*delete table row*/
+    //$('.deltablerow').click(function (e) {
+    //    $(this).closest('tr').remove();
+
+    //});
+    function DeleteUser(Email) {
+        swal({
+            title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgAreYouSure' + "",
+            text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDeleteRequest' + " " + Email + "",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-primary",
+            confirmButtonText: "OK",
+            closeOnConfirm: false
+        },
+            function () {
+                $.ajax({
+                    method: "POST",
+                    url: '@Url.Action("DeleteUser", "UserProfileUser")',
+                    traditional: true,
+                    async: true,
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify({ "Email": Email }),
+                    dataType: 'json',
+                    success: function (resp) {
+                        if (resp.Success == 'True') {
+                        @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "", resp.Message, "success");
+                        window.location.reload();*@
+                            swal({
+                                title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "",
+                                text: resp.Message,
+                                type: "success"
+                            }, function () {
+                                window.location.reload();
+                            });
+                        }
+                        else {
+                            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                        }
+
+                    },
+                    error: function (jqXHR, exception) {
+                        if (jqXHR.status === 0) {
+                            alert('Not connect.\n Verify Network.');
+                        } else if (jqXHR.status == 404) {
+                            alert('Requested page found. [404]');
+                        } else if (jqXHR.status == 500) {
+                            alert('Internal Server Error [500]');
+                        } else if (exception === 'parsererror') {
+                            window.location.href = "@Url.Action("Login", "Account")";
+                        } else if (exception === 'timeout') {
+                            alert('Time out error.');
+                        } else if (exception === 'abort') {
+                            alert('Ajax request aborted.');
+                        } else {
+                            alert('Uncaught Error.\n' + jqXHR.responseText);
+                        }
+                    },
+                    complete: function () {
+                        $(".loader").hide('slow');
+                    },
+                });
+            }
+        )};
+
+
+
+    /*delete table row*/
+
+    /*Transfer ownership */
+    function transferReset() {
+        $("#transfer-password").val("");
+        $("#transfer-suser  option:selected").val("");
+    }
+    /*Transfer ownership */
+
+
+    function revokeAdmin(Email) {
+        swal({
+            title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgAreYouSure' + "",
+            text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgRevokeAdminRights' + "",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-primary",
+            confirmButtonText: "OK",
+            closeOnConfirm: false
+        },
+            function () {
+                  $.ajax({
+                method: "POST",
+                url: '@Url.Action("RevokeOwnership", "UserProfileUser")',
+                data: { 'Email': Email},
+                dataType: 'text',
+             success: function (resp) {
+                 var json = jQuery.parseJSON(resp);
+                 if (json.Success == 'True') {
+                     @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "", json.Message, "success");
+                     window.location.reload();*@
+                             swal({
+                                title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "",
+                                 text: json.Message,
+                                type: "success"
+                            }, function () {
+                                window.location.reload();
+                            });
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", json.Message, "error");
+                    }
+
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                        window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+            });
+               // swal("Removed!", "Remove Admin", "success");
+            });
+    }
+
+
+
+
+
+
+
+    function resetpwdclear() {
+        $('#resetpwd').val("");
+        $('#resetcpwd').val("");
+    }
+
+    function ResetPass(Email) {
+        $("#EmailResetPass").val(Email);
+    }
+
+    function ResetPassword() {
+        var email = $("#EmailResetPass").val();
+        var newPassword = $("#resetpwd").val();
+        var confirmPassword = $("#resetcpwd").val();
+        var model = { "Email": email, "Password": newPassword, "ConfirmPassword": confirmPassword };
+        $(".loader").show();
+
+        $.ajax({
+                method: "POST",
+                url: '@Url.Action("ResetPassword", "UserProfileUser")',
+                traditional: true,
+                async: true,
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ "model": model }),
+                dataType: 'json',
+                success: function (resp) {
+                    if (resp.Success == 'True') {
+                        @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "", resp.Message, "success");
+                        window.location.reload();*@
+                             swal({
+                                title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "",
+                                 text: resp.Message,
+                                type: "success"
+                             }, function () {
+                                     $("#reset-password").modal("hide");
+
+                                window.location.reload();
+                            });
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                    }
+
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                         window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+            });
+    }
+</script>
+<script>
+    function BindDetails(Email,FirstName,LastName) {
+        $("#A_EmailId").val(Email);
+        $("#A_FullNameId").val(FirstName + ' ' + LastName);
+    }
+    function BindOwnershipDetails(Email, FirstName, LastName,RoleName) {
+        $("#trans_EmailId").val(Email);
+        $("#trans_FullNameId").val(FirstName + ' ' + LastName);
+        $("#trans_rId").val(RoleName);
+
+    }
+
+    $("#MakeAdminID").click(function () {
+
+        var Email = $("#A_EmailId").val();
+        var VerifyEmail = $("#Email").val();
+        var Password = $("#madmin-password").val();
+        $(".loader").show();
+         $.ajax({
+                method: "POST",
+                url: '@Url.Action("MakeAdmin", "UserProfileUser")',
+             data: { 'Email': Email, "VerifyEmail": VerifyEmail, 'Password': Password },
+                dataType: 'text',
+             success: function (resp) {
+                 var json = jQuery.parseJSON(resp);
+                 if (json.Success == 'True') {
+                     @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "", json.Message, "success");
+                     window.location.reload();*@
+                          swal({
+                                title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "",
+                                 text: json.Message,
+                                type: "success"
+                          }, function () {
+                                  $("#makeAdmin").modal("hide");
+                                window.location.reload();
+                            });
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", json.Message, "error");
+                    }
+
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                         window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+            });
+
+    });
+    $("#TransOwnershipId").click(function () {
+
+        var Email = $("#trans_EmailId").val();
+        var VerifyEmail = $("#Email").val();
+        var Password = $("#transfer-password").val();
+        var RoleName = $("#trans_rId").val();
+
+
+         $.ajax({
+                method: "POST",
+             url: '@Url.Action("TransferOwnership", "UserProfileUser")',
+             data: { 'Email': Email, "VerifyEmail": VerifyEmail, 'Password': Password, 'RoleName': RoleName },
+                dataType: 'text',
+             success: function (resp) {
+                 var json = jQuery.parseJSON(resp);
+                 if (json.Success == 'True') {
+                     @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "", json.Message, "success");
+                     window.location.reload();*@
+                          swal({
+                                title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDone' + "",
+                                 text: json.Message,
+                                type: "success"
+                          }, function () {
+                                  $("#transOwnership").modal("hide");
+                                window.location.reload();
+                            });
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", json.Message, "error");
+                    }
+
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                         window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+            });
+
+    });
+     function UpdateTheme(ThemeId,ThemeClass) {
+        $.ajax({
+                method: "POST",
+                url: '@Url.Action("UpdateTheme", "UserProfileUser")',
+                traditional: true,
+                async: true,
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ "ThemeId": ThemeId,"ThemeClass":ThemeClass }),
+                dataType: 'json',
+            success: function (resp) {
+                if (resp == 'true') {
+                        $("#themeCSS").attr("href", "/Content/css/"+ThemeClass);
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "", resp.Message, "success");
+
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Message, "error");
+                    }
+
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                         window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                },
+            });
+    }
+
+    function ResetButtonClose() {
+        $("#resetpwd").val(""); $("#resetcpwd").val("");
+    }
+    function CloseTransferOwner() {
+        $("#transfer-password").val("");
+
+    }
+    function CloseMakeAdmin() {
+        $("#madmin-password").val("");
+
+    }
+
+</script>

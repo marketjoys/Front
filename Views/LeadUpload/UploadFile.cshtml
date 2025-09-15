@@ -1,0 +1,688 @@
+﻿@model InfoJoy.WebUI.Models.UploadFileModel
+@using System.Data;
+
+<!-- Loader -->
+@*<div class="loader"></div>*@
+<div class="row">
+    <div class="col-md-12">
+        @using (Html.BeginForm("UploadFile", "LeadUpload", null, FormMethod.Post, new { enctype = "multipart/form-data", @name = "form1" }))
+        {
+            <!--show all messages-->
+            <div class="alert alert-danger alert-dismissable" id="FileTypeerror" hidden>
+                <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                Please upload .csv file only
+            </div>
+            <div class="alert alert-danger alert-dismissable" id="Fileerror" hidden>
+                <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                Please select .csv file
+            </div>
+            <!--File Upload here-->
+            <div class="ibox ibox-custom float-e-margins">
+                <!--<div class="ibox-title">
+                    <h5>File Upload (Only .Csv file allowed)</h5>
+                    <div class="btn-group pull-right" role="group">
+                        <button type="button" class="btn btn-default btn-outline btn-sm dropdown-toggle" data-toggle="dropdown">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="@Url.Action("Downloadsample", "LeadUpload", new { iscompany = false })">
+                                    <i class="fa fa-address-book-o"></i>&nbsp;&nbsp;
+                                    Download Sample
+                                </a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("Downloadsample", "LeadUpload", new { iscompany = true })">
+                                    <i class="fa fa-building-o"></i>&nbsp;&nbsp;
+                                    Download Sample
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>-->
+
+                <div class="ibox-title no-top-border no-padding" id="update-tab">
+                    <!--start tab heading-->
+                    <ul class="nav nav-tabs">
+                        <li class="active">
+                            <a data-toggle="tab" href="#tab1-upload" id="uploadtoggle" onclick="Updateorupload(false);">
+                                File Upload
+                            </a>
+                        </li>
+                        <li>
+                            <a data-toggle="tab" href="#tab2-update" id="updatetoggle" onclick="Updateorupload(true);">
+                                File Update
+                            </a>
+                        </li>
+                    </ul>
+                    <!--end tab heading-->
+
+                    <div id="download-sfile" class="pull-right">
+                        <button type="button" class="btn btn-outline-primary btn-h-auto btn-sm dropdown-toggle" data-toggle="dropdown">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="@Url.Action("Downloadsample", "LeadUpload", new { iscompany = false })">
+                                    <i class="fa fa-address-book"></i>&nbsp;&nbsp;
+                                    Download Sample
+                                </a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("Downloadsample", "LeadUpload", new { iscompany = true })">
+                                    <i class="fa fa-building"></i>&nbsp;&nbsp;
+                                    Download Sample
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+
+                <div class="ibox-content">
+
+                    <!--start tab view here-->
+                    <div class="tab-content">
+                        <div id="tab1-upload" class="tab-pane fade in active">
+                            <div class="form-group">
+                                <label class="radio-inline">
+                                    <input type="radio" name="radiobtn" id="Lead" value="LeadUpload" onclick="LeadUpload();" checked /> Contacts
+                                </label>
+                                <label class="radio-inline">
+                                    <input type="radio" name="radiobtn" id="Company" value="CompanyUpload" onclick="AccountUpload();" /> Accounts
+                                </label>
+                            </div>
+                        </div>
+                        <div id="tab2-update" class="tab-pane fade">
+                            <div class="form-group">
+                                <label class="radio-inline">
+                                    <input type="radio" name="radiobtn" id="updateleadrdo" value="LeadUpdate" onclick="UpdateLead();" /> Contacts
+                                </label>
+                                <label class="radio-inline">
+                                    <input type="radio" name="radiobtn" id="updateaccount" value="AccountUpdate" onclick="AccountUpdate();" /> Accounts
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <!--start tab view here-->
+
+                    <div class="form-group">
+                        <label>Select File</label>
+                        <input type="file" class="form-control" id="files" name="files" placeholder="Upload File" accept=".csv">
+                    </div>
+
+
+                    <div>
+                        <button type="submit" name="UploadType" value="LeadUpload" class="btn btn-primary btn-rounded" id="btnUpload" @*onclick="CheckfileType()"*@>
+                            <i class="fa fa-cloud-upload"></i> Map Data
+                        </button>
+                        <button type="button" class="btn btn-primary btn-rounded" id="btnImport" onclick="importfun();" tabindex="" disabled>
+                            <i class="fa fa-database"></i> Import
+                        </button>
+                        <button type="button" class="btn btn-primary btn-rounded" id="btndelete" disabled>
+                            <i class="fa fa-trash"></i> Reset
+                        </button>
+                    </div>
+
+                    @*<div class="ab"></div>*@
+                </div>
+            </div>
+            <!--End File Upload here-->
+
+            <!--start Upload file status-->
+            <div class="ibox ibox-custom">
+                <div class="ibox-title">
+                    <h3>Uploading File Status</h3>
+                    <a class="btn btn-outline-primary btn-h-auto btn-sm pull-right" href="@Url.Action("GetFileUploadHistory", "FileUploadHistory")" data-toggle="tooltip" data-placement="top" title="View File">
+                        <i class="fa fa-eye"></i>
+                    </a>
+                </div>
+                @if (Model != null)
+        {
+            if (Model.Status.Count != 0)
+            {
+                    <div class="ibox-content">
+                        <div class="fixedViewAll" data-mcs-theme="minimal-dark">
+
+                            <table class="table table-bordered bottom-mar-0" id="AllStatus_Table">
+                                <thead>
+                                    <tr>
+                                        <td>File Name</td>
+                                        <td>Uploading Status</td>
+                                        <td>Size </td>
+                                        <td>Record Count</td>
+                                        <td>Data Type</td>
+                                        <td>Operation Type</td>
+
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    @*<tr>
+                                        <td id="FileName"> </td>
+                                        <td>
+                                            <div class="progress progress-striped active">
+                                                <div id="Progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" role="progressbar" class="progress-bar">
+                                                    <span id="Span_Percentage"> </span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td id="Size"> </td>
+                                        <td id="RecordCount"> </td>
+                                        <td id="UploadTypefield">
+
+                                            <div id="Leadtype" hidden>
+                                                <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Contacts">
+                                                    <i class="fa fa-address-book"></i>
+                                                </label>
+                                            </div>
+                                            <div id="Companytype" hidden>
+                                                <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Accounts">
+                                                    <i class="fa fa-building"></i>
+                                                </label>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div id="Fileupload" hidden>
+                                                <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Upload">
+                                                    <i class="fa fa-cloud-upload"></i>
+                                                </label>
+                                            </div>
+                                            <div id="fileupdate" hidden>
+                                                <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Update">
+                                                    <i class="fa fa-edit"></i>
+                                                </label>
+                                            </div>
+                                        </td>
+                                    </tr>*@
+                                    @*@if (@ViewBag.FileName != null)
+                                    {
+                                        <tr>
+                                            <td>@ViewBag.FileName</td>
+                                            <td></td>
+                                            <td>@ViewBag.Size</td>
+                                            <td>@ViewBag.RecordCount </td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    }*@
+                                </tbody>
+
+                                @foreach (var item in Model.Status)
+        {
+                                    <tbody>
+                                        <tr>
+                                            <td>@item.FileName </td>
+                                            <td>
+                                                <div class="progress progress-striped active">
+                                                    <div id="AllProgressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" role="progressbar" class="progress-bar progress-bar-warning" style="width:@item.Percentage%">
+                                                        <span id="AllSpan_Percentage">@item.Percentage%</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td> @item.Size MB</td>
+                                            <td id="RecordCount">@item.RecordCount </td>
+                                            <td>
+                                                @if (item.UploadType == "LeadUpdate" || item.UploadType == "LeadUpload")
+        {
+                                                    <div>
+                                                        <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Contacts">
+                                                            <i class="fa fa-address-book"></i>
+                                                        </label>
+                                                    </div>
+        }
+        else
+        {
+                                                    <div>
+                                                        <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Accounts">
+                                                            <i class="fa fa-building"></i>
+                                                        </label>
+                                                    </div>
+        }
+                                               
+                                            </td>
+
+                                            <td>
+                                                @if (item.UploadType == "CompanyUpdate" || item.UploadType == "LeadUpdate")
+        {
+                                                    <div id="fileupdate">
+                                                        <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Update">
+                                                            <i class="fa fa-edit"></i>
+                                                        </label>
+                                                    </div>
+        }
+        else
+        {
+                                                    <div>
+                                                        <label class="badge badge-primary badge-circle" data-toggle="tooltip" data-placement="top" title="Upload">
+                                                            <i class="fa fa-cloud-upload"></i>
+                                                        </label>
+                                                    </div>
+        }
+
+
+                                            </td>
+
+                                        </tr>
+                                        @*@if (@ViewBag.FileName != null)
+                                        {
+                                            <tr>
+                                                <td>@ViewBag.FileName</td>
+                                                <td></td>
+                                                <td>@ViewBag.Size</td>
+                                                <td>@ViewBag.RecordCount </td>
+                                                <td></td>
+                                                <td></td>
+
+                                            </tr>
+                                        }*@
+                                    </tbody>
+        }
+                            </table>
+                        </div>
+                    </div>
+            }
+        }
+            </div>
+            <!--end Upload file status-->
+            foreach (var item in ViewContext.ViewData.ModelState)
+            {
+                if (item.Value.Errors.Any())
+                {
+                    @Html.Raw(HttpUtility.HtmlDecode((Html.ValidationSummary(false, "", new { @class = "exception alert alert-danger" })).ToHtmlString()))
+                }
+            }
+            if (Model != null) { 
+            if (Model.Headerslist.Count != 0)
+            {
+                @*<div class="alert alert-success alert-dismissable">
+                        <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                        File Uploaded Successfully
+                    </div>*@
+
+                <div id="map-twocolumn" class="alert alert-danger " style="display:none">
+                    Mapping for two columns cannot be same
+                </div>
+
+                <div class="ibox ibox-custom">
+                    <div class="ibox-title">
+                        <h5>File Upload (Mapping Columns)</h5>
+                    </div>
+
+                    <div class="ibox-content no-padding">
+                        <div class="table-responsive">
+
+                            <table id="uplodfile" class="table table-striped table-bordered">
+                                <thead>
+                                    <tr>
+                                        @{
+            int a = 0;
+            int i = 0;
+            int b = 0;
+                                        }
+                                        @foreach (DataColumn col in Model.dt.Columns)
+        {
+                                            <th>
+                                                <div class="form-group">
+                                                    <label>@col.ColumnName</label>
+
+                                                    @*<input type="hidden" id="colname@(a++.ToString())" value="@col.ColumnName" />*@
+
+                                                    <select id="colname@(a++.ToString())" class="form-control">
+                                                        @foreach (var item in Model.Headerslist)
+        {
+            col.ColumnName = col.ColumnName.ToLower();
+            var itemdata = item.Value.ToLower();
+            if (col.ColumnName.Contains(" "))
+            {
+                col.ColumnName = col.ColumnName.Replace(" ", "");
+            }
+            if (col.ColumnName.Contains("_"))
+            {
+                col.ColumnName = col.ColumnName.Replace("_", "");
+            }
+            if (col.ColumnName.Contains("-"))
+            {
+                col.ColumnName = col.ColumnName.Replace("-", "");
+            }
+            if (itemdata.Equals(col.ColumnName))
+            {
+                                                                <option selected="@(item.Value)">@(item.Value)</option>
+            }
+            else if (itemdata.Contains(col.ColumnName))
+            {
+                                                                <option selected="@(item.Value)">@(item.Value)</option>
+            }
+
+
+        }
+                                                        @foreach (var item in Model.Headerslist)
+        {
+                                                            <option value="@(item.Key)">@(item.Value)</option>
+        }
+                                                    </select>
+                                                </div>
+
+                                                <div class="chekbox">
+                                                    <label>
+                                                        Ignore &nbsp;
+                                                        <input type="checkbox" id="cb@(b++.ToString())" />
+                                                    </label>
+                                                </div>
+
+
+                                            </th>
+            i++;
+        }
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (DataRow row in Model.dt.Rows)
+        {
+                                        <tr>
+                                            @foreach (DataColumn col in Model.dt.Columns)
+        {
+                                                <td>@row[col.ColumnName]</td>
+        }
+                                        </tr>
+
+        }
+                                </tbody>
+
+                            </table>
+                            <input type="hidden" id="count" value="@(i)" />
+                            <input type="hidden" id="FileSize" value="@(Model.Size)" />
+                            <input type="hidden" id="UploadType" value="@(Model.UploadType)" />
+                        </div>
+                    </div>
+                </div>
+                        }
+                }
+            }
+    </div>
+</div>
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+<script>
+    $(document).ready(function () {
+
+        GetFileStatus();
+        setInterval(GetFileStatus, 120000);
+
+    });
+                       function GetFileStatus()
+     {
+         $.ajax({
+            type: 'POST',
+            url: "@Url.Action("GetFileStatus", "LeadUpload")",
+                success: function (resp) {
+                    if (resp) {
+
+                        $('#FileName').text(resp.FileName);
+                        if (resp.Size > 1000) {
+                            $('#Size').text(resp.Size / 1000 + ' Mb');
+                        }
+                        else
+                        {
+                             $('#Size').text(resp.Size + ' Kb');
+                        }
+                        $('#Span_Percentage').text(resp.Percentage + "%");
+
+                        $('#Progressbar').css("width", resp.Percentage + "%");
+                        $('#RecordCount').text(resp.RecordCount);
+                        if (resp.UploadType == "CompanyUpload"||resp.UploadType == "CompanyUpdate") {
+                            $('#Companytype').show();
+                        }
+                        else { $('#Leadtype').show(); }
+                        if (resp.UploadType == "CompanyUpdate" || resp.UploadType == "LeadUpdate") {
+                            $('#fileupdate').show();
+                        }
+                        else
+                        {
+                            $('#Fileupload').show();
+                        }
+                        var proS = resp.Percentage;
+                        if (proS != 100) {
+                            $('#Progressbar').addClass('progress-bar-warning');
+                        }
+                        else {
+                            $('#Progressbar').addClass('progress-bar-success');
+                        }
+                    }
+
+                },
+                failure: function (resp) {
+                   // alert("error !!");
+                    swal("Error!", "error !!", "error");
+
+                }
+
+            });
+    }
+
+
+    $('#btndelete').click(function () {
+        window.location.href = '/LeadUpload/UploadFile/';
+
+    });
+    $('#DeleteFile').click(function () {
+        window.location.href = '/LeadUpload/UploadFile/';
+
+    });
+
+
+    function Updateorupload(Isupdate) {
+        if (Isupdate == true)
+        {
+            $('#updateleadrdo').prop('checked', true);
+            UpdateLead();
+        }
+        else if  (Isupdate == false)
+        {
+            $('#Lead').prop('checked', true);
+            LeadUpload();
+        }
+
+
+    }
+        if ($("#count").val() > '1') {
+            $('#btnImport').removeAttr('disabled');
+            $('#btndelete').removeAttr('disabled');
+            $("#btnUpload").addClass("d-hide");
+
+            var filetype = $('#UploadType').val();
+           if (filetype == 'CompanyUpload')
+            {
+                $('#uploadtoggle')[0].click();
+                $('#Company').prop('checked' ,true);
+            }
+            else if(filetype == 'CompanyUpdate')
+            {
+                $('#updatetoggle')[0].click();
+                $('#updateaccount').prop('checked', true);
+            }
+            else if (filetype == 'LeadUpdate') {
+                $('#updateleadrdo').prop('checked', true);
+                $('#updatetoggle')[0].click();
+
+            }
+    }
+
+    function AccountUpload()
+    {
+        $('#Company').prop('checked',true);
+        $('#btnUpload').val('CompanyUpload');
+    }
+    function LeadUpload()
+    {
+        $('#btnUpload').val('LeadUpload');
+    }
+    function AccountUpdate()
+    {
+       // $('#Company').prop('checked', true);
+        $('#btnUpload').val('CompanyUpdate');
+    }
+    function UpdateLead()
+    {
+       // $('#Company').prop('checked', true);
+        $('#btnUpload').val('LeadUpdate');
+    }
+
+    function importfun() {
+        $('#map-twocolumn').hide()
+        var count_column = $("#count").val();
+        var SelectedRows = [];
+        var arr = []; var result = [];//var result12=[];
+        for (i = 0; i < count_column; i++) {
+            if (!($("#cb" + i).is(':checked'))) {
+                item =
+                    {
+                        "column_no": i,
+                        "header_name": $("#colname" + i).val()
+                    };
+                var headernew = $("#colname" + i).val();
+                arr.push(headernew);
+                SelectedRows.push(item);
+            }
+
+        }
+        for (i = 0; i < arr.length - 1; i++) {
+            var item1 = arr[i];
+            item1 = item1.trim();
+            for (j = (i + 1); j < arr.length; j++) {
+                var item2 = arr[j];
+                item2 = item2.trim();
+                if (item1 === item2) {
+                    result.push(arr[j]);
+                }
+
+            }
+        }
+        var FileSize = $("#FileSize").val();
+        var Uploadtype = $("#UploadType").val();
+        var data = JSON.stringify({ headers: SelectedRows, FileSize: FileSize, UploadType: Uploadtype});
+                if (result.length > 0) {
+                    $('#map-twocolumn').show()
+                }
+                else {
+                    var btnimport = document.getElementById("btnImport");
+                    btnimport.disabled = true;
+                    swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProcessing' + "", "success");
+
+                    //alert("Processing");
+                     @*window.location.href = "@Url.Action("UploadFile", "LeadUpload")";*@
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("ImportFile", "LeadUpload")',
+                        traditional: true,
+                        async: true,
+                        contentType: "application/json; charset=utf-8",
+                        data: data,
+                        dataType: 'json',
+                        success: function (resp) {
+                            $("#btnImport").val("Submit");
+                            if (!resp.Item1) {
+                                alert(resp.Item2);
+                                $("#btnImport").attr("disabled", false);
+                            }
+                            else {
+                               // swal("Good job!", "Data Upload in progress. You will receive email once upload gets completed", "success").del;
+                                 swal({
+                        title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProcessing' + "",
+                        text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDataUploadProgress' + "",
+                        type: "success"
+                    }, function () {
+                        window.location.href = "@Url.Action("UploadFile", "LeadUpload")";
+                    });
+                                //alert("Data uploaded successfully");
+                                //swal("Good job!", "Data uploaded successfully", "success");
+
+                            }
+                        }
+                    });
+               }
+    }
+</script>
+
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+<link href="~/Content/plugins/tooltip/common.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/rtl.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/silver.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/tooltip/mobile.all.min.css" rel="stylesheet" />
+
+<script src="~/Content/plugins/tooltip/all.min.js"></script>
+
+
+<!--Custom SlimScroll-->
+<link href="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.css" rel="stylesheet" />
+<script src="~/Content/plugins/custom-scrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+<!--Custom SlimScroll-->
+
+
+
+
+<script>
+    $("#uplodfile").kendoTooltip({
+        filter: "td",
+        show: function (e) {
+            if (this.content.text() != "") {
+                $('[role="tooltip"]').css("visibility", "visible");
+            }
+        },
+        hide: function () {
+            $('[role="tooltip"]').css("visibility", "hidden");
+        },
+        content: function (e) {
+            var element = e.target[0];
+            if (element.offsetWidth < element.scrollWidth) {
+                return e.target.text();
+            } else {
+                return "";
+            }
+        }
+    });
+
+    $(function () {
+        setTimeout(function () {
+            $('.validation-summary-errors.exception.alert.alert-danger').hide(300);
+        }, 3000);
+    });
+
+    (function ($) {
+        $(window).on("load", function () {
+
+            $(".fixedViewAll").mCustomScrollbar({
+                axis: "yx"
+            });
+
+        });
+    })(jQuery);
+
+
+</script>
+<script>
+    function CheckfileType() {
+        var file = $("#files").val();
+        if ($("#files").val() == '') {
+            $('#Fileerror').removeAttr('hidden');
+
+
+        }
+        else if (!file.endsWith(".csv")) {
+            $('#FileTypeerror').show();
+
+        }
+
+    }
+</script>
+<style>
+    .progress {
+        margin-bottom: 0px;
+    }
+</style>
+
+
+
+

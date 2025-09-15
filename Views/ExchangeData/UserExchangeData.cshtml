@@ -1,0 +1,590 @@
+﻿@model InfoJoy.WebUI.Models.UploadFileModel
+@using System.Data;
+@{
+    ViewBag.Title = "UserExchangeData";
+}
+@{
+    Layout = "~/Views/Shared/_InfoJoyLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    <title> InfoJoy &mdash; Exchange Data  </title>
+
+
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <section class="section">
+                <div class="section-header">
+                    <h1>Exchange Data</h1>
+                    <div class="section-header-breadcrumb">
+                        <div class="breadcrumb-item active"><a href="~/DashboardUser/UserDashboardView">Dashboard</a></div>
+                        <div class="breadcrumb-item"> Exchange Data</div>
+                    </div>
+                </div>
+
+                <div class="section-body">
+                    <div class="card-body" id="mandatoryField">
+                        <div class="tab-pane fade show active" id="home5" role="tabpanel" aria-labelledby="home-tab5">
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="tab-content">
+                                                @*<button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>*@
+
+                                                <div class="font-bold bottom-mar-15">
+                                                    <i class="fa fa-asterisk"></i>
+                                                    &nbsp;Mandatory fields for Exchange Data&nbsp;
+                                                </div>
+                                                <div class="font-bold bottom-mar-15">
+                                                    <i class="fa fa-check"></i>&nbsp; First Name, Last Name, Email, Title, Company Name, Company URL, Address, City, State, Zip Code
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <div class="card-body">
+                        <div class="tab-content" id="myTabContent5">
+                            <div class="tab-pane fade show active" id="home5" role="tabpanel" aria-labelledby="home-tab5">
+
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                @using (Html.BeginForm("UserExchangeData", "ExchangeData", null, FormMethod.Post, new { enctype = "multipart/form-data", @name = "form1" }))
+                                                {
+
+                                                    <div class="col-md-12">
+                                                        <div class="ibox ibox-custom">
+                                                            <div class="ibox-content">
+                                                                <div>
+                                                                    @*<h3>Exchange Data</h3>*@
+                                                                    <p class="small text-muted">
+                                                                        Contacts Exchange Data
+                                                                    </p>
+                                                                </div>
+
+                                                                @Html.AntiForgeryToken()
+                                                                @Html.ValidationSummary("", new { @class = "text-danger" })
+
+
+
+                                                                <div class="form-group">
+                                                                    <label>Select File</label>
+                                                                    <input type="file" class="form-control" id="files" name="files" placeholder="Upload File" accept=".csv" required>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <button type="submit" class="btn btn-primary mr-1" id="btnUpload">
+                                                                        <i class="fas fa-cloud" style="margin-right:10px;"></i> Map Data
+                                                                    </button>
+                                                                    <button type="button" id="btnImport" class="btn btn-primary disabled" onclick="ImportToDB();" disabled>
+                                                                        <i class="fas fa-file-import" style="margin-right:10px;"></i> Import
+                                                                    </button>
+                                                                    <button type="button" class="btn btn-primary disabled" id="btndelete" disabled>
+                                                                        <i class="fas fa-trash-alt" style="margin-right:10px;"></i> Reset
+                                                                    </button>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                        @if (Model != null)
+                                                        {
+                                                            if (Model.Headerslist.Count != 0)
+                                                            {
+                                                                <div id="map-twocolumn" class="alert alert-danger " style="display:none">
+                                                                    Mapping for two columns cannot be same
+                                                                </div>
+                                                                <div class="ibox ibox-custom">
+                                                                    <div class="ibox-title">
+                                                                        <h3>
+                                                                            Mapping Columns
+                                                                        </h3>
+                                                                    </div>
+                                                                    <div class="ibox-content all-pad-3">
+                                                                        <div class="table-responsive">
+                                                                            @*file content here*@
+                                                                            <table id="uplodfile" class="table table-bordered table-hover">
+                                                                                <thead>
+                                                                                    <tr>
+                                                                                        @{
+                                                                                            int a = 0;
+                                                                                            int i = 0;
+                                                                                            int b = 0;
+                                                                                        }
+                                                                                        @foreach (DataColumn col in Model.dt.Columns)
+                                                                                        {
+                                                                                            <th>
+
+                                                                                                <label>@col.ColumnName</label>
+                                                                                                <select id="colname@(a++.ToString())" class="form-control input-sm">
+                                                                                                    @foreach (var item in Model.Headerslist)
+                                                                                                    {
+                                                                                                        col.ColumnName = col.ColumnName.ToLower();
+                                                                                                        var itemdata = item.Value.ToLower();
+                                                                                                        if (col.ColumnName.Contains(" "))
+                                                                                                        {
+                                                                                                            col.ColumnName = col.ColumnName.Replace(" ", "");
+                                                                                                        }
+                                                                                                        if (col.ColumnName.Contains("_"))
+                                                                                                        {
+                                                                                                            col.ColumnName = col.ColumnName.Replace("_", "");
+                                                                                                        }
+                                                                                                        if (col.ColumnName.Contains("-"))
+                                                                                                        {
+                                                                                                            col.ColumnName = col.ColumnName.Replace("-", "");
+                                                                                                        }
+                                                                                                        if (itemdata.Equals(col.ColumnName))
+                                                                                                        {
+                                                                                                            <option selected="@(item.Value)">@(item.Value)</option>
+                                                                                                        }
+                                                                                                        else if (itemdata.Contains(col.ColumnName))
+                                                                                                        {
+                                                                                                            <option selected="@(item.Value)">@(item.Value)</option>
+                                                                                                        }
+
+
+                                                                                                    }
+                                                                                                    @foreach (var item in Model.Headerslist)
+                                                                                                    {
+                                                                                                        <option value="@(item.Key)">@(item.Value)</option>
+                                                                                                    }
+                                                                                                </select>
+
+                                                                                                <div class="chekbox">
+                                                                                                    <label>
+                                                                                                        Ignore &nbsp;
+                                                                                                        <input type="checkbox" id="cb@(b++.ToString())" />
+                                                                                                    </label>
+                                                                                                </div>
+
+                                                                                            </th>
+                                                                                            i++;
+                                                                                        }
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    @foreach (DataRow row in Model.dt.Rows)
+                                                                                    {
+                                                                                        <tr>
+                                                                                            @foreach (DataColumn col in Model.dt.Columns)
+                                                                                            {
+                                                                                                <td>
+                                                                                                    <div class="td-wrap">
+                                                                                                        @row[col.ColumnName]
+                                                                                                    </div>
+                                                                                                </td>
+                                                                                            }
+                                                                                        </tr>
+
+                                                                                    }
+                                                                                </tbody>
+
+                                                                            </table>
+                                                                            <input type="hidden" id="count" value="@(i)" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                        }
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                        @*<form action="#" class="dropzone" id="mydropzone">
+                                                <div class="fallback">
+                                                    <input name="file" type="file" multiple />
+                                                </div>
+                                            </form>*@
+                                        @*</div>*@
+                                        @*<div class="card-footer text-left">
+                                                <button class="btn btn-primary mr-1" type="submit"><i class="fas fa-cloud" style="margin-right:10px;"></i>Map Data</button>
+                                                <button class="btn btn-primary" type="reset"><i class="fas fa-file-import" style="margin-right:10px;"></i>Import</button>
+                                                <button class="btn btn-primary" type="reset"><i class="fas fa-trash-alt" style="margin-right:10px;"></i>Reset</button>
+                                            </div>*@
+                                        <div class="card-footer text-left">
+                                            <h6>Uploading File status</h6>
+                                        </div>
+                                        <div class="ibox-content s-scroll">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered bottom-mar-0" id="sttstbl">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>File Name</th>
+                                                            <th>Upload Status</th>
+                                                            <th>Size </th>
+                                                            <th>Record Count</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @*<tr>
+                                                                <td id="FileName">
+                                                                </td>
+                                                                <td>
+                                                                    <div class="progress progress-striped active">
+                                                                        <div id="Progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" role="progressbar" class="progress-bar progress-bar-warning">
+                                                                            <span id="Span_Percentage"> </span>
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                                <td id="Size">
+                                                                </td>
+                                                                <td id="RecordCount">
+                                                                </td>
+                                                            </tr>*@
+                                                        @if (Model != null)
+                                                        {
+
+                                                            foreach (var item in Model.exchangefile)
+                                                            {
+                                                                <tr>
+                                                                    <td>
+                                                                        @item.FileName
+                                                                    </td>
+                                                                    <td>
+                                                                        @if (@item.Percentage != 100)
+                                                                        {
+                                                                            <div class="progress progress-striped active">
+                                                                                <div style="width:@item.Percentage%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" role="progressbar" class="progress-bar progress-bar-warning">
+                                                                                    <span>@item.Percentage% </span>
+                                                                                </div>
+                                                                            </div>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <div class="progress progress-striped active">
+                                                                                <div style="width:@item.Percentage%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" role="progressbar" class="progress-bar progress-bar-success">
+                                                                                    <span>@item.Percentage% </span>
+                                                                                </div>
+                                                                            </div>
+
+                                                                        }
+                                                                    </td>
+                                                                    <td>
+                                                                        @item.FileSize
+                                                                    </td>
+                                                                    <td>
+                                                                        @item.Total
+                                                                    </td>
+                                                                </tr>
+                                                            }
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*<div class="tab-pane fade" id="profile5" role="tabpanel" aria-labelledby="profile-tab5">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="card">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios2" checked>
+                                                    <label class="form-check-label" for="exampleRadios2" style="margin-right:50px;">
+                                                        Contact
+                                                    </label>
+                                                    <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1">
+                                                    <label class="form-check-label" for="exampleRadios1">
+                                                        Accounts
+                                                    </label>
+                                                </div>
+                                                <div class="card-body">
+                                                    <form action="#" class="dropzone" id="mydropzone">
+                                                        <div class="fallback">
+                                                            <input name="file" type="file" multiple />
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                                <div class="card-footer text-left">
+                                                    <button class="btn btn-primary mr-1" type="submit"><i class="fas fa-cloud" style="margin-right:10px;"></i>Map Data</button>
+                                                    <button class="btn btn-primary" type="reset"><i class="fas fa-file-import" style="margin-right:10px;"></i>Import</button>
+                                                    <button class="btn btn-primary" type="reset"><i class="fas fa-trash-alt" style="margin-right:10px;"></i>Reset</button>
+                                                </div>
+                                                <div class="card-footer text-left">
+                                                    <h6>Uploading File status</h6>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>*@
+
+                        </div>
+                    </div>
+
+
+
+
+
+
+                </div>
+            </section>
+        </div>
+
+        <!--- right side bar-->
+        @*<div class="nav-right visible-xs">
+                <div class="button1" id="btn">
+                    <div class="bar top"></div>
+                    <div class="bar middle"></div>
+                    <div class="bar bottom"></div>
+                </div>
+            </div>*@
+        <!-- nav-right -->
+        <!--<div class="sidebar">
+          <div class="closeBtn" id="closeBtn" style="margin:15px;width:20px;height:20px;" onclick="myFunction()">
+            <h4>X</h4>
+          </div>
+
+          <div style="margin-top:100px;padding-left:20px;">
+            <img src="../assets/img/web/user.png" style="float:right;margin-right:30px;"/>
+            <h3 style="color:#bfbfbf;">Hello</h3>
+            <h2>Jonathon!</h2>
+          </div>
+          <div style="margin-top:20px;padding-left:20px;">
+            <span>Plan - <h4>XYZ</h4></span>
+            <span>Available Credits - </span>
+          </div>
+          <div style="margin-top:100px;padding-left:20px;">
+            <img src="../assets/img/web/upgrade.png"/>
+          </div>
+          <div style="margin-top:20px;padding-left:20px;">
+            <span style="float:right;color:#FFA101;margin-right:40px;">View All ></span>
+            <h5>Notifications</h5>
+
+            <ul class="" style="list-style:none;margin-top:30px;">
+              <li style="margin-left:-20px;width:300px;">
+                <img src="../assets/img/web/exclamation.png" style="float:left;">
+                <div style="float:left;margin-left:10px;height:100px;">
+                  <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                  <p>10,000 contacts updated to new list</p>
+                </div>
+
+              </li>
+              <li style="margin-left:-20px;width:300px;">
+                <img src="../assets/img/web/exclamation.png" style="float:left;">
+                <div style="float:left;margin-left:10px;height:100px;">
+                  <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                  <p>10,000 contacts updated to new list</p>
+                </div>
+
+              </li>
+              <li style="margin-left:-20px;width:300px;">
+                <img src="../assets/img/web/exclamation.png" style="float:left;">
+                <div style="float:left;margin-left:10px;height:100px;">
+                  <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                  <p>10,000 contacts updated to new list</p>
+                </div>
+
+              </li>
+            </ul>
+          </div>
+
+        </div>-->
+        @*<footer class="main-footer">
+                <div class="footer-left">
+                    Copyright &copy; 2021 <div class="bullet"></div>
+                </div>
+                <div class="footer-right">
+                    1.0.0
+                </div>
+            </footer>*@
+    </div>
+
+
+
+
+
+
+
+    <!-- Page Specific JS File -->
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+
+<script>
+
+
+    setTimeout(function () {
+        $('#mandatoryField').fadeOut('delay');
+    }, 50000);
+     //$(document).ready(function () {
+     //   GetFileStatus();
+     //   setInterval(GetFileStatus, 12000);
+
+     //});
+
+    function GetFileStatus() {
+         $.ajax({
+            type: 'GET',
+            url: "@Url.Action("GetFileStatus", "ExchangeData")",
+                success: function (resp) {
+                    if (resp) {
+                        $('#FileName').text(resp.FileName);
+
+                        if (resp.FileSize > 1000) {
+
+                            $('#Size').text(resp.FileSize / 1000 + ' Mb');
+
+                        }
+                        else if(resp.FileSize!=null)
+                        {
+                             $('#Size').text(resp.FileSize + ' Kb');
+                        }
+                        $('#Span_Percentage').text(resp.Percentage + "%");
+                        $('#Progressbar').css("width", resp.Percentage + "%");
+                        $('#RecordCount').text(resp.Total);
+
+                        var proS = resp.Percentage;
+
+                        if (proS != 100) {
+                            $('#Progressbar').addClass('progress-bar-warning');
+                        }
+                        else {
+                            $('#Progressbar').addClass('progress-bar-success');
+                        }
+                    }
+
+                },
+                failure: function (resp) {
+                    swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "",  "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", "error");
+
+                }
+
+            });
+    }
+
+
+    /*end data display tooltip kendoTooltip plugins*/
+     $('#btndelete').click(function () {
+        window.location.href = '/ExchangeData/UserExchangeData';
+
+    });
+
+    if ($("#count").val() > '1') {
+        $('#btnImport').removeAttr('disabled');
+        $('#btndelete').removeAttr('disabled');
+        $("#btnUpload").attr('disabled', true);
+        }
+
+
+    function ImportToDB() {
+        $('#map-twocolumn').hide()
+        var count_column = $("#count").val();
+        var SelectedRows = [];
+        var arr = []; var result = [];//var result12=[];
+        for (i = 0; i < count_column; i++) {
+            if (!($("#cb" + i).is(':checked'))) {
+                item =
+                    {
+                        "column_no": i,
+                        "header_name": $("#colname" + i).val()
+                    };
+                var headernew = $("#colname" + i).val();
+                arr.push(headernew);
+                SelectedRows.push(item);
+            }
+
+        }
+        for (i = 0; i < arr.length - 1; i++) {
+            var item1 = arr[i];
+            item1 = item1.trim();
+            for (j = (i + 1); j < arr.length; j++) {
+                var item2 = arr[j];
+                item2 = item2.trim();
+                if (item1 === item2) {
+                    result.push(arr[j]);
+                }
+
+            }
+        }
+        var data = JSON.stringify({ headers: SelectedRows});
+                if (result.length > 0) {
+                    $('#map-twocolumn').show()
+                }
+                else {
+                    var btnimport = document.getElementById("btnImport");
+                    btnimport.disabled = true;
+                    swal( "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",  "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProcessing' + "", "success");
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("ImportFile", "ExchangeData")',
+                        traditional: true,
+                        async: true,
+                        contentType: "application/json; charset=utf-8",
+                        data: data,
+                        dataType: 'json',
+                        success: function (resp) {
+                            $("#btnImport").val("Submit");
+                            if (!resp.Item1) {
+                                //alert(resp.Item2);
+                                swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgError' + "", resp.Item2, "Error");
+
+                                $("#btnImport").attr("disabled", false);
+                            }
+                            else {
+                                     swal({
+                        title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProcessing' + "",
+                        text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDataUploadProgress' + "",
+                        type: "success"
+                    }, function () {
+                        window.location.href = "@Url.Action("UserExchangeData", "ExchangeData")";
+                    });
+
+
+                            }
+                               // swal("Good job!", "Data Upload in progress. You will receive email once upload gets completed", "success").del;
+                                    //alert("Data uploaded successfully");
+                                //swal("Good job!", "Data uploaded successfully", "success");
+
+
+                        }
+                    });
+               }
+    }
+
+
+</script>

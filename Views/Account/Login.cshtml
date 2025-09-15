@@ -1,0 +1,213 @@
+﻿@using InfoJoy.WebUI.Models
+@model LoginViewModel
+@{
+    ViewBag.Title = "Login";
+}
+@{
+    Layout = "~/Views/Shared/_NewLoginLayout.cshtml";
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    <title>Login &mdash;</title>
+
+    <!-- General CSS Files -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+
+   
+    <!-- Template CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+
+<body>
+    <div id="app">
+        <section class="section">
+            <div class="container mt-5" style="background-image: url('../assets/img/web/bg1.png');background-size:cover;">
+                <div class="row">
+                    <div class="col-12 col-sm-8 offset-sm-2 col-md-6  col-lg-6  col-xl-4">
+                        <div class="login-brand">
+                            <img src="../assets/img/web/logo.png" alt="logo" width="200" class="">
+                        </div>
+
+                        <div class="card card-primary" style="min-width:850px;">
+                            <div class="card-header"><h4>Login</h4></div>
+                            <div style="width:100%;">
+                                <div style="float:right;position:relative;">
+                                    <img src="../assets/img/web/login1.png" alt="login">
+                                </div>
+                                <div class="card-body" style="max-width:350px;">
+                                    @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "", role = "form" }))
+                                    {
+
+
+                                        @*<form method="POST" action="#" class="needs-validation" novalidate="">*@
+                                    <div class="form-group">
+                                        @Html.AntiForgeryToken()
+
+                                        <!--<label for="email">Email</label>-->
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="fas fa-envelope"></i>
+                                                </div>
+                                            </div>
+                                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @id = "Email", @placeholder = "Email" })
+
+                                            @*<input type="text" class="form-control" id="email" tabindex="1" name="email" placeholder="Email" required>*@
+                                        </div>
+                                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="d-block">
+                                            <!--<label for="password" class="control-label">Password</label>-->
+                                            <div class="float-right">
+                                                <a href="@Url.Action("ForgotPassword", "Account")" class="text-small">Forgot password?</a>
+                                                @*<a href="auth-forgot-password.html" class="text-small">*@
+
+
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="fas fa-key"></i>
+                                                </div>
+                                            </div>
+                                            @Html.PasswordFor(m => m.Password, new { @class = "form-control", @id = "Password", @placeholder = "Enter Password" })
+
+
+                                            @*<input id="password" type="password" class="form-control" name="password" placeholder="Password" tabindex="2" required>*@
+
+                                        </div>
+                                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger small" })
+                                        <div class="invalid-feedback">
+                                            please fill in your password
+                                        </div>
+
+                                        @Html.ValidationSummary(true, "", new { @class = "text-danger small" })
+                                    </div>
+
+                                            <div class="form-group">
+                                                <div class="custom-control custom-checkbox">
+                                                    @Html.CheckBoxFor(m => m.RememberMe, new { @class = "custom-control-input", @id = "RememberMe" })
+                                                    @*<input type="checkbox" name="remember" class="custom-control-input" tabindex="3" id="remember-me">*@
+                                                    <label class="custom-control-label" for="RememberMe">Remember Me</label>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <button type="submit" class="btn btn-primary btn-lg btn-block" tabindex="4">
+                                                    Login
+                                                </button>
+                                            </div>
+                                            }
+                                            @*</form>*@
+
+                                            <div class="mt-5 text-muted text-center">
+                                                Don't have an account?  <a href="@Url.Action("Register", "Account")">Create One</a> @*<a href="auth-register.html">Create One</a>*@
+                                            </div>
+
+                                        </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- General JS Scripts -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.nicescroll/3.7.6/jquery.nicescroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+    <script src="../assets/js/stisla.js"></script>
+
+    <!-- JS Libraies -->
+    <!-- Template JS File -->
+    <script src="../assets/js/scripts.js"></script>
+    <script src="../assets/js/custom.js"></script>
+
+    <!-- Page Specific JS File -->
+</body>
+</html>
+
+
+
+
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/jqueryval")
+<script src="https://apis.google.com/js/platform.js" async defer></script>
+<script>
+
+    $(document).ready(function () {
+        SetCookies();
+
+    })
+    function SetCookies() {
+        var myCookie = getCookie("UserId");
+        var pass = getCookie("Pass");
+        if (myCookie.includes(";")) {
+            myCookie = myCookie.substring(0, myCookie.indexOf(';'));
+            // document.write(s);
+        } if (pass.includes(";")) {
+            pass = pass.substring(0, pass.indexOf(';'));
+            // document.write(s);
+        }
+        if (myCookie == null || pass == null) {
+        }
+        else {
+            var emailField = document.getElementById("Email");
+            var PassField = document.getElementById("Password");
+            emailField.value = myCookie;
+            PassField.value = pass;
+            document.getElementById("RememberMe").checked = true;
+            // do cookie exists stuff
+        }
+    }
+    function getCookie(name) {
+        var dc = document.cookie;
+        var prefix = name + "=";
+        var begin = dc.indexOf("; " + prefix);
+        if (begin == -1) {
+            begin = dc.indexOf(prefix);
+            if (begin != 0) return null;
+        }
+        else {
+            begin += 2;
+            var end = document.cookie.indexOf(";", begin);
+            if (end == -1) {
+                end = dc.length;
+            }
+        }
+        // because unescape has been deprecated, replaced with decodeURI
+        //return unescape(dc.substring(begin + prefix.length, end));
+        return decodeURI(dc.substring(begin + prefix.length, end));
+    }
+
+
+</script>
+
+<script>
+
+    $("#Email").focusout(function () {
+        var email = document.getElementById("Email").value;
+        if (email != null) {
+            var trimemail = email.trim();
+            document.getElementById("Email").value = trimemail;
+
+        }
+    })
+</script>

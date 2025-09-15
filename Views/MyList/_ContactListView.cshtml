@@ -1,0 +1,1019 @@
+﻿@model InfoJoy.WebUI.Models.MyListViewModel
+@{
+    ViewBag.Title = "_ContactListView";
+}
+
+<div id="mlist-bg">
+    @*<div class="ibox-title">*@
+    @*<div class="mlist-top">*@
+    @*<div class="mlist-left">
+            <label class="radio-inline">
+                <input type="radio" name="bulklist" id="bemail" value="bemail" checked /> Email
+            </label>
+            <label class="radio-inline">
+                <input type="radio" name="bulklist" id="bdomain" value="bdomain"> Domain
+            </label>
+        </div>*@
+    <div class="" id="Suppression-Email">
+        <div class="">
+            <button class="btn btn-icon btn-primary" style="float:right;" onclick="validationDelete('@Model.ListDetail.ListId')" @*onclick="DeleteCListRecords('@Model.ListDetail.ListId')"*@>
+                <i class="fas fa-trash"></i>
+            </button>
+            <button class="btn btn-icon btn-primary" style="float:right;" data-target="#contactedit-column" data-toggle="modal" title="Edit">
+                <i class="fas fa-pen"></i>
+            </button>
+            <h6 style="float:left;">Move to suppression</h6>
+            <div class="form-group col-sm-4" style="float:left;">
+                <select class="form-control" id="EmailSuppId">
+                    <option> Select an option</option>
+                    @foreach (var item in Model.SuppListWithCount)
+                    {
+
+                        if (item.IsEmailSuppressionList == true)
+                        {
+                            <option value="@item.SuppListID"> @item.SuppListName</option>
+                        }
+                    }
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="ValidateInsertSuppression()">Add</button>
+        </div>
+
+    </div>
+
+    
+    <div id="Clientsearch-result_length" class="col-8" style="float:left;">
+        <select name="Clientsearch-result_length" style="float:left;" aria-controls="Clientsearch-result" class="" id="SelectId">
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+        </select>
+    </div>
+    <div id="PaginationStrId" class="col-4" style="float:right;">
+        <span style="width:100%;text-align:right;float:right;" class="text-right">
+            <i class="fas fa-less-than Clientsearch-result_previous" id="Clientsearch-result_previous" style="font-size:16pt;margin-left:10px;"></i>
+            @Model.PaginationStr
+            <i class="fas fa-greater-than Clientsearch-result_next" id="Clientsearch-result_next" style="font-size:16pt;margin-left:10px;"></i>
+
+        </span>
+    </div>
+
+
+    @*</div>*@
+    @*</div>*@
+    <!--datatable start here-->
+<div class="table-responsive col-12 display" id="example" style="margin-left:10px;padding-top:20px; height: 380px; overflow-y: scroll" ;>
+    <table id="Clientsearch-result" class="display dataTable dt-checkboxes-select">
+        @*class="table table-striped exampleDB"*@
+        <thead>
+            <tr>
+                <th class="tbl-cboxSelect text-center dt-checkboxes-select-all sorting_disabled">
+
+                    @if (Model.IsChecked)
+                    {
+                        <input type="checkbox" class="Con_List_selectAll" onclick="Con_List1()" checked="checked" />
+                    }
+                    else
+                    {
+                        <input type="checkbox" class="Con_List_selectAll" onclick="Con_List()" />
+                    }
+
+                </th>
+                <th></th>
+                <th class="tbl-fname">First Name</th>
+                <th class="tbl-lname">Last Name</th>
+                <th class="tbl-title">Title</th>
+                <th class="tbl-email">Email</th>
+                <th class="tbl-dphone">Direct Phone</th>
+                <th class="tbl-elinkedin">Employee Linkedin</th>
+                <th class="tbl-dept">Department</th>
+                <th class="tbl-efacebook">Employee Facebook</th>
+                <th class="tbl-etwitter">Employee twitter</th>
+                <th class="tbl-cname">Company Name</th>
+                <th class="tbl-country">Country</th>
+                <th class="tbl-curl">Company URL</th>
+                <th class="tbl-address">Address</th>
+                <th class="tbl-city">City</th>
+                <th class="tbl-phone">Phone</th>
+                <th class="tbl-fax">Fax</th>
+                <th class="tbl-zcode">Zip Code</th>
+                <th class="tbl-state">State</th>
+                @*<th class="tbl-esize">Employee Size</th>*@
+                <th class="tbl-esizerange">Employee Size</th>
+                <th class="tbl-tzone">Timezone</th>
+                <th class="tbl-sindustype">Sub Industry</th>
+                <th class="tbl-industype">Industry Type</th>
+                <th class="tbl-clinkedin">Company Linkedin</th>
+                <th class="tbl-cfacebook">Company Facebook</th>
+                <th class="tbl-ctwitter">Company Twitter</th>
+                <th class="tbl-scode">SIC Code</th>
+                <th class="tbl-revenuerange">Revenue</th>
+                <th class="tbl-about">About</th>
+                <th class="tbl-extension">Extension</th>
+                <th class="tbl-rcode">Region Code</th>
+                <th class="tbl-tech">Technology</th>
+                <th class="tbl-keyword">Keywords</th>
+
+
+            </tr>
+        </thead>
+        @{ var val = 1;
+            <tbody>
+                @foreach (var item in Model.headers)
+                {
+                    <tr>
+                        <td class="tbl-cboxSelect text-center">
+                            @if (Model.IsChecked)
+                            {
+                                if (item.IsChecked)
+                                {
+
+                                    <input type="checkbox" class="Check_All" id="CListRec_@val" value="@item.Email" />
+
+                                }
+                                else
+                                {
+                                    <input type="checkbox" class="Check_All" id="CListRec_@val" value="@item.Email" checked="checked" />
+                                }
+                            }
+                            else
+                            {
+                                if (item.IsChecked)
+                                {
+                                    <input type="checkbox" class="Check_All" id="CListRec_@val" value="@item.Email" checked="checked" />
+
+                                }
+                                else
+                                {
+                                    <input type="checkbox" class="Check_All" id="CListRec_@val" value="@item.Email" />
+
+                                }
+                            }
+                        </td>
+                        <td></td>
+                        <td class="tbl-fname">@item.FirstName</td>
+                        <td class="tbl-lname">@item.LastName</td>
+                        <td class="tbl-title">@item.Title</td>
+                        <td class="tbl-email">@item.Email</td>
+                        <td class="tbl-dphone">@item.DirectPhone</td>
+                        <td class="tbl-elinkedin">
+                            @if (@item.EmployeeLinkedIn == "")
+                            {<a disabled class="btn btn-social-icon btn-linkedin btn-circle btn-h-auto ">
+                                    <span class="fa fa-linkedin"></span>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@item.EmployeeLinkedIn" class="btn btn-social-icon btn-linkedin btn-circle btn-h-auto " target="_blank">
+                                    <span class="fa fa-linkedin"></span>
+                                    <span hidden class="twitterCls">@item.EmployeeLinkedIn</span>
+                                </a>
+                            }
+                        </td>
+                        @*<td class="tbl-elinkedin">@item.EmployeeLinkedIn</td>*@
+                        <td class="tbl-dept">@item.Department</td>
+                        <td class="tbl-efacebook">
+                            @if (@item.EmployeeFacebook == "")
+                            {<a disabled class="btn btn-social-icon btn-facebook btn-circle btn-h-auto ">
+                                    <span class="fa fa-facebook"></span>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@item.EmployeeFacebook" class="btn btn-social-icon btn-facebook btn-circle btn-h-auto " target="_blank">
+                                    <span class="fa fa-facebook"></span>
+                                    <span hidden class="fbCls">@item.EmployeeFacebook</span>
+                                </a>
+                            }
+                        </td>
+                        @*<td class="tbl-efacebook">@item.EmployeeFacebook</td>*@
+                        <td class="tbl-etwitter">
+                            @if (@item.EmployeeTwitter == "")
+                            {
+                                <a disabled class="btn btn-social-icon btn-twitter btn-circle btn-h-auto ">
+                                    <span class="fa fa-twitter"></span>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@item.EmployeeTwitter" class="btn btn-social-icon btn-twitter btn-circle btn-h-auto " target="_blank">
+                                    <span class="fa fa-twitter"></span>
+
+                                </a>
+                            }
+                        </td>
+                        @*<td class="tbl-etwitter">@item.EmployeeTwitter</td>*@
+                        <td class="tbl-cname">@item.CompanyName</td>
+                        <td class="tbl-country">@item.Country</td>
+                        <td class="tbl-curl">@item.CompanyURL</td>
+                        <td class="tbl-address">@item.Address</td>
+                        <td class="tbl-city">@item.City</td>
+                        <td class="tbl-phone">@item.Phone</td>
+                        <td class="tbl-fax">@item.Fax</td>
+                        <td class="tbl-zcode">@item.ZipCode</td>
+                        <td class="tbl-state">@item.State</td>
+                        @*<td class="tbl-esize">@item.EmployeeSize</td>*@
+                        <td class="tbl-esizerange">@item.EmployeeSizeRange</td>
+                        <td class="tbl-tzone">@item.TimeZone</td>
+                        <td class="tbl-sindustype">@item.SubIndustry</td>
+                        <td class="tbl-industype">@item.IndustryType</td>
+                        <td class="tbl-clinkedin">
+                            @if (@item.CompanyLinkedin == "")
+                            {<a disabled class="btn btn-social-icon btn-linkedin btn-circle btn-h-auto ">
+                                    <span class="fa fa-linkedin"></span>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@item.CompanyLinkedin" class="btn btn-social-icon btn-linkedin btn-circle btn-h-auto " target="_blank">
+                                    <span class="fa fa-linkedin"></span>
+                                </a>
+                            }
+                        </td>
+                        @*<td class="tbl-clinkedin">@item.CompanyLinkedin</td>*@
+                        <td class="tbl-cfacebook">
+                            @if (@item.CompanyFacebook == "")
+                            {
+                                <a disabled class="btn btn-social-icon btn-facebook btn-circle btn-h-auto">
+                                    <span class="fa fa-facebook"></span>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@item.CompanyFacebook" class="btn btn-social-icon btn-facebook btn-circle btn-h-auto" target="_blank">
+                                    <span class="fa fa-facebook"></span>
+                                </a>
+
+                            }
+                        </td>
+                        <td class="tbl-ctwitter">
+                            @if (@item.Companytwitter == "")
+                            {
+                                <a disabled class="btn btn-social-icon btn-twitter btn-circle btn-h-auto ">
+                                    <span class="fa fa-twitter"></span>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@item.Companytwitter" class="btn btn-social-icon btn-twitter btn-circle btn-h-auto " target="_blank">
+                                    <span class="fa fa-twitter"></span>
+                                    <span hidden class="cmptwitterCls">@item.Companytwitter</span>
+                                </a>
+                            }
+                        </td>
+                        <td class="tbl-scode">@item.SIC_code</td>
+                        <td class="tbl-revenuerange">@item.RevenueRange</td>
+                        <td class="tbl-about">@item.About</td>
+                        <td class="tbl-extension">@item.Extension</td>
+                        <td class="tbl-rcode">@item.RegionCode</td>
+                        <td class="tbl-tech">@item.Technology</td>
+                        <td class="tbl-keyword">@item.Keywords</td>
+
+
+                    </tr>
+                    val++;
+                }
+            </tbody>
+        }
+    </table>
+
+    <input type="hidden" value="@Model.ListCount" id="ListCountID" />
+    <input type="hidden" value="@Model.PaginationStr" id="Pagestr" />
+</div>
+    <!--datatable end here-->
+</div>
+
+
+
+<script type="text/javascript">
+
+    /*start data display tooltip kendoTooltip plugins*/
+    //$("#Clientsearch-result").kendoTooltip({
+    //    filter: "td",
+    //    show: function (e) {
+    //        if (this.content.text() != "") {
+    //            $('[role="tooltip"]').css("visibility", "visible");
+    //        }
+    //    },
+    //    hide: function () {
+    //        $('[role="tooltip"]').css("visibility", "hidden");
+    //    },
+    //    content: function (e) {
+    //        var element = e.target[0];
+    //        if (element.offsetWidth < element.scrollWidth) {
+    //            return e.target.text();
+    //        } else {
+    //            return "";
+    //        }
+    //    }
+    //});
+    /*end data display tooltip kendoTooltip plugins*/
+</script>
+
+<script>
+    $(document).ready(function () {
+        //*table hide and show click on checkbox*/
+
+        $(".dataTables_length").attr('hidden', true);
+
+        $(".tbl-fname").show();
+        $(".tbl-lname").show();
+        $(".tbl-title").show();
+        $(".tbl-email").show();
+
+        if ($(".m-dphone").is(":checked")) {
+            $(".tbl-dphone").show();
+        }
+        else { $(".tbl-dphone").hide(); }
+
+        if ($(".m-elinkedin").is(":checked")) {
+            $(".tbl-elinkedin").show();
+        }
+        else { $(".tbl-elinkedin").hide(); }
+
+        if ($(".m-dept").is(":checked")) {
+            $(".tbl-dept").show();
+        }
+        else { $(".tbl-dept").hide(); }
+
+        if ($(".m-efacebook").is(":checked")) {
+            $(".tbl-efacebook").show();
+        }
+        else { $(".tbl-efacebook").hide(); }
+
+        if ($(".m-etwitter").is(":checked")) {
+            $(".tbl-etwitter").show();
+        }
+        else { $(".tbl-etwitter").hide(); }
+
+
+
+        $(".tbl-cname").show();
+        $(".tbl-country").show();
+        $(".tbl-curl").show();
+
+        if ($(".m-address").is(":checked")) {
+            $(".tbl-address").show();
+        }
+        else { $(".tbl-address").hide(); }
+
+        if ($(".m-city").is(":checked")) {
+            $(".tbl-city").show();
+        }
+        else { $(".tbl-city").hide(); }
+
+
+        $(".tbl-phone").show();
+
+        if ($(".m-fax").is(":checked")) {
+            $(".tbl-fax").show();
+        }
+        else { $(".tbl-fax").hide(); }
+
+        if ($(".m-zcode").is(":checked")) {
+            $(".tbl-zcode").show();
+        }
+        else { $(".tbl-zcode").hide(); }
+
+
+        $(".tbl-state").show();
+        $(".tbl-esize").show();
+        $(".tbl-esizerange").show();
+
+        if ($(".m-tzone").is(":checked")) {
+            $(".tbl-tzone").show();
+        }
+        else { $(".tbl-tzone").hide(); }
+
+        if ($(".m-sindustype").is(":checked")) {
+            $(".tbl-sindustype").show();
+        }
+        else { $(".tbl-sindustype").hide(); }
+
+
+        $(".tbl-industype").show();
+
+        if ($(".m-clinkedin").is(":checked")) {
+            $(".tbl-clinkedin").show();
+        }
+        else { $(".tbl-clinkedin").hide(); }
+       
+       
+
+
+
+        if ($(".m-cfacebook").is(":checked")) {
+            $(".tbl-cfacebook").show();
+        }
+        else { $(".tbl-cfacebook").hide(); }
+
+        if ($(".m-cfacebook").is(":checked")) {
+            $(".tbl-cfacebook").show();
+        }
+        else { $(".tbl-cfacebook").hide(); }
+
+        if ($(".m-ctwitter").is(":checked")) {
+            $(".tbl-ctwitter").show();
+        }
+        else { $(".tbl-ctwitter").hide(); }
+
+        if ($(".m-scode").is(":checked")) {
+            $(".tbl-scode").show();
+        }
+        else { $(".tbl-scode").hide(); }
+
+        if ($(".m-revenue").is(":checked")) {
+            $(".tbl-revenue").show();
+        }
+        else { $(".tbl-revenue").hide(); }
+
+        $(".tbl-revenuerange").show();
+
+        if ($(".m-about").is(":checked")) {
+            $(".tbl-about").show();
+        }
+        else { $(".tbl-about").hide(); }
+
+
+        if ($(".m-extension").is(":checked")) {
+            $(".tbl-extension").show();
+        }
+        else { $(".tbl-rcode").hide(); }
+
+        if ($(".m-rcode").is(":checked")) {
+            $(".tbl-rcode").show();
+        }
+        else { $(".tbl-extension").hide(); }
+
+        if ($(".m-tech").is(":checked")) {
+            $(".tbl-tech").show();
+        }
+        else { $(".tbl-tech").hide(); }
+
+        if ($(".m-keyword").is(":checked")) {
+            $(".tbl-keyword").show();
+        }
+        else { $(".tbl-keyword").hide(); }
+
+
+
+        //*default open diasabled*/
+        $(".m-fname").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-fname").show();
+            } else {
+                $(".tbl-fname").hide();
+            }
+        });
+        $(".m-lname").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-lname").show();
+            } else {
+                $(".tbl-lname").hide();
+            }
+        });
+        $(".m-title").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-title").show();
+            } else {
+                $(".tbl-title").hide();
+            }
+        });
+        $(".m-email").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-email").show();
+            } else {
+                $(".tbl-email").hide();
+            }
+        });
+        //*default open diasabled*/
+
+        $(".m-dphone").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-dphone").show();
+            } else {
+                $(".tbl-dphone").hide();
+            }
+        });
+        $(".m-elinkedin").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-elinkedin").show();
+            } else {
+                $(".tbl-elinkedin").hide();
+            }
+        });
+        $(".m-dept").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-dept").show();
+            } else {
+                $(".tbl-dept").hide();
+            }
+        });
+        $(".m-efacebook").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-efacebook").show();
+            } else {
+                $(".tbl-efacebook").hide();
+            }
+        });
+        $(".m-etwitter").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-etwitter").show();
+            } else {
+                $(".tbl-etwitter").hide();
+            }
+        });
+        $(".m-cname").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-cname").show();
+            } else {
+                $(".tbl-cname").hide();
+            }
+        });
+        $(".m-country").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-country").show();
+            } else {
+                $(".tbl-country").hide();
+            }
+        });
+        $(".m-curl").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-curl").show();
+            } else {
+                $(".tbl-curl").hide();
+            }
+        });
+        $(".m-address").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-address").show();
+            } else {
+                $(".tbl-address").hide();
+            }
+        });
+        $(".m-city").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-city").show();
+            } else {
+                $(".tbl-city").hide();
+            }
+        });
+        $(".m-phone").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-phone").show();
+            } else {
+                $(".tbl-phone").hide();
+            }
+        });
+        $(".m-fax").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-fax").show();
+            } else {
+                $(".tbl-fax").hide();
+            }
+        });
+        $(".m-zcode").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-zcode").show();
+            } else {
+                $(".tbl-zcode").hide();
+            }
+        });
+        $(".m-state").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-state").show();
+            } else {
+                $(".tbl-state").hide();
+            }
+        });
+        $(".m-esize").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-esize").show();
+            } else {
+                $(".tbl-esize").hide();
+            }
+        });
+        $(".m-esizerange").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-esizerange").show();
+            } else {
+                $(".tbl-esizerange").hide();
+            }
+        });
+        $(".m-tzone").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-tzone").show();
+            } else {
+                $(".tbl-tzone").hide();
+            }
+        });
+        $(".m-sindustype").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-sindustype").show();
+            } else {
+                $(".tbl-sindustype").hide();
+            }
+        });
+        $(".m-industype").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-industype").show();
+            } else {
+                $(".tbl-industype").hide();
+            }
+        });
+        $(".m-clinkedin").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-clinkedin").show();
+            } else {
+                $(".tbl-clinkedin").hide();
+            }
+        });
+        $(".m-cfacebook").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-cfacebook").show();
+            } else {
+                $(".tbl-cfacebook").hide();
+            }
+        });
+        $(".m-ctwitter").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-ctwitter").show();
+            } else {
+                $(".tbl-ctwitter").hide();
+            }
+        });
+        $(".m-scode").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-scode").show();
+            } else {
+                $(".tbl-scode").hide();
+            }
+        });
+        $(".m-revenue").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-revenue").show();
+            } else {
+                $(".tbl-revenue").hide();
+            }
+        });
+        $(".m-revenuerange").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-revenuerange").show();
+            } else {
+                $(".tbl-revenuerange").hide();
+            }
+        });
+        $(".m-about").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-about").show();
+            } else {
+                $(".tbl-about").hide();
+            }
+        });
+        $(".m-extension").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-extension").show();
+            } else {
+                $(".tbl-extension").hide();
+            }
+        });
+        $(".m-rcode").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-rcode").show();
+            } else {
+                $(".tbl-rcode").hide();
+            }
+        });
+        $(".m-tech").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-tech").show();
+            } else {
+                $(".tbl-tech").hide();
+            }
+        });
+        $(".m-keywords").click(function () {
+            if ($(this).is(":checked")) {
+                $(".tbl-keyword").show();
+            } else {
+                $(".tbl-keyword").hide();
+            }
+        });
+
+
+
+        $("#Clientsearch-result_next").attr('onClick', 'Clickme("Next");');
+        $("#Clientsearch-result_previous").attr('onClick', 'Clickme("Previous");');
+        $("#Clientsearch-result_length select").change(function () {
+            OnPageRecords = $(this).children("option:selected").val();
+            $("#Clientsearch-result_length select").attr('onClick', 'Clickme("OnPageRecords");');
+        });
+        $("#Clientsearch-result_length select").attr('id', 'SelectId');
+        var PagStr = $("#Pagestr").val();
+        var split = PagStr.split("-");
+        
+        var PageNum = split[0];
+        if (PageNum == 1) {
+            $("#Clientsearch-result_previous").hide();
+        }
+
+    });
+
+
+</script>
+<script>
+
+    function DeleteCListRecords(ListID) {
+
+                swal({
+                    title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgAreYouSure' + "",
+                    text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgDeleteRequest' + "",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonClass: "btn-primary",
+                    confirmButtonText: "OK",
+                    closeOnConfirm: false
+                },
+
+                function () {
+                    var IsSelectALL = $(".Con_List_selectAll").is(":checked");
+                    if (IsSelectALL) {
+                        $.ajax({
+                            type: "POST",
+                            url: '@Url.Action("DeleteContactListRecordsBulk", "MyList")',
+                            data: { "LeadListID": ListID },
+                            success: function (resp) {
+                                var json = JSON.parse(resp);
+                                if (json.IsValid == true) {
+                                    swal({
+                                        title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                                        text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgRecordsDeletedSuccess' + "",
+                                        type: "success"
+                                    }, function () {
+                                        //window.location.reload();
+                                            GetLeadListRecords(ListID);
+                                    });
+                                }
+                            }
+                        }).done(function () {
+
+                            $("#overlay").fadeOut(300);
+
+                        });
+                    }
+                    else
+                    { $.ajax({
+                            type: "POST",
+                            url: '@Url.Action("DeleteContactListRecords", "MyList")',
+                            data: { "LeadListID": ListID },
+                            success: function (resp) {
+                                var json = JSON.parse(resp);
+                                if (json.IsValid == true) {
+                                    swal({
+                                        title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                                        text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgRecordsDeletedSuccess' + "",
+                                        type: "success"
+                                    }, function () {
+                                            GetLeadListRecords(ListID);
+
+                                    });
+                                }
+                                if (json.IsValid == false) {
+                                    swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectRecords' + "", "warning");
+
+                                }
+                            }
+                    }).done(function () {
+
+                        $("#overlay").fadeOut(300);
+
+                    });
+
+                    }
+
+                });
+
+            }
+        //});
+
+</script>
+
+<script>
+    function Clickme(e) {
+        var IsChecked = $(".Con_List_selectAll").is(":checked");
+        var OnPageRecords = $("#SelectId  option:selected").val();
+            $.ajax({
+                type: "Post",
+                url: '@Url.Action("ListLeadPagination", "MyList")',
+                data: { "ButtonType": e, "RowsPerPage": OnPageRecords,"IsChecked": IsChecked},
+                success: function (result) {
+                    var pageLen = parseInt(OnPageRecords);
+                    $("#ListID").html(result);
+                     $("#Clientsearch-result_length select").val(pageLen);
+                    var table = $('#Clientsearch-result').DataTable
+                        ({
+                            "pagingType": "simple",
+                            "info": false,
+                            "filter": true,
+                            "orderMulti": false,
+                            "searching": false,
+                            "scrollCollapse": true,
+                            "scrollX": true, //true
+                            "scrollY": 'calc(100vh - 277px)',//true
+                            "pageLength": pageLen,
+                            "sort": false
+
+                        });
+
+                    var PagStr = $("#Pagestr").val();
+                    var split = PagStr.split("-");
+                    var PageNum = split[0];
+                    var recordCount = table.rows().count();
+
+                    $("#Clientsearch-result_length select").val(OnPageRecords);
+
+
+                    if (PageNum == 1) {
+                        $("#Clientsearch-result_previous").hide();
+                    }
+                    if (recordCount < OnPageRecords && e == "Previous") {
+                        $("#Clientsearch-result_previous").hide();
+                    }
+                    if (recordCount < OnPageRecords && e == "Next") {
+                        $("#Clientsearch-result_next").hide();
+                    }
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                         window.location.href = "@Url.Action("Login", "Account")";
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                }
+            }).done(function () {
+
+                $("#overlay").fadeOut(300);
+
+            });
+            $("#Clientsearch-result_next").attr('onClick', 'Clickme("Next");');
+            $("#Clientsearch-result_previous").attr('onClick', 'Clickme("Previous");');
+    }
+</script>
+<script>
+    $(".Check_All").click(function () {
+         var IsSelectAll = $(".Con_List_selectAll").is(":checked");
+        var IsChecked = $(this).is(":checked");
+        var val = $(this).val();
+        var data ={ "IsSelectAll": IsSelectAll, "IsChecked": IsChecked, "Email": val };
+          $.ajax({
+            type: "Post",
+             url: '@Url.Action("RecordsHandling", "MyList")',
+             data: data ,
+             success: function (resp) {
+
+                }
+          }).done(function () {
+
+              $("#overlay").fadeOut(300);
+
+          });
+
+
+    });
+
+    function ValidateInsertSuppression() {
+        var EmailSuppressionListID = $("#EmailSuppId option:selected").val();
+        if (EmailSuppressionListID == "Select an option") {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectList' + "", "warning");
+
+        }
+        else {
+                var IsSelectALL = $(".Con_List_selectAll").is(":checked");
+            if (!IsSelectALL) {
+                $.ajax({
+                    type: "Post",
+                    url: '@Url.Action("GetCountForDelete", "MyList")',
+                    data: { "IsContact": true },
+                    success: function (count) {
+                        if (count > 0) {
+                            InsertBulk();
+                        }
+                        else {
+                            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectRecords' + "", "warning");
+
+                        }
+                    }
+                }).done(function () {
+
+                    $("#overlay").fadeOut(300);
+
+                });
+            }
+            else {
+                InsertBulk();
+
+            }
+        }
+    }
+
+
+     function InsertBulk() {
+
+         var EmailSuppressionListID = $("#EmailSuppId option:selected").val();
+         var IsSelectAll = $(".Con_List_selectAll").is(":checked");
+         if (IsSelectAll) {
+             $(".loader").show();
+            $.ajax({
+                type: "Post",
+                url: '@Url.Action("AddEmailSuppressionBulk", "MyList")',
+                data: { "EmailSuppressionListID": EmailSuppressionListID },
+                success: function (resp) {
+                    var json = JSON.parse(resp);
+                    if (json.IsValid == true) {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "","" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEmailAddedSuccessfully' + "", "success");
+                    }
+                },
+                complete: function () {
+                    $(".loader").hide('slow');
+                }
+            }).done(function () {
+
+                $("#overlay").fadeOut(300);
+
+            });
+        }
+         else {
+             $(".loader").show();
+
+             $.ajax({
+                type: "Post",
+                url: '@Url.Action("AddEmailSuppression", "MyList")',
+                 data: { "EmailSuppressionListID": EmailSuppressionListID  },
+                success: function (resp) {
+                    var json = JSON.parse(resp);
+                    if (json.IsValid == true) {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "","" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEmailAddedSuccessfully' + "", "success");
+                    }
+                 },
+                 complete: function () {
+                     $(".loader").hide('slow');
+                 }
+             }).done(function () {
+
+                 $("#overlay").fadeOut(300);
+
+             });
+
+        }
+
+
+    }
+
+    function Con_List1() {
+        $(".Con_List_selectAll").removeAttr("checked");
+        Con_List();
+    }
+
+    function validationDelete(val) {
+        var IsSelectALL = $(".Con_List_selectAll").is(":checked");
+        if (!IsSelectALL) {
+            $.ajax({
+                type: "Post",
+                url: '@Url.Action("GetCountForDelete", "MyList")',
+                data: { "IsContact": true },
+                success: function (count) {
+                    if (count > 0) {
+                        DeleteCListRecords(val);
+                    }
+                    else {
+                        swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectRecords' + "", "warning");
+
+                    }
+                }
+            }).done(function () {
+
+                $("#overlay").fadeOut(300);
+
+            });
+        }
+        else {
+            DeleteCListRecords(val);
+
+        }
+    }
+</script>
+
+
+
+
+

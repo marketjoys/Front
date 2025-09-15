@@ -1,0 +1,22 @@
+﻿
+@{
+    ViewBag.Title = "Error";
+}
+@{
+    Layout = "~/Views/Shared/_NewLoginLayout.cshtml";
+}
+
+<div class="ibox ibox-custom">
+    <div class="ibox-content text-center text-danger animated fadeInDown">
+        <h1>Error</h1>
+        <h3 class="font-bold">Internal Server Error</h3>
+        <p class="error-desc">
+            The server encountered something unexpected that didn't allow it to complete the request.
+        </p>
+        <a class="btn btn-primary btn-rounded btn-block" href="@Url.Action("Login", "Account")">Login</a>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

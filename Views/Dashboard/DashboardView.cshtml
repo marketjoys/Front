@@ -1,0 +1,98 @@
+﻿@model InfoJoy.WebUI.Models.DashboardModel
+@{
+    ViewBag.Title = "DashboardView";
+}
+<!--main-dashboard start here-->
+    <div id="dashboard" class="top-pad-30">
+
+        <div class="row">
+            <!--Total Contacts start-->
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="panel bg-box1 text-white">
+                    <div class="panel-body">
+                        <div>
+                            <i class="fa fa-address-book-o dash-icon"></i>
+                            <h4>Total</h4>
+                        </div>
+                        <div class="dashboard-desc text-center">
+                            <span>@Model.TotalCountContacts</span>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa fa-upload"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Total Contacts end-->
+            <!--Recent Contacts start-->
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="panel bg-box2 text-white">
+                    <div class="panel-body">
+                        <div>
+                            <i class="fa fa-address-book-o dash-icon"></i>
+                            <h4>Recent</h4>
+                        </div>
+                        <div class="dashboard-desc text-center">
+                            <span>@Model.RecentCountContacts</span>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa fa-upload"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Recent Contacts end-->
+            <!--Total Accounts start-->
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="panel bg-box3 text-white">
+                    <div class="panel-body">
+                        <div>
+                            <i class="fa fa-building-o dash-icon"></i>
+                            <h4>Total</h4>
+                        </div>
+                        <div class="dashboard-desc text-center">
+                            <span>@Model.TotalCountAccounts</span>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa fa-upload"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Total Accounts end-->
+            <!--Recent Accounts start-->
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="panel bg-box4 text-white">
+                    <div class="panel-body">
+                        <div>
+                            <i class="fa fa-building-o dash-icon"></i>
+                            <h4>Recent</h4>
+                        </div>
+                        <div class="dashboard-desc text-center" ">
+                            <span>@Model.RecentCountAccounts</span>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa fa-upload"></i>
+                        </div>
+                    </div>
+                    @*<div class="panel-body">
+                        <h4>Accounts</h4>
+                        <div class="dashboard-desc">
+                            <div class="d-desc-left">
+                                <i class="fa fa-building-o"></i>
+                            </div>
+                            <div class="d-desc-right">
+                                <span>@Model.RecentCountAccounts</span>
+                            </div>
+                        </div>
+                        <p class="text-center">Recent</p>
+                    </div>*@
+                </div>
+            </div>
+            <!--Recent Accounts end-->
+        </div>
+
+    </div><!--main-dashboard end here-->
+
+
+    

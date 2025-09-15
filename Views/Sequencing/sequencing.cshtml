@@ -1,0 +1,460 @@
+﻿
+@{
+    ViewBag.Title = "sequencing";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="row">
+    <div class="loader" hidden></div>
+    <div class="col-md-12">
+        <div class="ibox ibox-custom">
+            <div class="ibox-content">
+                <div class="bottom-mar-10">
+                    <h3>Sequencing</h3>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <select class="form-control" id="SequenceRecID">
+                                <option value="SeniorityLevel">Seniority Level</option>
+                                <option value="Department">Employee Department</option>
+                                <option value="EmployeeSize">Employee Size</option>
+                                <option value="Revenue">Revenue</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-9">
+                        <button class="btn btn-primary btn-rounded" onclick="GetRecord()">
+                            Get Record
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive" id="ViewId">
+                    <table id="sequence" class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Name
+                                </th>
+                                <th hidden>
+                                    ID
+                                </th>
+                                <th>
+                                    Sequence
+                                </th>
+                                <th>
+                                    Set Order
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int count = 1;
+                            }
+                            @foreach (var item in Model.Sequencing)
+                            {
+                                var TotalModelCount = Model.Sequencing.Count;
+                                <tr>
+                                    @if (Model.SequenceOn == "SeniorityLevel")
+                                    {
+                                        <td>@item.SeniorityLevel </td>
+                                        <td id="SwapWithID_@count" hidden>@item.SeniorityID</td>
+                                        <td id="seq_@count">@item.SequenceID</td>
+
+
+                                        <td>
+                                            @if (count != 1)
+                                            {
+                                                <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveUp('@item.SeniorityID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                                    <i class="fa fa-arrow-up"></i>
+                                                </button>
+                                            }
+                                            @if (TotalModelCount != count)
+                                            {
+                                                <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveDown('@item.SeniorityID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                                    <i class="fa fa-arrow-down"></i>
+                                                </button>
+                                            }
+
+                                        </td>
+
+                                    }
+                                    else if (Model.SequenceOn == "EmployeeSize")
+                                    {
+                                        <td>@item.NumberOfEmployees</td>
+                                        <td id="SwapWithID_@count" hidden>@item.EmployeeNumberID</td>
+                                        <td id="seq_@count">@item.SequenceID</td>
+
+                                        <td>
+                                            @if (count != 1)
+                                            {
+                                                <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveUp('@item.EmployeeNumberID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                                    <i class="fa fa-arrow-up"></i>
+                                                </button>
+                                            }
+                                            <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveDown('@item.EmployeeNumberID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                                <i class="fa fa-arrow-down"></i>
+                                            </button>
+                                        </td>
+
+                                    }
+                                    else if (Model.SequenceOn == "Revenue")
+                                    {
+                                        <td>@item.RevenueRange</td>
+                                        <td id="SwapWithID_@count" hidden>@item.RevenueID</td>
+                                        <td id="seq_@count">@item.SequenceID</td>
+
+                                        <td>
+                                            @if (count != 1)
+                                            {
+                                                <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveUp('@item.RevenueID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                                    <i class="fa fa-arrow-up"></i>
+                                                </button>
+                                            }
+
+                                            <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveDown('@item.RevenueID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                                <i class="fa fa-arrow-down"></i>
+                                            </button>
+                                        </td>
+
+                                    }
+                                    else if (Model.SequenceOn == "Department")
+                                    {
+                                        <td>@item.JobFunction</td>
+                                        <td id="SwapWithID_@count" hidden>@item.JobFunctionID</td>
+                                        <td id="seq_@count">@item.SequenceID</td>
+
+                                        <td>
+                                            @if (count != 1)
+                                            {
+                                                <button class="btn btn-primary btn-circle btn-h-auto " onclick="MoveUp('@item.JobFunctionID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                                    <i class="fa fa-arrow-up"></i>
+                                                </button>
+                                            }
+                                            <button class="btn btn-primary btn-circle btn-h-auto" onclick="MoveDown('@item.JobFunctionID','@item.SequenceID','@count','@Model.SequenceOn')">
+                                                <i class="fa fa-arrow-down"></i>
+                                            </button>
+                                        </td>
+
+                                    }
+                                </tr>
+                                count++;
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>   
+</div>
+
+
+<script>
+    /*datatables start here*/
+    $(document).ready(function () {
+        var table = $('#sequence').DataTable
+            ({
+                "bPaginate": false,
+                "info": true,
+                "filter": true,
+                "orderMulti": true,
+                "searching": false,
+                "scrollCollapse": true,
+                "scrollX": true, //true
+                "scrollY": 'calc(100vh - 277px)',
+                "ordering": false
+            });
+        var TotalCount = table.rows().count();
+        $("#sequence_next").attr('onClick', 'Paging("Next",' + TotalCount + ');');
+        $("#sequence_length select").change(function () {
+            OnPageRecords = $(this).children("option:selected").val();
+            $("#sequence_length select").attr('onClick', 'Paging("OnPageRecords",' + TotalCount + ');');
+        });
+        $("#sequence_length select").attr('id', 'SelectId');
+
+        //$("#sequence_length select").val(25);
+
+        var paging = $("#sequence_info").text();
+        var res = paging.split(" to");
+        var pagInitialNum = res[0].split(" ");
+        if (pagInitialNum[1] == 1) {
+            $("#sequence_previous").hide();
+        }       
+        if (TotalCount == pagLastNum[0]) {
+            $("#sequence_next").hide();
+
+        }
+    });
+</script>
+
+<script>
+
+    function Paging(Type,TotalCount) {
+
+        if (Type == "Next") {
+            var paging = $("#sequence_info").text();
+            var res = paging.split(" to");
+            var pagLastNum = res[1].split(" of");
+            if (TotalCount == pagLastNum[0]) {
+                $("#sequence_next").hide();
+            }
+        }
+        else if (Type == "Previous") {
+            var paging = $("#sequence_info").text();
+            var res = paging.split(" to");
+            var pagInitialNum = res[0].split(" ");
+            if (pagInitialNum[1] == 1) {
+                $("#sequence_previous").hide();
+            }
+        }
+        else if (Type == "OnPageRecords")
+        {
+            var paging = $("#sequence_info").text();
+            var res = paging.split(" to");
+            var pagInitialNum = res[0].split(" ");
+            var pagLastNum = res[1].split(" of");
+            if (pagInitialNum[1] == 1) {
+                $("#sequence_previous").hide();
+            }
+            if (TotalCount == pagLastNum[0]) {
+                $("#sequence_next").hide();
+
+            }
+        }
+        $("#sequence_next").attr('onClick', 'Paging("Next",' + TotalCount + ');');
+        $("#sequence_previous").attr('onClick', 'Paging("Previous",' + TotalCount + ');');
+
+
+    }
+
+    function PagingPartial(Type, TotalCount) {
+        var paging = $("#sequencePartial_info").text();
+
+        if (Type == "Next") {
+            var res = paging.split(" to");
+            var pagLastNum = res[1].split(" of");
+            if (TotalCount == pagLastNum[0]) {
+                $("#sequencePartial_next").hide();
+            }
+        }
+        else if(Type == "Previous") {
+            var res = paging.split(" to");
+            var pagInitialNum = res[0].split(" ");
+            if (pagInitialNum[1] == 1) {
+                $("#sequencePartial_previous").hide();
+            }
+
+        }
+        else if (Type == "OnPageRecords") {
+            var res = paging.split(" to");
+            var pagInitialNum = res[0].split(" ");
+            var pagLastNum = res[1].split(" of");
+            if (pagInitialNum[1] == 1) {
+                $("#sequencePartial_previous").hide();
+            }
+            if (TotalCount == pagLastNum[0]) {
+                $("#sequencePartial_next").hide();
+
+            }
+        }
+        $("#sequencePartial_next").attr('onClick', 'PagingPartial("Next",' + TotalCount + ');');
+        $("#sequencePartial_previous").attr('onClick', 'PagingPartial("Previous",' + TotalCount + ');');
+
+
+    }
+
+    function GetRecord() {
+        var selectedVal = $("#SequenceRecID option:selected").val();
+        $(".loader").show();
+        $.ajax({
+                        type: "Post",
+                        url: '@Url.Action("GetRecords", "Sequencing")',
+                        data: { "SequenceStr": selectedVal },
+                        success: function (resp) {
+                            $("#ViewId").html(resp);
+                            $('#sequence').hide();
+
+                            var table =  $("#sequencePartial").DataTable
+                                ({
+                                    "bPaginate": false,
+                                    "info": true,
+                                    "filter": true,
+                                    "orderMulti": true,
+                                    "searching": false,
+                                    "scrollCollapse": true,
+                                    "scrollX": true, //true
+                                    "scrollY": 'calc(100vh - 277px)',
+                                    "ordering": false,
+
+
+                                });
+                var TotalCount = table.rows().count();
+                $("#sequencePartial_next").attr('onClick', 'PagingPartial("Next",' + TotalCount + ');');
+                $("#sequencePartial_length select").change(function () {
+                    OnPageRecords = $(this).children("option:selected").val();
+                    $("#sequencePartial_length select").attr('onClick', 'PagingPartial("OnPageRecords",' + TotalCount + ');');
+                });
+                            $("#sequencePartial_length select").attr('id', 'SelectId');
+
+                var paging = $("#sequencePartial_info").text();
+                var res = paging.split(" to");
+                var pagInitialNum = res[0].split(" ");
+                if (pagInitialNum[1] == 1) {
+                    $("#sequencePartial_previous").hide();
+                            }
+                       
+
+                        },
+                        complete: function () {
+                            $(".loader").hide('slow');
+                        },
+                        error: function (jqXHR, exception) {
+                            ErrorFunc(jqXHR, exception);
+                        }
+
+                    });
+    }
+
+    function MoveUp(id, SeqIdSwap, rowid,SequenceStr) {
+        rowid = parseInt(rowid) - 1;
+        var SeqIdSwapWith = $("#seq_" + rowid + "").text();
+        var SwapWithColumnID = $("#SwapWithID_" + rowid + "").text();
+        var OnPageRecords = $("#SelectId option:selected").val(); 
+
+        $(".loader").show();
+
+        $.ajax({
+                        type: "Post",
+                        url: '@Url.Action("UpdateSequence", "Sequencing")',
+                         data: { "SeqIdSwapWith": SeqIdSwapWith, "SeqIdSwap": SeqIdSwap, "SwapColumnID": id, "SwapWithColumnID": SwapWithColumnID, "SequenceStr": SequenceStr },
+                        success: function (resp) {
+                            $("#ViewId").html(resp);
+                            $('#sequence').hide();
+                            var table = $("#sequencePartial").DataTable
+                                ({
+                                    "bPaginate": false,
+                                    "info": true,
+                                    "filter": true,
+                                    "orderMulti": true,
+                                    "searching": false,
+                                    "scrollCollapse": true,
+                                    "scrollX": true, //true
+                                    "scrollY": 'calc(100vh - 277px)',
+                                    "ordering": false,
+
+
+                                });
+                            var TotalCount = table.rows().count();
+                            $("#sequencePartial_next").attr('onClick', 'PagingPartial("Next",' + TotalCount + ');');
+                            $("#sequencePartial_length select").change(function () {
+                                OnPageRecords = $(this).children("option:selected").val();
+                                $("#sequencePartial_length select").attr('onClick', 'PagingPartial("OnPageRecords",' + TotalCount + ');');
+                            });
+                            $("#sequencePartial_length select").attr('id', 'SelectId');
+
+                            var paging = $("#sequencePartial_info").text();
+                            var res = paging.split(" to");
+                            var pagInitialNum = res[0].split(" ");
+                            var pagLastNum = res[1].split(" of");
+                            if (pagInitialNum[1] == 1) {
+                                $("#sequencePartial_previous").hide();
+                            }
+                            if (TotalCount == pagLastNum[0]) {
+                                $("#sequencePartial_next").hide();
+
+                            }
+
+                        },
+                        complete: function () {
+                            $(".loader").hide('slow');
+                        },
+                        error: function (jqXHR, exception) {
+                            //ErrorFunc(jqXHR, exception);
+                        }
+
+                    });
+
+    }
+
+    function MoveDown(id, SeqIdSwap, rowid, SequenceStr) {
+        rowid = parseInt(rowid) + 1;
+        var SeqIdSwapWith = $("#seq_" + rowid + "").text();
+        var SwapWithColumnID = $("#SwapWithID_" + rowid + "").text();
+        var OnPageRecords = $("#SelectId option:selected").val();
+
+        $(".loader").show();
+
+        $.ajax({
+                        type: "Post",
+                        url: '@Url.Action("UpdateSequence", "Sequencing")',
+                         data: { "SeqIdSwapWith": SeqIdSwapWith, "SeqIdSwap": SeqIdSwap, "SwapColumnID": id, "SwapWithColumnID": SwapWithColumnID, "SequenceStr": SequenceStr },
+                        success: function (resp) {
+                            $("#ViewId").html(resp);
+                            $('#sequence').hide();
+                            var table = $("#sequencePartial").DataTable
+                                ({
+                                    "bPaginate": false,
+                                    "info": true,
+                                    "filter": true,
+                                    "orderMulti": true,
+                                    "searching": false,
+                                    "scrollCollapse": true,
+                                    "scrollX": true, //true
+                                    "scrollY": 'calc(100vh - 277px)',
+                                    "ordering": false,
+
+                                });
+                            var TotalCount = table.rows().count();
+                            $("#sequencePartial_next").attr('onClick', 'PagingPartial("Next",' + TotalCount + ');');
+                            $("#sequencePartial_length select").change(function () {
+                                OnPageRecords = $(this).children("option:selected").val();
+                                $("#sequencePartial_length select").attr('onClick', 'PagingPartial("OnPageRecords",' + TotalCount + ');');
+                            });
+                            $("#sequencePartial_length select").attr('id', 'SelectId');
+                            var paging = $("#sequencePartial_info").text();
+                            var res = paging.split(" to");
+                            var pagInitialNum = res[0].split(" ");
+                            var pagLastNum = res[1].split(" of");
+
+                            if (pagInitialNum[1] == 1) {
+                                $("#sequencePartial_previous").hide();
+                            }
+                            if (TotalCount == pagLastNum[0]) {
+                                $("#sequencePartial_next").hide();
+
+                            }
+
+                        },
+                        complete: function () {
+                            $(".loader").hide('slow');
+                        },
+                        error: function (jqXHR, exception) {
+                            //ErrorFunc(jqXHR, exception);
+                        }
+
+                    });
+
+    }
+
+
+
+</script>
+<script>
+    function ErrorFunc(jqXHR, exception) {
+        if (jqXHR.status === 0) {
+            alert('Not connect.\n Verify Network.');
+        } else if (jqXHR.status == 404) {
+            alert('Requested page found. [404]');
+        } else if (jqXHR.status == 500) {
+            alert('Internal Server Error [500]');
+        } else if (exception === 'parsererror') {
+            window.location.href = "@Url.Action("Login", "Account")";
+        } else if (exception === 'timeout') {
+            alert('Time out error.');
+        } else if (exception === 'abort') {
+            alert('Ajax request aborted.');
+        } else {
+            alert('Uncaught Error.\n' + jqXHR.responseText);
+        }
+    }
+</script>

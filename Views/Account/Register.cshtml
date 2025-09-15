@@ -1,0 +1,450 @@
+﻿@model InfoJoy.WebUI.Models.RegisterViewModel
+@{
+    ViewBag.Title = "Register";
+}
+@{
+    Layout = "~/Views/Shared/_NewLoginLayout.cshtml";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    <title>Registration &mdash; </title>
+
+    <!-- General CSS Files -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+
+  
+    <!-- Template CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+
+<body>
+    <div id="app">
+        <section class="section">
+            <div class="container mt-5" style="background-image: url('../assets/img/web/bg1.png');background-size:cover;">
+                <div class="row">
+                    <div class="col-8 offset-sm-3">
+                        <div class="login-brand">
+                            <img src="../assets/img/web/logo.png" alt="logo" width="200" class="">
+                        </div>
+
+                        <div class="card card-primary" style="min-width:850px;">
+                            <div class="card-header"><h4>Registration</h4></div>
+                            <div style="width:100%;">
+                                @*<div style="float:right;position:relative;bottom:-100px;">
+                                    <img src="../assets/img/web/login1.png" alt="login">
+                                </div>*@
+                                <div class="card-body">
+                                    <ul class="nav nav-pills" id="myTab3" role="tablist" style="margin-left:30px;">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" id="home-tab3" data-toggle="tab" href="#Sub-info-div" role="tab" aria-controls="home" aria-selected="true">Information</a>
+                                        </li>
+                                     
+                                        <li class="nav-item" style="display:none;">
+                                            <a class="nav-link" id="profile-tab3" data-toggle="tab"    role="tab" aria-controls="profile" aria-selected="false" onclick="validatefields()">Subscription</a>
+                                        </li>
+                                     
+
+                                    </ul>
+                                    @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "", role = "form", id="regform" }))
+                                    {
+                                        <div class="form-group">
+                                            @Html.AntiForgeryToken()
+                                            @Html.ValidationSummary("", new { @class = "text-danger small" })
+                                        </div>
+                                        <div class="tab-content" id="myTabContent2">
+                                            
+                                            <div class="tab-pane fade show active col-4" id="Sub-info-div" role="tabpanel" aria-labelledby="home-tab3">
+                                                <div style="float:right;position:relative;width:0%;">
+                                                    <img src="../assets/img/web/login1.png" alt="login">
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-5">
+                                                        <!--<label for="first_name">First Name</label>-->
+                                                        <select class="form-control selectric">
+                                                            <option>Mr.</option>
+                                                            <option>Mrs.</option>
+                                                            <option>Ms.</option>
+
+                                                        </select>
+                                                    </div>
+
+
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="input-group">
+                                                        <!--<label for="first_name">First Name</label>-->
+                                                        <input id="FirstName" type="text" class="form-control" name="FirstName" placeholder="First Name" min="2" maxlength="50" autofocus required>
+                                                        <div class="input-group-append">
+                                                            <div class="input-group-text">
+                                                                <i class="fas fa-asterisk" style="color:red;width:10px;height:10px;font-size:10px;"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div id="Fno" hidden>
+                                                        <p class="small text-danger">Invalid First Name </p>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <!--<label for="last_name">Last Name</label>-->
+                                                    <input id="LastName" type="text" class="form-control" placeholder="Last Name" name="LastName" min="2" maxlength="50">
+                                                    <div id="Lno" hidden>
+                                                        <p class="small text-danger">Invalid Last Name </p>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <!--<label for="email">Email</label>-->
+                                                    <input id="Phone" type="text" class="form-control" placeholder="Phone" name="phone" maxlength="15">
+                                                   
+                                                       
+                                                        <div id="Pno" hidden>
+                                                            <p class="small text-danger">Invalid Phone Number</p>
+                                                      
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="input-group">
+                                                        <input type="email" class="form-control" id="Email" placeholder="Email" name="email" maxlength="50" required />
+                                                        <div class="input-group-append">
+                                                            <div class="input-group-text">
+                                                                <i class="fas fa-asterisk" style="color:red;width:10px;height:10px;font-size:10px;"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @*<span id="spanEmail" class="fa fa-asterisk fa-control-align text-danger"></span>*@
+                                                    <div id="Eno" hidden>
+                                                        <p class="small text-danger">Invalid Email</p>
+                                                    </div>
+                                                    <div id="Emailregistered" hidden>
+                                                        <p class="small text-danger">An User with same email already registered</p>
+                                                    </div>
+                                                    <input type="hidden" class="form-control" id="IsEmailRegister" value="false" placeholder="Email" maxlength="50" />
+
+                                                    <!--<label for="email">Email</label>-->
+                                                    @*<input id="email" type="email" class="form-control" placeholder="Email" name="email" required>
+                <div class="invalid-feedback">
+                </div>*@
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="form-group col-12">
+                                                        <!--<label for="password" class="d-block">Password</label>-->
+                                                        <div class="input-group">
+                                                            <input id="password" type="password" class="form-control pwstrength" data-indicator="pwindicator" placeholder="Password" name="password" required>
+                                                            <div class="input-group-append">
+                                                                <div class="input-group-text">
+                                                                    <i class="fas fa-asterisk" style="color:red;width:10px;height:10px;font-size:10px;"></i>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div id="Passno" hidden>
+                                                            <span id="spanconfirmpass" class="fa-control-align text-danger"></span>
+                                                            <p class="small text-danger">Invalid Password.</p>
+                                                        </div>
+                                                        <div id="pwindicator" class="pwindicator">
+                                                            <div class="bar"></div>
+                                                            <div class="label"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-12">
+                                                        <div class="input-group">
+                                                            <!--<label for="password2" class="d-block">Password Confirmation</label>-->
+                                                            @*<input id="confirmpass" type="password" class="form-control" placeholder="Password Confirmation" name="password-confirm">*@
+                                                            <input type="password" class="form-control" id="confirmpass" onkeyup="KeyupPass()" name="ConfirmPassword" placeholder="Confirm Password" maxlength="20" required>
+                                                            <div class="input-group-append">
+                                                                <div class="input-group-text">
+                                                                    <i class="fas fa-asterisk" style="color:red;width:10px;height:10px;font-size:10px;"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div id="PassError" hidden>
+                                                            <span id="spanconfirmpass" class="fa-control-align text-danger"></span>
+                                                            <p class="small text-danger">Password and confirm password does not match.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                                @*<div class="form-group" style="margin-left:25px;">
+                <div class="custom-control custom-checkbox">
+                    <input type="checkbox" name="agree" class="custom-control-input" id="agree">
+                    <label class="custom-control-label" for="agree">I agree with the terms and conditions</label>
+                </div>
+            </div>*@
+
+                                            <div class="form-group">
+                                                <a class="btn btn-primary btn-lg btn-block" id="gotosub" data-toggle="tab" href="#Sub-plan-div" role="tab" aria-controls="profile" aria-selected="false" hidden>Next</a>
+                                                <a class="btn btn-primary btn-lg btn-block" id="profile-tab3" data-toggle="tab" onclick="validatefields()"  aria-controls="profile" aria-selected="false"><span style="color:#fff;">Next</span></a>
+
+                                                @*<button type="submit" class="btn btn-primary btn-lg btn-block">
+            Register
+        </button>*@
+                                            </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="Sub-plan-div" role="tabpanel" aria-labelledby="profile-tab3">
+
+
+                                                <div class="df-switch">
+                                                    <button type="button" class="btn btn-lg btn-toggle" data-toggle="button" aria-pressed="false" autocomplete="off" id="toggle-trigger"onclick="btntoggle()">
+                                                        <div class="inner-handle"></div>
+                                                        <div class="handle"></div>
+                                                    </button>
+                                                </div>
+                                                <div class="row" style="margin-right:auto;margin-left:auto;">
+                                                    @foreach (var item in Model.PlanDetails)
+                                                    {
+                                                        if (item.Price != 0 && !item.IsCustomPlan && item.IsMonthlyPlan)
+                                                        {
+                                                            <div class="col-4 monthlydiv">
+                                                                <div class="pricing" id="@item.SubscriptionMasterID">
+
+                                                                    <div class="pricing-title">
+                                                                        @item.SubscriptionName
+                                                                    </div>
+                                                                    <div class="pricing-padding">
+
+                                                                        <div class="pricing-price">
+                                                                            <div>@item.Price</div>
+                                                                            <div>per month</div>
+                                                                        </div>
+                                                                        <div class="pricing-details">
+                                                                            <div class="pricing-item">
+                                                                                <div class="pricing-item-icon"><i class="fas fa-dollar-sign"></i></div>
+                                                                                <div class="pricing-item-label">@item.CreditPerCycle credits</div>
+                                                                            </div>
+                                                                            <div class="pricing-item">
+                                                                                <div class="pricing-item-icon"><i class="fas fa-user"></i></div>
+                                                                                @if (@item.UserLimit == 1)
+                                                                                {
+                                                                                    <div class="pricing-item-label">Single user</div>
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    <div class="pricing-item-label">Multiple user</div>
+                                                                                }
+                                                                            </div>
+
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="pricing-cta">
+                                                                        <a onclick="RegisterUserTenant(@item.SubscriptionMasterID)">Subscribe <i class="fas fa-arrow-right"></i></a>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                        else if (item.Price != 0 && !item.IsCustomPlan && item.IsAnnualPlan)
+                                                        {
+                                                            <div class="col-4 yearlydiv" hidden>
+                                                                <div class="pricing" id="@item.SubscriptionMasterID">
+
+                                                                    <div class="pricing-title">
+                                                                        @item.SubscriptionName
+                                                                    </div>
+                                                                    <div class="pricing-padding">
+
+                                                                        <div class="pricing-price">
+                                                                            <div>@item.Price</div>
+                                                                            <div>per year</div>
+                                                                        </div>
+                                                                        <div class="pricing-details">
+                                                                            <div class="pricing-item">
+                                                                                <div class="pricing-item-icon"><i class="fas fa-dollar-sign"></i></div>
+                                                                                <div class="pricing-item-label">@item.CreditPerCycle credits</div>
+                                                                            </div>
+                                                                            <div class="pricing-item">
+                                                                                <div class="pricing-item-icon"><i class="fas fa-user"></i></div>
+                                                                                @if (@item.UserLimit == 1)
+                                                                                {
+                                                                                    <div class="pricing-item-label">Single user</div>
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    <div class="pricing-item-label">Multiple user</div>
+                                                                                }
+                                                                            </div>
+
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="pricing-cta">
+                                                                        <a onclick="RegisterUserTenant(@item.SubscriptionMasterID)">Subscribe <i class="fas fa-arrow-right"></i></a>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    }
+                                                </div>
+
+                                                <div class="row">
+                                                    @foreach (var item in Model.PlanDetails)
+                                                    {
+                                                        if (item.Price != 0 && !item.IsCustomPlan)
+                                                        {
+
+
+                                                            <div class="col-4 divall" id="@item.SubscriptionMasterID" hidden>
+                                                                <div class="pricing">
+                                                                    <div class="pricing-title">
+                                                                        @item.SubscriptionName
+                                                                    </div>
+                                                                    <div class="pricing-padding">
+                                                                        <div class="pricing-price">
+                                                                            <div> @item.Price</div>
+                                                                            @if (item.IsMonthlyPlan)
+                                                                            {
+                                                                                <div>per month</div>
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <div>per year</div>
+                                                                            }
+
+                                                                        </div>
+                                                                        <div class="pricing-details">
+                                                                            <div class="pricing-item">
+                                                                                <div class="pricing-item-icon"><i class="fas fa-dollar-sign"></i></div>
+                                                                                <div class="pricing-item-label">@item.CreditPerCycle</div>
+                                                                            </div>
+                                                                            <div class="pricing-item">
+                                                                                <div class="pricing-item-icon"><i class="fas fa-user"></i></div>
+                                                                                @if (@item.UserLimit == 1)
+                                                                                {
+                                                                                    <div class="pricing-item-label">Single user</div>
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    <div class="pricing-item-label">Multiple user</div>
+                                                                                }
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="pricing-cta">
+                                                                        <a onclick="RegisterUserTenant(@item.SubscriptionMasterID)">Subscribe <i class="fas fa-arrow-right"></i></a>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+
+
+                                                        }
+                                                    }
+
+
+                                                </div>
+                                                <input type="hidden" id="selectedplanid" name="SubscriptionMasterId">
+
+                                                <div class="form-group">
+                                                    <button type="button" onclick="RegisterUserTenant('1')"class="btn btn-primary btn-lg btn-block" tabindex="4">
+                                                        Skip
+                                                    </button>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+
+
+
+
+    </div>
+
+    <!-- General JS Scripts -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.nicescroll/3.7.6/jquery.nicescroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+    <script src="../assets/js/stisla.js"></script>
+
+    <!-- JS Libraies -->
+    <!-- Template JS File -->
+    <script src="../assets/js/scripts.js"></script>
+    <script src="../assets/js/custom.js"></script>
+
+    <!-- Page Specific JS File -->
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+    .middle-box-main {
+        /*width: 600px;*/
+        padding: 1% 2%;
+    }
+
+    .form-fa-control-align .fa-control-align {
+        font-size: 6px;
+        top: 0px;
+    }
+
+    .checkbox label .toggle, .checkbox-inline .toggle {
+        margin-left: 0px !important;
+    }
+</style>
+<link href="~/Content/plugins/steps/jquery.steps.css" rel="stylesheet" />
+
+<div class="ibox ibox-custom">
+    <div class="loader" hidden></div>
+    <div class="ibox-content">
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+
+

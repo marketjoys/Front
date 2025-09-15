@@ -1,0 +1,762 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title - Infojoy</title>
+    @Styles.Render("~/bundle/css")
+    @Styles.Render("~/bundle/dataTables")
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700&display=swap" rel="stylesheet">
+    <link href="~/Content/img/favicon.png" rel="icon" type="image/png" sizes="50x50">
+  
+   
+        <link href="~/Content/css/@HttpContext.Current.Session["UserTheme"].ToString()" id="themeCSS" rel="stylesheet" />
+
+        @*<link href="@HttpContext.Current.Session["UserTheme"]" id="themeCSS" rel="stylesheet" />*@
+    
+    <!-- js files here -->
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/Jsplugins")
+    @RenderSection("scripts", required: false)
+
+</head>
+<body class="mini-navbar theme-default">
+    <div id="wrapper">
+        <nav class="navbar-default navbar-static-side" role="navigation">
+            <div class="sidebar-collapse">
+
+                <ul class="nav" id="side-menu">
+
+                    <li class="nav-header">
+                        <!--large view-->
+                        <div class="logo profile-element">
+                            <img src="~/Content/img/logo-inside.png" class="">
+                        </div>
+                        <!--responsive view-->
+                        <div class="logo-element">
+                            <img src="~/Content/img/logo-inside.png" class="">
+                        </div>
+                    </li>
+
+                    @if (@HttpContext.Current.Session["UserRole"].ToString().Equals("SuperAdmin"))
+                    {
+
+                        <li id="Dashboard">
+                            <a href="~/Dashboard/DashboardView">
+                                <i class="fa fa-dashboard"></i>
+                                <span class="nav-label" title="Dashboard">Dashboard</span>
+                            </a>
+                        </li>
+                        <li id="Contacts">
+                            <a href="~/Search/SearchView">
+                                <i class="fa fa-address-book"></i>
+                                <span class="nav-label" title="Contact">Contacts</span>
+                            </a>
+                        </li>
+                        <li id="Accounts">
+                            <a href="~/Search/AccountSearchView">
+                                <i class="fa fa-building"></i>
+                                <span class="nav-label" title="Account">Accounts</span>
+                            </a>
+                        </li>
+                        <li id="UploadFile">
+                            <a href="~/LeadUpload/UploadFile">
+                                <i class="fa fa-cloud-upload"></i>
+                                <span class="nav-label" title="Upload">Upload</span>
+                            </a>
+                        </li>
+
+                        <li id="History">
+                            <a href="~/FileUploadHistory/GetFileUploadHistory">
+                                <i class="fa fa-history"></i>
+                                <span class="nav-label" title="History">File History</span>
+                            </a>
+                        </li>
+                        if (@HttpContext.Current.Session["EnableDownload"].ToString().ToLower().Equals("true"))
+                        {
+                        <li id="MyDownload">
+                            <a href="~/MyDownloads/GetMyDownload">
+                                <i class="fa fa-cloud-download"></i>
+                                <span class="nav-label" title="Download">My Download</span>
+                            </a>
+                        </li>
+                        }
+
+                        <li id="Client">
+                            <a href="~/ClientList/ClientList">
+                                <i class="fa fa-users"></i>
+                                <span class="nav-label" title="Client">Exchange List</span>
+                            </a>
+                        </li>
+
+                        <li id="Sequence">
+                            <a href="~/Sequencing/sequencing">
+                                <i class="fa fa-list-ol"></i>
+                                <span class="nav-label" title="Sequencing">Sequencing</span>
+                            </a>
+                        </li>
+
+                    }
+                    else
+                    {
+                        <li id="User-Dashboard">
+                            <a href="~/DashboardUser/UserDashboardView">
+                                <i class="fa fa-dashboard"></i>
+                                <span class="nav-label" title="Dashboard">Dashboard</span>
+                            </a>
+                        </li>
+                        <li id="User-Contacts">
+                            <a href="~/UserSearch/UserSearchView">
+                                <i class="fa fa-address-book"></i>
+                                <span class="nav-label" title="Contact">Contacts</span>
+                            </a>
+                        </li>
+                        <li id="User-Accounts">
+                            <a href="~/UserSearch/AccountUserSearchView">
+                                <i class="fa fa-building"></i>
+                                <span class="nav-label" title="Account">Accounts</span>
+                            </a>
+                        </li>
+                        <!--<li id="User-Prospector">
+                            <a href="~/UserSearch/UserSearchView">
+                                <i class="fa fa-bullseye"></i>
+                                <span class="nav-label" title="Prospector">Prospector</span>
+                            </a>
+                        </li>-->
+                        <li id="User-Exchange">
+                            <a href="~/ExchangeData/UserExchangeData">
+                                <i class="fa fa-exchange"></i>
+                                <span class="nav-label" title="Exchange">Exchange &nbsp; &nbsp; Data &nbsp; &nbsp;</span>
+                            </a>
+                        </li>
+
+                        <li id="User-SuppressionUpload">
+                            <a href="~/Suppression/UploadSuppression">
+                                <i class="fa fa-cloud-upload"></i>
+                                <span class="nav-label" title=" Upload Suppression">Upload Suppression</span>
+                            </a>
+                        </li>
+
+                        <li id="User-SuppressionList">
+                            <a href="~/Suppression/DisplaySuppression">
+                                <i class="fa fa-crosshairs"></i>
+                                <span class="nav-label" title="Suppression List">Suppression List</span>
+                            </a>
+                        </li>
+                        @*<li id="User-Suppression">
+                                <a href="#">
+                                    <i class="fa fa-crosshairs"></i>
+                                    <span class="nav-label" title="Suppression">Suppression List</span>
+                                    <span class="fa arrow"></span>
+                                </a>
+                                <ul class="nav nav-second-level">
+                                    <li>
+                                        <a href="~/Suppression/Suppression">Upload File</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">Suppression List</a>
+                                    </li>
+                                </ul>
+                            </li>*@
+                        <li id="User-Mylist">
+                            <a href="~/MyList/ListView">
+                                <i class="fa fa-list-alt"></i>
+                                <span class="nav-label" title="List">My List</span>
+                            </a>
+                        </li>
+                        <li id="User-Mysearch">
+                            <a href="~/MySearch/Searches">
+                                <i class=" fa fa-search"></i>
+                                <span class="nav-label" title="Searches">My Searches</span>
+                            </a>
+                        </li>
+                        <li id="User-Download">
+                            <a href="~/DownloadHistory/GetDownloadHistory">
+                                <i class="fa fa-cloud-download"></i>
+                                <span class="nav-label" title="Download">My Downloads</span>
+                            </a>
+                        </li>
+
+                   
+
+                    }
+                </ul>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="gray-bg dashbard-1">
+
+            @*top navbar start here*@
+            <div class="row border-bottom">
+                <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
+
+                    <div class="navbar-header toggle-height">
+                        @*<a class="navbar-minimalize minimalize-styl-2" href="#">
+                                <i class="fa fa-bars"></i>
+                            </a>*@
+                        @*<form role="search" class="navbar-form-custom" method="post" action="#">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Search for something..." class="form-control" name="top-search" id="top-search">
+                                </div>
+                            </form>*@
+                    </div>
+
+                    @using Microsoft.AspNet.Identity
+                    @if (Request.IsAuthenticated)
+                    {
+                        using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                        {
+                            @Html.AntiForgeryToken()
+
+                            var item = @HttpContext.Current.Session["LastLogin"].ToString();
+                            var Credits = @HttpContext.Current.Session["AvailableCredit"].ToString();
+                            <ul class="nav navbar-top-links navbar-right">
+                                <li>                                   
+                                    <a><small>Last Login @item</small></a>
+                                </li>
+
+                                @if (@HttpContext.Current.Session["UserRole"].ToString().Equals("Admin") || @HttpContext.Current.Session["UserRole"].ToString().Equals("User"))
+                                {
+                                    <li>
+                                        <a id="AvlblCreditId"><small>Available Credit @Credits</small></a>
+                                    </li>
+                                }
+                               
+                                @*notification start here*@
+                                <li class="dropdown">
+                                    <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#" onclick="GetNotifications()">
+                                        <i class="fa fa-bell font-size-20"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-messages info-notify">
+                                        <li id="notiId">
+                                            <div class="dropdown-messages-box">
+                                                <div class="notify-icon">
+                                                    <i class="fa fa-address-book-o"></i>
+                                                </div>
+                                                <div class="notify-desc" id="DateTimeId">
+                                                    <p class="text-muted small text-right">
+                                                        <i class="fa fa-calendar-check-o text-primary"></i>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="text-center link-block">
+                                                <a href="~/Notification/NotificationView">
+                                                    <strong>See All Notifications</strong>
+                                                    <i class="fa fa-angle-right"></i>
+                                                </a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </li>
+                                @*notification start here*@
+
+                                <li class="dropdown">
+                                    <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
+                                        <i class="fa fa-user-circle font-size-20"></i>
+                                    </a>
+                                    <ul class="dropdown-menu animated fadeInRight m-t-xs">
+                                        <li class="heading">
+                                            @HttpContext.Current.Session["UserName"].ToString()
+                                        </li>
+
+                                        @if (@HttpContext.Current.Session["UserRole"].ToString().Equals("SuperAdmin"))
+                                        {
+                                            <li>
+                                                <a href="~/UserProfile/UserProfile">
+                                                    <i class="fa fa-user right-mar-5"></i>
+                                                    My Profile
+                                                </a>
+                                            </li>
+                                             if (@HttpContext.Current.Session["IsPaymentSummaryEnable"].Equals(true))
+                                            {
+                                                <li>
+                                                    <a href="~/UserProfile/GetCustomerReportDashboard">
+                                                        <i class="fa fa-dollar right-mar-5"></i>
+                                                        Payment Summary
+                                                    </a>
+                                                </li>
+
+                                            }
+
+                                        }
+                                        else
+                                        {
+                                            <li>
+                                                <a href="~/UserProfileUser/UserProfile">
+                                                    <i class="fa fa-user right-mar-5"></i>
+                                                    My Profile
+                                                </a>
+                                            </li>
+                                            if (@HttpContext.Current.Session["IsOwner"].Equals(true))
+                                            {
+                                                <li>
+                                                    <a href="~/updatePlan/updatePlan">
+                                                        <i class="fas fa-file-invoice-dollar right-mar-5"></i>
+                                                        Billing
+                                                    </a>
+                                                </li>
+                                            }
+                                        }
+                                        @*@if (@HttpContext.Current.Session["UserRole"].ToString().Equals("SuperAdmin"))
+        {
+            <li>
+                <a href="~/UserProfile/UserProfile">
+                    <i class="fa fa-unlock-alt right-mar-5"></i>
+                    Change Password
+                </a>
+            </li>
+        }
+        else
+        {
+            <li>
+                <a href="~/UserProfileUser/UserProfile">
+                    <i class="fa fa-unlock-alt right-mar-5"></i>
+                    Change Password</a>
+            </li>
+        }*@
+
+                                        @*@if (@HttpContext.Current.Session["UserRole"].ToString().Equals("Admin"))
+        {
+            <li>
+                <a href="~/UserProfileUser/UserProfile">
+                    <i class="fa fa-user-plus right-mar-5"></i>
+                    Add User
+                </a>
+            </li>
+            <li>
+                <a href="~/UserProfileUser/UserProfile">
+                    <i class="fa fa-users right-mar-5"></i>
+                    User List
+                </a>
+            </li>
+        }*@
+
+                                        @*@if (@HttpContext.Current.Session["UserRole"].ToString().Equals("Admin"))
+        {
+            <li>
+                <a href="~/MyList/ListView">
+                    <i class="fa fa-list-alt right-mar-5"></i>
+                    My List
+                </a>
+            </li>
+            <li>
+                <a href="~/DownloadHistory/GetDownloadHistory">
+                    <i class="fa fa-cloud-download right-mar-5"></i>
+                    My Download
+                </a>
+            </li>
+        }*@
+
+                                        <li>
+                                            <a href="javascript:document.getElementById('logoutForm').submit()">
+                                                <i class="fa fa-power-off right-mar-5"></i> Log out
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        }
+                    }
+                    else
+                    {
+                        <ul class="nav navbar-top-links navbar-right">
+                            <li>@Html.ActionLink("Register", "Register", "Account", routeValues: null, htmlAttributes: new { id = "registerLink" })</li>
+                            <li>@Html.ActionLink("Log in", "Login", "Account", routeValues: null, htmlAttributes: new { id = "loginLink" })</li>
+                        </ul>
+                    }
+
+                </nav>
+            </div>
+            @*top navbar end here*@
+
+            @*page header start here*@
+            @*<div class="row wrapper border-bottom white-bg page-heading">
+                    <div class="col-lg-12">
+                        <h2>Page Heading</h2>
+                        <ol class="breadcrumb">
+                            <li>
+                                <a>Forms</a>
+                            </li>
+                            <li class="active">
+                                <strong>File upload</strong>
+                            </li>
+                        </ol>
+                    </div>
+                </div>*@
+            @*page header start here*@
+
+
+            @*page body start here*@
+            <div class="wrapper wrapper-content">
+                @RenderBody()
+            </div>
+            @*page body end here*@
+
+            @*foote start here*@
+            <div class="footer text-center">
+                <span class="text-primary font-bold">
+                    Copyright © InfoJoy @DateTime.Now.Year.  All Right Reserved.
+                </span>
+            </div>
+            @*foote end here*@
+
+
+        </div>
+    </div>
+
+
+
+
+    <script src="https://kit.fontawesome.com/0d3038d040.js"></script>
+    <!--client menu-->
+    <script>
+        window.onload = function () {
+            var url = window.location.href;
+            /*admin menu start here*/
+            if (url.includes("Dashboard")) {
+                $('#Dashboard').addClass("active");
+                $('#Contacts').removeClass("active");
+                $('#Accounts').removeClass("active");
+                $('#UploadFile').removeClass("active");
+                $('#History').removeClass("active");
+                $('#Client').removeClass("active");
+                $('#MyDownload').removeClass("active");
+                $('#Sequence').removeClass("active");                
+            }
+            else if (url.includes("Search/SearchView")) {
+                $('#Dashboard').removeClass("active");
+                $('#Contacts').addClass("active");
+                $('#Accounts').removeClass("active");
+                $('#UploadFile').removeClass("active");
+                $('#History').removeClass("active");
+                $('#Client').removeClass("active");
+                $('#MyDownload').removeClass("active");
+                $('#Sequence').removeClass("active"); 
+            }
+            else if (url.includes("Search/AccountSearchView")) {
+                $('#Dashboard').removeClass("active");
+                $('#Contacts').removeClass("active");
+                $('#Accounts').addClass("active");
+                $('#UploadFile').removeClass("active");
+                $('#History').removeClass("active");
+                $('#Client').removeClass("active");
+                $('#MyDownload').removeClass("active");
+                $('#Sequence').removeClass("active"); 
+            }
+            else if (url.includes("LeadUpload")) {
+                $('#Dashboard').removeClass("active");
+                $('#Contacts').removeClass("active");
+                $('#Accounts').removeClass("active");
+                $('#UploadFile').addClass("active");
+                $('#History').removeClass("active");
+                $('#Client').removeClass("active");
+                $('#MyDownload').removeClass("active");
+                $('#Sequence').removeClass("active"); 
+            }
+            else if (url.includes("FileUploadHistory")) {
+                $('#Dashboard').removeClass("active");
+                $('#Contacts').removeClass("active");
+                $('#Accounts').removeClass("active");
+                $('#UploadFile').removeClass("active");
+                $('#History').addClass("active");
+                $('#Client').removeClass("active");
+                $('#MyDownload').removeClass("active");
+                $('#Sequence').removeClass("active"); 
+            }
+            else if (url.includes("ClientList")) {
+                $('#Dashboard').removeClass("active");
+                $('#Contacts').removeClass("active");
+                $('#Accounts').removeClass("active");
+                $('#UploadFile').removeClass("active");
+                $('#History').removeClass("active");
+                $('#Client').addClass("active");
+                $('#MyDownload').removeClass("active");
+                $('#Sequence').removeClass("active"); 
+            }
+            else if (url.includes("sequencing")) {
+                $('#Dashboard').removeClass("active");
+                $('#Contacts').removeClass("active");
+                $('#Accounts').removeClass("active");
+                $('#UploadFile').removeClass("active");
+                $('#History').removeClass("active");
+                $('#Client').removeClass("active");
+                $('#MyDownload').removeClass("active");
+                $('#Sequence').addClass("active"); 
+            }
+            else if (url.includes("MyDownloads")) {
+                $('#Dashboard').removeClass("active");
+                $('#Contacts').removeClass("active");
+                $('#Accounts').removeClass("active");
+                $('#UploadFile').removeClass("active");
+                $('#History').removeClass("active");
+                $('#Client').removeClass("active");
+                $('#MyDownload').addClass("active");
+                $('#Sequence').removeClass("active"); 
+            }
+            /*admin menu end here*/
+            /*client side menu */
+            /* else if (url.includes("UserDashboardView")) {
+                 $('#User-Dashborard').addClass("active");
+                 $('#User-Prospector').removeClass("active");
+                 $('#User-Exchange').removeClass("active");
+                 $('#User-SuppressionUpload').removeClass("active");
+                 $('#User-SuppressionList').removeClass("active");
+                 $('#User-Mylist').removeClass("active");
+                 $('#User-Mysearch').removeClass("active");
+                 $('#User-Download').removeClass("active");
+             }
+
+            else if (url.includes("UserSearch")) {
+                 $('#User-Dashborard').removeClass("active");
+                 $('#User-Prospector').addClass("active");
+                 $('#User-Exchange').removeClass("active");
+                 $('#User-SuppressionUpload').removeClass("active");
+                 $('#User-SuppressionList').removeClass("active");
+                 $('#User-Mylist').removeClass("active");
+                 $('#User-Mysearch').removeClass("active");
+                 $('#User-Download').removeClass("active");
+             }
+             else if (url.includes("ExchangeData")) {
+                 $('#User-Dashborard').removeClass("active");
+                 $('#User-Prospector').removeClass("active");
+                 $('#User-Exchange').addClass("active");
+                 $('#User-SuppressionUpload').removeClass("active");
+                 $('#User-SuppressionList').removeClass("active");
+                 $('#User-Mylist').removeClass("active");
+                 $('#User-Mysearch').removeClass("active");
+                 $('#User-Download').removeClass("active");
+             }
+             else if (url.includes("UploadSuppression")) {
+                 $('#User-Dashborard').removeClass("active");
+                 $('#User-Prospector').removeClass("active");
+                 $('#User-Exchange').removeClass("active");
+                 $('#User-SuppressionUpload').addClass("active");
+                 $('#User-SuppressionList').removeClass("active");
+                 $('#User-Mylist').removeClass("active");
+                 $('#User-Mysearch').removeClass("active");
+                 $('#User-Download').removeClass("active");
+             }
+             else if (url.includes("DisplaySuppression")) {
+                 $('#User-Dashborard').removeClass("active");
+                 $('#User-Prospector').removeClass("active");
+                 $('#User-Exchange').removeClass("active");
+                 $('#User-SuppressionUpload').removeClass("active");
+                 $('#User-SuppressionList').addClass("active");
+                 $('#User-Mylist').removeClass("active");
+                 $('#User-Mysearch').removeClass("active");
+                 $('#User-Download').removeClass("active");
+             }
+             else if (url.includes("MyList")) {
+                 $('#User-Dashborard').removeClass("active");
+                 $('#User-Prospector').removeClass("active");
+                 $('#User-Exchange').removeClass("active");
+                 $('#User-SuppressionUpload').removeClass("active");
+                 $('#User-SuppressionList').removeClass("active");
+                 $('#User-Mylist').addClass("active");
+                 $('#User-Mysearch').removeClass("active");
+                 $('#User-Download').removeClass("active");
+             }
+             else if (url.includes("MySearch")) {
+                 $('#User-Dashborard').removeClass("active");
+                 $('#User-Prospector').removeClass("active");
+                 $('#User-Exchange').removeClass("active");
+                 $('#User-SuppressionUpload').removeClass("active");
+                 $('#User-SuppressionList').removeClass("active");
+                 $('#User-Mylist').removeClass("active");
+                 $('#User-Mysearch').addClass("active");
+                 $('#User-Download').removeClass("active");
+             }
+             else if (url.includes("DownloadHistory")) {
+                 $('#User-Dashborard').removeClass("active");
+                 $('#User-Prospector').removeClass("active");
+                 $('#User-Exchange').removeClass("active");
+                 $('#User-SuppressionUpload').removeClass("active");
+                 $('#User-SuppressionList').removeClass("active");
+                 $('#User-Mylist').removeClass("active");
+                 $('#User-Mysearch').removeClass("active");
+                 $('#User-Download').addClass("active");
+             }*/
+        }
+    @*</script>
+    <script>*@
+        /*client side menu start here*/
+        $(window).on("load", function () {
+            var url = window.location.href;
+            if (url.includes("UserDashboardView")) {
+                $('#User-Dashboard').addClass("active");
+                $('#User-Contacts').removeClass("active");
+                $('#User-Accounts').removeClass("active");
+                $('#User-Exchange').removeClass("active");
+                $('#User-SuppressionUpload').removeClass("active");
+                $('#User-SuppressionList').removeClass("active");
+                $('#User-Mylist').removeClass("active");
+                $('#User-Mysearch').removeClass("active");
+                $('#User-Download').removeClass("active");
+            }
+            else if (url.includes("UserSearch/UserSearchView")) {
+                $('#User-Dashboard').removeClass("active");
+                $('#User-Contacts').addClass("active");
+                $('#User-Accounts').removeClass("active");
+                $('#User-Exchange').removeClass("active");
+                $('#User-SuppressionUpload').removeClass("active");
+                $('#User-SuppressionList').removeClass("active");
+                $('#User-Mylist').removeClass("active");
+                $('#User-Mysearch').removeClass("active");
+                $('#User-Download').removeClass("active");
+            }
+            else if (url.includes("UserSearch/AccountUserSearchView")) {
+                $('#User-Dashboard').removeClass("active");
+                $('#User-Contacts').removeClass("active");
+                $('#User-Accounts').addClass("active");
+                $('#User-Exchange').removeClass("active");
+                $('#User-SuppressionUpload').removeClass("active");
+                $('#User-SuppressionList').removeClass("active");
+                $('#User-Mylist').removeClass("active");
+                $('#User-Mysearch').removeClass("active");
+                $('#User-Download').removeClass("active");
+            }
+            else if (url.includes("ExchangeData/UserExchangeData")) {
+                $('#User-Dashboard').removeClass("active");
+                $('#User-Contacts').removeClass("active");
+                $('#User-Accounts').removeClass("active");
+                $('#User-Exchange').addClass("active");
+                $('#User-SuppressionUpload').removeClass("active");
+                $('#User-SuppressionList').removeClass("active");
+                $('#User-Mylist').removeClass("active");
+                $('#User-Mysearch').removeClass("active");
+                $('#User-Mysearch').removeClass("active");
+                $('#User-Download').removeClass("active");
+            }
+            else if (url.includes("UploadSuppression")) {
+                $('#User-Dashboard').removeClass("active");
+                $('#User-Contacts').removeClass("active");
+                $('#User-Accounts').removeClass("active");
+                $('#User-Exchange').removeClass("active");
+                $('#User-SuppressionUpload').addClass("active");
+                $('#User-SuppressionList').removeClass("active");
+                $('#User-Mylist').removeClass("active");
+                $('#User-Mysearch').removeClass("active");
+                $('#User-Download').removeClass("active");
+            }
+            else if (url.includes("DisplaySuppression")) {
+                $('#User-Dashboard').removeClass("active");
+                $('#User-Contacts').removeClass("active");
+                $('#User-Accounts').removeClass("active");
+                $('#User-Exchange').removeClass("active");
+                $('#User-SuppressionUpload').removeClass("active");
+                $('#User-SuppressionList').addClass("active");
+                $('#User-Mylist').removeClass("active");
+                $('#User-Mysearch').removeClass("active");
+                $('#User-Download').removeClass("active");
+            }
+            else if (url.includes("MyList")) {
+                $('#User-Dashboard').removeClass("active");
+                $('#User-Contacts').removeClass("active");
+                $('#User-Accounts').removeClass("active");
+                $('#User-Exchange').removeClass("active");
+                $('#User-SuppressionUpload').removeClass("active");
+                $('#User-SuppressionList').removeClass("active");
+                $('#User-Mylist').addClass("active");
+                $('#User-Mysearch').removeClass("active");
+                $('#User-Download').removeClass("active");
+            }
+            else if (url.includes("MySearch")) {
+                $('#User-Dashboard').removeClass("active");
+                $('#User-Contacts').removeClass("active");
+                $('#User-Accounts').removeClass("active");
+                $('#User-Exchange').removeClass("active");
+                $('#User-SuppressionUpload').removeClass("active");
+                $('#User-SuppressionList').removeClass("active");
+                $('#User-Mylist').removeClass("active");
+                $('#User-Mysearch').addClass("active");
+                $('#User-Download').removeClass("active");
+            }
+            else if (url.includes("DownloadHistory")) {
+                $('#User-Dashboard').removeClass("active");
+                $('#User-Contacts').removeClass("active");
+                $('#User-Accounts').removeClass("active");
+                $('#User-Exchange').removeClass("active");
+                $('#User-SuppressionUpload').removeClass("active");
+                $('#User-SuppressionList').removeClass("active");
+                $('#User-Mylist').removeClass("active");
+                $('#User-Mysearch').removeClass("active");
+                $('#User-Download').addClass("active");
+            }
+        });
+        /*client side menu end here*/
+
+
+
+    </script>
+    <!--client menu-->
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $(".themeChange").click(function () {
+                var btncolor = $(this).val();
+                
+                if (btncolor == "blue") {
+                    $("#themeCSS").attr("href", "/Content/css/Blue.css");
+                }
+                else if (btncolor == "yellow") {
+                    $("#themeCSS").attr("href", "/Content/css/Yellow.css");
+                }
+                else if (btncolor == "dark") {
+                    $("#themeCSS").attr("href", "/Content/css/Dark.css"); 
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
+<script>
+    function GetNotifications() {
+
+        $.ajax({
+             type: "Post",
+             url: '@Url.Action("GetNotifications", "Notification")',
+            success: function (resp) {
+                var json = $.parseJSON(resp);
+                var arr = []; var str = "";
+                $.each(json, function (index, val) {
+                    if (val != null) {
+                        var splitDesc = val.ActivityDescription.split(',');                       
+                        str = '<li><div class="dropdown-messages-box"><div class="notify-icon"><i class="fa fa-file"></i></div><div class="notify-desc"><p><strong>' + splitDesc[0] + '</strong>' + splitDesc[1]  + '</p><p class="text-muted small text-right"><i class="fa fa-calendar-check-o text-primary"></i>' + val.CreatedOnUtc + ' </p></div></div></li>';
+                        var divider = '<li class="divider"></li>';
+                        arr.push(str);
+                    }
+                });
+                $("li#notiId").html(arr);
+
+                },
+                error: function (jqXHR, exception) {
+                    if (jqXHR.status === 0) {
+                        alert('Not connect.\n Verify Network.');
+                    } else if (jqXHR.status == 404) {
+                        alert('Requested page found. [404]');
+                    } else if (jqXHR.status == 500) {
+                        alert('Internal Server Error [500]');
+                    } else if (exception === 'parsererror') {
+                        alert('Requested JSON parse failed.');
+                    } else if (exception === 'timeout') {
+                        alert('Time out error.');
+                    } else if (exception === 'abort') {
+                        alert('Ajax request aborted.');
+                    } else {
+                        alert('Uncaught Error.\n' + jqXHR.responseText);
+                    }
+                }
+        });
+    }
+</script>

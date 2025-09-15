@@ -1,0 +1,1385 @@
+﻿@model InfoJoy.WebUI.Models.SuppressionListModel
+@{
+    ViewBag.Title = "Suppression";
+}
+
+@{
+    Layout = "~/Views/Shared/_InfoJoyLayout.cshtml";
+}
+<div id="overlay">
+    <div class="cv-spinner">
+        <span class="spinner"></span>
+    </div>
+</div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- General CSS Files -->
+
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    <title>Dashboard &mdash; InfoJoy</title>
+
+
+
+    <link href="~/assets/js/slimselect.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.3/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="https: //cdn.datatables.net/select/1.3.3/css/select.dataTables.min.css">
+</head>
+
+
+
+<body>
+    <!--<div class="navbar-bg"></div>-->
+    @*<nav class="navbar navbar-expand-lg main-navbar">
+            <form class="form-inline mr-auto">
+                <ul class="navbar-nav mr-3">
+                    <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg"><i class="fas fa-bars" style="color:#000;"></i></a></li>
+                </ul>
+
+            </form>
+            <ul class="navbar-nav navbar-right">
+
+                <li class="dropdown dropdown-list-toggle">
+                    <a href="#" data-toggle="dropdown" class="nav-link notification-toggle nav-link-lg beep"><i class="far fa-bell"></i></a>
+                    <div class="dropdown-menu dropdown-list dropdown-menu-right">
+                        <div class="dropdown-header">
+                            Notifications
+                            <div class="float-right">
+                                <a href="#">Mark All As Read</a>
+                            </div>
+                        </div>
+                        <div class="dropdown-list-content dropdown-list-icons">
+                            <a href="#" class="dropdown-item dropdown-item-unread">
+                                <div class="dropdown-item-icon bg-primary text-white">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="dropdown-item-desc">
+                                    Template update is available now!
+                                    <div class="time text-primary">2 Min Ago</div>
+                                </div>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <div class="dropdown-item-icon bg-info text-white">
+                                    <i class="far fa-user"></i>
+                                </div>
+                                <div class="dropdown-item-desc">
+                                    <b>You</b> and <b>Dedik Sugiharto</b> are now friends
+                                    <div class="time">10 Hours Ago</div>
+                                </div>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <div class="dropdown-item-icon bg-success text-white">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="dropdown-item-desc">
+                                    <b>Kusnaedi</b> has moved task <b>Fix bug header</b> to <b>Done</b>
+                                    <div class="time">12 Hours Ago</div>
+                                </div>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <div class="dropdown-item-icon bg-danger text-white">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="dropdown-item-desc">
+                                    Low disk space. Let's clean it!
+                                    <div class="time">17 Hours Ago</div>
+                                </div>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <div class="dropdown-item-icon bg-info text-white">
+                                    <i class="fas fa-bell"></i>
+                                </div>
+                                <div class="dropdown-item-desc">
+                                    Welcome
+                                    <div class="time">Yesterday</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-footer text-center">
+                            <a href="#">View All <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#" data-toggle="dropdown" class="nav-link dropdown-toggle nav-link-lg nav-link-user">
+                        <img alt="image" src="../assets/img/avatar/avatar-1.png" class="rounded-circle mr-1">
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <div class="sidebar">
+
+
+                            <div style="margin-top:100px;padding-left:20px;">
+                                <img src="../assets/img/web/user.png" style="float:right;margin-right:30px;" />
+                                <h3 style="color:#bfbfbf;">Hello</h3>
+                                <h2>Jonathon!</h2>
+                            </div>
+                            <div style="margin-top:20px;padding-left:20px;">
+                                <span>Plan - <h4>XYZ</h4></span>
+                                <span>Available Credits - </span>
+                            </div>
+                            <div style="margin-top:100px;padding-left:20px;">
+                                <img src="../assets/img/web/upgrade.png" />
+                            </div>
+                            <div style="margin-top:20px;padding-left:20px;">
+                                <span style="float:right;color:#FFA101;margin-right:40px;">View All ></span>
+                                <h5>Notifications</h5>
+
+                                <ul class="" style="list-style:none;margin-top:30px;">
+                                    <li style="margin-left:-20px;width:350px;">
+                                        <img src="../assets/img/web/exclamation.png" style="float:left;">
+                                        <div style="float:left;margin-left:10px;height:100px;">
+                                            <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                                            <p>10,000 contacts updated to new list</p>
+                                        </div>
+
+                                    </li>
+                                    <li style="margin-left:-20px;width:350px;">
+                                        <img src="../assets/img/web/exclamation.png" style="float:left;">
+                                        <div style="float:left;margin-left:10px;height:100px;">
+                                            <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                                            <p>10,000 contacts updated to new list</p>
+                                        </div>
+
+                                    </li>
+                                    <li style="margin-left:-20px;width:350px;">
+                                        <img src="../assets/img/web/exclamation.png" style="float:left;">
+                                        <div style="float:left;margin-left:10px;height:100px;">
+                                            <span style="font-weight:bold;font-size:12pt;">New contacts updated</span>
+                                            <p>10,000 contacts updated to new list</p>
+                                        </div>
+
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </li>
+            </ul>
+        </nav>*@
+    @*<div class="main-sidebar">
+            <aside id="sidebar-wrapper">
+                <div class="sidebar-brand">
+                    <a href="index.html"><img src="../assets/img/web/logo.png"></a>
+                </div>
+                <div class="sidebar-brand sidebar-brand-sm">
+                    <a href="index.html"><img src="../assets/img/web/logoS.png"></a>
+                </div>
+                <ul class="sidebar-menu" style="margin-top:50px;">
+
+                    <li class="nav-item active">
+                        <a class="nav-link" href="dashboard.html"><i class="fas fa-th"></i><span>Dashboard</span></a>
+
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html"><i class="fas fa-user"></i><span>Contact</span></a>
+
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html"><i class="fas fa-file-alt"></i><span>File History</span></a>
+
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html"><i class="fas fa-people-carry"></i><span>Exchange</span></a>
+
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html"><i class="fas fa-stream"></i><span>Sequencing</span></a>
+
+                    </li>
+                    <li class="nav-item" style="margin-top:20px;">
+                        <a class="nav-link" href="contact.html"><i class="fas fa-cog"></i><span>Setting</span></a>
+
+                    </li>
+                    <li class="nav-item" style="bottom:100px;position:absolute;">
+                        <a class="nav-link" href="contact.html"><i class="fas fa-adjust"></i><span>Theme</span></a>
+
+                    </li>
+                    <li class="nav-item" style="bottom:20px;position:absolute;">
+                        <a class="nav-link" href="contact.html"><i class="fas fa-sign-out-alt" style="color:red;"></i><span>Logout</span></a>
+
+                    </li>
+                </ul>
+            </aside>
+        </div>*@
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <section class="section">
+            <div class="section-header">
+                <h1>Upload Suppression</h1>
+                <div class="section-header-breadcrumb">
+                    <div class="breadcrumb-item active"><a href="~/DashboardUser/UserDashboardView">Dashboard</a></div>
+
+                    <div class="breadcrumb-item"> Upload Suppression</div>
+                </div>
+            </div>
+
+            <style>
+                .d-hide {
+                    display: none !important;
+                }
+            </style>
+            @*<div id="StatusMsg" class="alert alert-success  @(string.IsNullOrEmpty(ViewBag.StatusMsg)?"d-hide":"")" role="alert">
+                    <span>@ViewBag.StatusMsg</span>
+                </div>*@
+
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary("", new { @class = "text-danger" })
+            <div class="row">
+
+
+                <div class="col-lg-5 shadow-primary" style="margin-left:10px;padding-top:20px;">
+                    <h4 style="float:left;">Email</h4>
+
+                    <a href="https://infojoy.blob.core.windows.net/infojoyrecordsdownloads/Sample_EmailSuppression.csv" class="btn btn-icon btn-primary" style="float:right;"><i class="fas fa-cloud-download-alt"></i></a>
+
+                    <div class="form-group" style="margin-top:50px;">
+                        <label class="d-block">Single / Multiple Email Supression</label>
+                        <div class="custom-control custom-radio custom-control-inline">
+                            <input type="radio" name="emaillist" id="email-listsingle" value="emailsingle" class="custom-control-input" checked />
+                            <label class="custom-control-label" for="email-listsingle">Single</label>
+                        </div>
+                        <div class="custom-control custom-radio custom-control-inline">
+                            <input type="radio" name="emaillist" id="email-listmultiple" value="emailmultiple" class="custom-control-input">
+                            <label class="custom-control-label" for="email-listmultiple">Multiple</label>
+                        </div>
+
+                    </div>
+                    <div id="email-single" class="">
+                        <div class="form-group">
+                            <label>Select List</label>
+                            <select class="form-control" id="emailsingle-list">
+                                <option> Select An Option</option>
+                                @foreach (var item in Model.SuppListName)
+                                {
+                                    <option value="@(item.Key)">@(item.Value) </option>
+
+                                }
+                                <option>New</option>
+                            </select>
+                            <div id="SelectEmailListErrorId" hidden>
+                                <p class="text-danger bottom-mar-5 small font-bold">Please select list </p>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="emailsingle-newlist" hidden>
+                            <label>New List</label>
+                            <input type="text" class="form-control" placeholder="List Name" id="NewListIDEmail" maxlength="10">
+                            <div id="EnterListNameId" hidden>
+                                <p class="text-danger bottom-mar-5 small font-bold">@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterListName </p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" placeholder="Example email address : abc@gmail.com" id="singlesuppvalue">
+                            <div id="InvalidEmailErrorId" hidden>
+                                <p class="text-danger bottom-mar-5 small font-bold">@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgInvalidEmail </p>
+
+                            </div>
+                            <div id="EnterEmailId" hidden>
+                                <p class="text-danger bottom-mar-5 small font-bold">@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterEmail </p>
+
+                            </div>
+
+
+                        </div>
+
+
+                        @*<div class="" style="display:none;">
+                                <form action="#" class="dropzone" id="mydropzone1">
+                                    <div class="fallback">
+                                        <input name="file" type="file" />
+                                    </div>
+                                </form>
+                            </div>*@
+
+                        <button type="button" class="btn btn-primary" onclick="Addsuppression()">
+                            <i class="fas fa-cloud-upload-alt"></i> ADD
+                        </button>
+                        <div style="height:20px;"></div>
+                    </div>
+
+
+                    @using (Html.BeginForm("UploadEmailSuppression", "Suppression", null, FormMethod.Post, new { enctype = "multipart/form-data", @name = "form", @id = "formemailchk", @onsubmit = "return validateFormEmail()" }))
+                    {
+                        <div id="email-multiple" hidden>
+                            <div class="form-group">
+                                <label>Select List</label>
+                                <select class="form-control" id="emailmultiple-list" name="DDLEmail">
+                                    <option> Select An Option</option>
+                                    @foreach (var item in Model.SuppListName)
+                                    {
+                                        <option value="@(item.Key)">@(item.Value) </option>
+
+                                    }
+                                    <option>New</option>
+
+                                </select>
+
+                                <div id="SelectEListMultipleId" hidden>
+                                    <p class="text-danger bottom-mar-5 small font-bold">@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectList </p>
+                                </div>
+
+                            </div>
+                            <div class="form-group" id="emailmultiple-newlist" hidden>
+                                <label>New List</label>
+                                <input type="text" class="form-control" name="newlistname_email" placeholder="List Name" maxlength="10" id="NewListIDEmailBulk">
+                                <div id="EnterListNameEMulId" hidden>
+                                    <p class="text-danger bottom-mar-5 small font-bold">@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterListName </p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Select File</label>
+                                <div class="fallback">
+                                    <input type="file" class="form-control uploadFile" name="file" placeholder="Select File" id="EmailFile" accept=".csv">
+                                </div>
+                                <div id="SelectEmailcsvId" hidden>
+                                    <p class="text-danger bottom-mar-5 small font-bold">@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectFileAlert </p>
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <button type="button" id="btnsubmitemail" class="btn btn-primary btn-rounded">
+                                    <i class="fa fa-cloud-upload"></i> Upload
+                                </button>
+                            </div>
+                        </div>
+                    }
+
+
+                </div>
+
+                <div class="col-lg-5 shadow-primary" style="margin-left:10px;padding-top:20px;">
+                    <h4 style="float:left;">Domain</h4>
+
+                    <a href="https://infojoy.blob.core.windows.net/infojoyrecordsdownloads/Sample_DomainSuppression.csv" class="btn btn-icon btn-primary" style="float:right;"><i class="fas fa-cloud-download-alt"></i></a>
+
+
+                    <div class="form-group" style="margin-top:50px;">
+                        <label class="d-block">Single / Multiple Domain Supression</label>
+                        <div class="custom-control custom-radio custom-control-inline">
+                            <input type="radio" name="Domainlist" id="domain-listsingle" value="Domainsingle" class="custom-control-input" checked />
+                            <label class="custom-control-label" for="domain-listsingle">Single</label>
+                        </div>
+                        <div class="custom-control custom-radio custom-control-inline">
+                            <input type="radio" name="Domainlist" id="domain-listmultiple" value="Domainmultiple" class="custom-control-input">
+                            <label class="custom-control-label" for="domain-listmultiple">Multiple</label>
+                        </div>
+
+
+
+
+
+                    </div>
+
+                    <div id="domain-single" class="">
+                        <div class="form-group">
+                            <label>Select List</label>
+                            <select class="form-control" id="domainsingle-list">
+                                <option> Select An Option</option>
+                                @foreach (var item in Model.DomainSuppListName)
+                                {
+                                    <option value="@(item.Key)">@(item.Value) </option>
+
+                                }
+                                <option>New</option>
+                            </select>
+                            <div id="SelectDomainListErrorId" hidden>
+                                <p class="text-danger bottom-mar-5 small font-bold">Please select list </p>
+                            </div>
+                        </div>
+                        @*<div class="form-group">
+                                <label>New List</label>
+                                <input type="text" class="form-control">
+                            </div>*@
+
+                        <div class="form-group" id="domainsingle-newlist" hidden>
+                            <label>New List</label>
+                            <input type="text" class="form-control" id="NewListIdDomain" placeholder="List Name" maxlength="10">
+                            <p id="EnterListNameDomainId" class="text-danger bottom-mar-5 small font-bold" hidden="">@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterListName </p>
+
+                        </div>
+
+
+                        @*<div class="form-group">
+                                <label>Domain</label>
+                                <input type="email" class="form-control">
+                            </div>*@
+
+
+                        <div class="form-group">
+                            <label>Domain</label>
+                            <input type="text" class="form-control" placeholder="Example domain address : www.abc.com" id="DomainsuppValue">
+                            <p id="InvalidDomainErrorId" class="text-danger bottom-mar-5 small font-bold" hidden>@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgInvalidDomain </p>
+                            <p id="EnterDomainId" class="text-danger bottom-mar-5 small font-bold" hidden>@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterDomain </p>
+                        </div>
+
+                        @*<div class="" style="display:none;">
+                                <form action="#" class="dropzone" id="mydropzone1">
+                                    <div class="fallback">
+                                        <input name="file" type="file" />
+                                    </div>
+                                </form>
+                            </div>*@
+                        <button type="button" class="btn btn-primary" onclick="AddDomainsuppression()">
+                            <i class="fas fa-cloud-upload-alt"></i> Add
+                        </button>
+                        @*<button class="btn btn-primary"><i class="fas fa-cloud-upload-alt"></i> ADD</button>*@
+
+                        <div style="height:20px;"></div>
+
+
+                    </div>
+
+                    @using (Html.BeginForm("UploadDomainSuppression", "Suppression", null, FormMethod.Post, new { enctype = "multipart/form-data", @name = "formdomain", @id = "domainformchk", @onsubmit = "return validateForm()" }))
+                    {
+                        <div id="domain-multiple" hidden>
+                            <div class="form-group">
+                                <label>Select List</label>
+                                <select class="form-control" name="DDLDomain" id="domainmultiple-list">
+                                    <option> Select An Option</option>
+                                    @foreach (var item in Model.DomainSuppListName)
+                                    {
+                                        <option value="@(item.Key)">@(item.Value) </option>
+
+                                    }
+                                    <option>New</option>
+
+                                </select>
+                                <p id="SelectDomainListMulErrorId" class="text-danger bottom-mar-5 small font-bold" hidden="">@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectList </p>
+
+                            </div>
+                            <div class="form-group" id="domainmultiple-newlist" hidden>
+                                <label>New List</label>
+                                <input type="text" class="form-control" name="newlistname_Domain" placeholder="List Name" id="Domain_newlistname" maxlength="10">
+                                <p id="EnterListNameDomainMulId" class="text-danger bottom-mar-5 small font-bold" hidden="">@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterListName </p>
+
+                            </div>
+                            <div class="form-group">
+                                <label>Select File</label>
+                                <div class="fallback">
+                                    <input type="file" class="form-control uploadFile" name="file" placeholder="Select File" accept=".csv">
+                                </div>
+                                <p id="SelectDomaincsvId" class="text-danger bottom-mar-5 small font-bold" hidden="">@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectFileAlert </p>
+
+
+                            </div>
+                            <div class="form-group">
+                                <button type="button" id="btnsubmitdomain" class="btn btn-primary btn-rounded">
+                                    <i class="fa fa-cloud-upload"></i> Upload
+                                </button>
+
+                            </div>
+                        </div>
+                    }
+
+
+                </div>
+
+            </div>
+
+
+
+        </section>
+    </div>
+
+    <!--- right side bar-->
+    @*<div class="nav-right visible-xs">
+            <div class="button1" id="btn">
+                <div class="bar top"></div>
+                <div class="bar middle"></div>
+                <div class="bar bottom"></div>
+            </div>
+        </div>*@
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--new upload suppression-->
+<!--suppression list add file start-->
+@*<div class="row">
+        <div class="col-md-12">
+            <div class="ibox ibox-custom float-e-margins">
+                <div class="ibox-title no-top-border no-padding" id="suppression-tab">
+                    <div id="StatusMsg" class="alert alert-success  @(string.IsNullOrEmpty(ViewBag.StatusMsg)?"d-hide":"")" role="alert">
+                        <span>@ViewBag.StatusMsg</span>
+                    </div>
+
+                    <ul class="nav nav-tabs">
+                        <li class="active">
+                            <a data-toggle="tab" href="#tab1-single">
+                                Single Record
+                            </a>
+                        </li>
+                        <li>
+                            <a data-toggle="tab" href="#tab2-bulk">
+                                Bulk Record
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+                <div class="ibox-content">
+
+                    <div class="tab-content">
+
+                        <div id="tab1-single" class="tab-pane fade in active">
+
+                            <div class="suppression-bgNew">
+
+                                <div class="suppression-item">
+                                    <div class="form-group top-pad-5">
+                                        <label class="radio-inline">
+                                            <input type="radio" name="singlelist" id="semail" value="email" onclick="Radiobtnval(false)" checked /> Email
+                                        </label>
+                                        <label class="radio-inline">
+                                            <input type="radio" name="singlelist" id="sdomain" value="domain" onclick="Radiobtnval(true)"> Domain
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="suppression-item" id="EmailDDL">
+                                    <div class="form-group">
+                                        <label>Select List</label>
+                                        <select class="form-control" id="listoptvalEmail">
+                                            <option> Select An Option</option>
+                                            @foreach (var item in Model.SuppListName)
+                                            {
+                                                <option value="@(item.Key)">@(item.Value) </option>
+
+                                            }
+                                            <option>New</option>
+
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="suppression-item d-hide" id="DomainDDL">
+                                    <div class="form-group">
+                                        <label>Select List</label>
+                                        <select class="form-control" id="listoptvalDomain">
+                                            <option> Select An Option</option>
+                                            @foreach (var item in Model.DomainSuppListName)
+                                            {
+                                                <option value="@(item.Key)">@(item.Value) </option>
+
+                                            }
+                                            <option>New</option>
+
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="suppression-item d-hide" id="listnametxt">
+                                    <div class="form-group">
+                                        <label>List Name</label>
+                                        <input type="text" id="NewListIDEmail" class="form-control" placeholder="Enter List Name">
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>Enter Record</label>
+                                </div>
+                                <div class="clearfix"></div>
+
+                                <div class="col-lg-10 col-md-9 col-sm-9">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" placeholder="Enter Record" id="singlesuppvalue">
+                                    </div>
+                                </div>
+                                <div class="col-lg-2 col-md-3 col-sm-3">
+                                    <div class="form-group">
+                                        <button type="button" class="btn btn-primary btn-rounded m-b-xs" onclick="Addsuppression()">
+                                            <i class="fa fa-cloud-upload"></i> Upload
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab2-bulk" class="tab-pane fade">
+
+                            @using (Html.BeginForm("UploadSuppression", "Suppression", null, FormMethod.Post, new { enctype = "multipart/form-data", @name = "form" }))
+                            {
+                                <div class="suppression-bgNew">
+
+                                    <div class="suppression-item">
+                                        <div class="form-group top-pad-5">
+                                            <label class="radio-inline">
+                                                <input type="radio" name="bulklistemail" id="bemail" value="bemail" onclick="Suppressionradiobtn(true);" checked /> Email
+                                            </label>
+                                            <label class="radio-inline">
+                                                <input type="radio" name="bulklistdomain" id="bdomain" value="bdomain" onclick="Suppressionradiobtn(false);"> Domain
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="suppression-item" id="EmailDDLBulk">
+                                        <div class="form-group">
+                                            <label>Select List</label>
+                                            <select class="form-control" id="listoptval" name="DDLValueBulkEmail">
+                                                <option> Select An Option</option>
+                                                @foreach (var item in Model.SuppListName)
+                                                {
+                                                    <option value="@(item.Key)">@(item.Value) </option>
+
+                                                }
+
+                                                <option>New</option>
+
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="suppression-item d-hide" id="DomainDDLBulk">
+                                        <div class="form-group">
+                                            <label>Select List</label>
+                                            <select class="form-control" id="listoptvalDomainBulk" name="DDLValueBulkDomain">
+                                                <option> Select An Option</option>
+                                                @foreach (var item in Model.DomainSuppListName)
+                                                {
+                                                    <option value="@(item.Key)">@(item.Value) </option>
+
+                                                }
+
+                                                <option>New</option>
+
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="suppression-item d-hide" id="listnametxtbulk">
+                                        <div class="form-group">
+                                            <label>List Name</label>
+                                            <input type="text" id="NewListIdDomain" class="form-control" name="newlistname" placeholder="Enter List Name">
+                                            <input type="hidden" value="false" id="NewList" name="IsNewList">
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+
+                                        <div class="form-group">
+                                            <label>Select File</label>
+                                            <input type="file" class="form-control uploadFile" name="file" placeholder="Select File" accept=".csv">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <button type="submit" name="IsEmail" value="True" id="Submitbtn" class="btn btn-primary btn-rounded m-b-xs">
+                                                <i class="fa fa-cloud-upload"></i> Upload
+                                            </button>
+                                            <button type="button" class="btn btn-light btn-rounded m-b-xs d-hide">
+                                                <i class="fa fa-database"></i> Import
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>*@
+<!--suppression list add file end-->
+<!--start sweet alert plugins-->
+<link href="~/Content/plugins/sweet-alerts/sweetalert.css" rel="stylesheet" />
+<script src="~/Content/plugins/sweet-alerts/sweetalert.min.js"></script>
+<!--end sweet alert plugins-->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+
+
+
+<!-- Page Specific JS File -->
+<!-- Page Specific JS File -->
+<script src="~/assets/js/page/components-table.js"></script>
+
+
+<script>
+
+    jQuery(function ($) {
+        $(document).ajaxSend(function () {
+            $("#overlay").fadeIn(300);
+        });
+    });
+    jQuery(function ($) {
+        $(document).ajaxComplete(function () {
+            $("#overlay").fadeOut(300);
+        });
+    });
+    function Suppressionradiobtn(IsEmail)
+    {
+        if (IsEmail == true)
+        {
+            $('#Submitbtn').val('True');
+            $("#DomainDDLBulk").attr('hidden', true);
+            $("#EmailDDLBulk").removeAttr('hidden');
+            $("#bdomain").prop('checked', false);
+        }
+        else
+        {
+            $('#Submitbtn').val('False');
+            $("#DomainDDLBulk").removeAttr('hidden');
+            $("#EmailDDLBulk").attr('hidden', true);
+            $("#bemail").prop('checked', false);
+        }
+    }
+
+
+
+
+    //$("#listoptval").change(function ()
+    //{
+    //    var optvalue = $("#listoptval").val();
+    //        if (optvalue == "New") {
+    //            $("#listnametxtbulk").removeClass('d-hide');
+    //            $('#NewList').val(optvalue);
+    //        }
+    //        else {
+    //            $("#listnametxtbulk").addClass('d-hide');
+    //            $('#NewList').val(optvalue);
+    //        }
+    //});
+
+
+
+    function Radiobtnval(IsDomainDDL)
+    {
+        if (IsDomainDDL == true)
+        {
+            $("#DomainDDL").removeAttr('hidden');
+            $("#EmailDDL").attr('hidden', true);
+        }
+        else
+        {
+            $("#DomainDDL").attr('hidden', true);
+            $("#EmailDDL").removeAttr('hidden');
+        }
+    }
+
+    //$("#listoptvalEmail").change(function ()
+    //{
+    //    var optvalue = $("#listoptvalEmail").val();
+    //    if (optvalue == "New")
+    //        $("#listnametxt").removeClass('d-hide');
+    //    else
+    //        $("#listnametxt").addClass('d-hide');
+
+    //});
+
+    //$("#listoptvalDomain").change(function () {
+    //    var optvalue = $("#listoptvalDomain").val();
+    //    if (optvalue == "New")
+    //        $("#listnametxt").removeClass('d-hide');
+    //    else
+    //        $("#listnametxt").addClass('d-hide');
+
+    //});
+
+    // $("#listoptvalDomainBulk").change(function ()
+    //{
+    //    var optvalue = $("#listoptvalDomainBulk").val();
+    //    if (optvalue == "New")
+    //        $("#listnametxtbulk").removeClass('d-hide');
+    //    else
+    //        $("#listnametxtbulk").addClass('d-hide');
+
+    // });
+
+    /* email */
+    $(document).ready(function () {
+        /*email single*/
+        $('#email-listsingle').change(function () {
+            var esingle = $(this).prop('checked');
+            if (esingle == true) {
+                $('#email-single').removeAttr('hidden');
+                $('#email-multiple').attr('hidden', true);
+            }
+            else {
+                $('#email-single').attr('hidden', true);
+            }
+        });
+        /*email single*/
+        /*email multiple*/
+        $('#email-listmultiple').change(function () {
+            var esingle = $(this).prop('checked');
+            if (esingle == true) {
+                $('#email-multiple').removeAttr('hidden');
+                $('#email-single').attr('hidden', true);
+            }
+            else {
+                $('#email-multiple').attr('hidden', true);
+            }
+        });
+        /*email multiple*/
+        /*create new single Email list*/
+        $('#emailsingle-list').change(function () {
+            var optvalue = $(this).val();
+            if (optvalue == "New") {
+                $('#emailsingle-newlist').removeAttr('hidden');
+            }
+            else {
+                $('#emailsingle-newlist').attr('hidden', true);
+            }
+        });
+		/*create new single Email list*/
+        /*create new multiple Email list*/
+        $('#emailmultiple-list').change(function () {
+            var optvalue = $(this).val();
+            if (optvalue == "New") {
+                $('#emailmultiple-newlist').removeAttr('hidden');
+            }
+            else {
+                $('#emailmultiple-newlist').attr('hidden', true);
+            }
+        });
+		/*create new multiple Email list*/
+
+
+        /*domain single*/
+        $('#domain-listsingle').change(function () {
+            var esingle = $(this).prop('checked');
+            if (esingle == true) {
+                $('#domain-single').removeAttr('hidden');
+                $('#domain-multiple').attr('hidden', true);
+            }
+            else {
+                $('#domain-single').attr('hidden', true);
+            }
+        });
+        /*domain single*/
+        /*domain multiple*/
+        $('#domain-listmultiple').change(function () {
+            var esingle = $(this).prop('checked');
+            if (esingle == true) {
+                $('#domain-multiple').removeAttr('hidden');
+                $('#domain-single').attr('hidden', true);
+            }
+            else {
+                $('#domain-multiple').attr('hidden', true);
+            }
+        });
+        /*domain multiple*/
+        /*create new single domain list*/
+        $('#domainsingle-list').change(function () {
+            var optvalue = $(this).val();
+            if (optvalue == "New") {
+                $('#domainsingle-newlist').removeAttr('hidden');
+            }
+            else {
+                $('#domainsingle-newlist').attr('hidden', true);
+            }
+        });
+        /*create new single domain list*/
+        /*create new multiple domain list*/
+        $('#domainmultiple-list').change(function () {
+            var optvalue = $(this).val();
+            if (optvalue == "New") {
+                $('#domainmultiple-newlist').removeAttr('hidden');
+            }
+            else {
+                $('#domainmultiple-newlist').attr('hidden', true);
+            }
+        });
+		/*create new multiple domain list*/
+    });
+    /* email */
+
+
+
+    function AddEmailBulk() {
+        var rbtnval = $('input:radio[name=emaillist]:checked').val();
+        var files = $('#EmailFile')[0].files[0];
+        var optvalue = $("#emailmultiple").val();
+
+
+        var listname = "";
+        var IsNewList = false;
+        if (optvalue == "New") {
+            listname = $("#NewListIDEmailBulk").val();
+            IsNewList = true;
+        }
+        else {
+            listname = optvalue;
+
+        }
+        AddEmailbulkDB(IsDomain, files, listname, IsNewList);
+    }
+
+        function AddEmailbulkDB(IsDomain,file, listname, IsNewList)
+        {
+            var data = JSON.stringify({ IsEmail: "false", file: file,  listname:listname, DDLValueBulkEmail:listname,DDLValueBulkDomain:"No"});
+            //alert(IsDomain);
+            $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("UploadSuppression", "Suppression")',
+                        traditional: true,
+                        async: true,
+                        contentType: "application/json; charset=utf-8",
+                        data: data,
+                        dataType: 'json',
+                        success: function (resp)
+                        {
+                            //alert('Suppression Uploaded Succefully.');
+                             swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSuppressionUploadSuccess' + "", "successs");
+                            location.reload();
+
+                        }
+                    });
+
+        }
+
+    function Addsuppression() {
+        var rbtnval = $('input:radio[name=emaillist]:checked').val();
+      //var files = $('#EmailFile')[0].files[0];
+        var optvalue = $("#emailsingle-list").val();
+
+
+        var listname = "";
+        var IsNewList = false;
+        if (optvalue == "New")
+        {
+            listname = $("#NewListIDEmail").val();
+            IsNewList = true;
+        }
+        else
+        {
+            listname = optvalue;
+
+        }
+
+        //var suppvalue=$("#singlesuppvalue").val();
+
+
+        var rbtnval = $('input:radio[name=emaillist]:checked').val();
+        if (rbtnval == "emailsingle") {
+            var emailReg = /^(?=[^@@]*[A-Za-z])([a-zA-Z0-9])(([a-zA-Z0-9])*([\._-])?([a-zA-Z0-9]))*@@(([a-zA-Z0-9\-])+(\.))+([a-zA-Z]{2,4})+$/;
+            var suppvalue = $.trim($("#singlesuppvalue").val());
+            if (optvalue == "Select An Option" && suppvalue == "") {
+                $("#SelectEmailListErrorId").removeAttr('hidden');
+                $("#EnterEmailId").removeAttr('hidden');
+                $("#InvalidEmailErrorId").attr('hidden', true);
+                $("#EnterListNameId").attr('hidden', true);
+
+
+            }
+            else if (optvalue == "Select An Option" && suppvalue != "") {
+                $("#SelectEmailListErrorId").removeAttr('hidden');
+                $("#EnterEmailId").attr('hidden', true);
+                $("#InvalidEmailErrorId").attr('hidden', true);
+                $("#EnterListNameId").attr('hidden', true);
+
+            }
+            else if (optvalue == "New" && listname == "" && suppvalue == "") {
+                $("#EnterListNameId").removeAttr('hidden');
+                $("#EnterEmailId").removeAttr('hidden');
+                $("#InvalidEmailErrorId").attr('hidden', true);
+                $("#SelectEmailListErrorId").attr('hidden', true);
+
+
+            }
+            else if (optvalue == "New" && listname != "" && suppvalue == "") {
+                $("#EnterListNameId").attr('hidden', true);
+                $("#EnterEmailId").removeAttr('hidden');
+                $("#InvalidEmailErrorId").attr('hidden', true);
+                $("#SelectEmailListErrorId").attr('hidden', true);
+
+
+            }
+            else if (optvalue == "New" && listname == "" && suppvalue != "") {
+                $("#EnterListNameId").removeAttr('hidden');
+                $("#EnterEmailId").attr('hidden', true);
+                $("#SelectEmailListErrorId").attr('hidden', true);
+
+                if (!emailReg.test(suppvalue)) {
+                    $("#InvalidEmailErrorId").removeAttr('hidden');
+                }
+                else {
+                    $("#InvalidEmailErrorId").attr('hidden', true);
+
+                }
+            }
+            else if (optvalue != "New" && optvalue != "Select An Option" && suppvalue == "") {
+                $("#EnterEmailId").removeAttr('hidden');
+                $("#EnterListNameId").attr('hidden', true);
+                $("#InvalidEmailErrorId").attr('hidden', true);
+                $("#SelectEmailListErrorId").attr('hidden', true);
+            }
+
+            else if (!emailReg.test(suppvalue)  ) {
+                //alert('not a valid e-mail address');
+                $("#InvalidEmailErrorId").removeAttr('hidden');
+                $("#EnterEmailId").attr('hidden', true);
+                $("#EnterListNameId").attr('hidden', true);
+                $("#SelectEmailListErrorId").attr('hidden', true);
+                @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgInvalidEmail' + "", "warning");*@
+
+            }
+            else {
+                $("#InvalidEmailErrorId").attr('hidden', true);
+                $("#SelectEmailListErrorId").attr('hidden', true);
+                $("#EnterEmailId").attr('hidden', true);
+                $("#EnterListNameId").attr('hidden', true);
+
+                AddSuppressionDB(false, suppvalue, listname, IsNewList);
+            }
+        }
+        else {
+            var domainreg = /^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9](?:\.[a-zA-Z]{2,})+$/;
+            var suppvalue = $.trim($("#DomainsuppValue").val());
+            if (optvalue == "Select An Option" && suppvalue == "") {
+                $("#SelectDomainListErrorId").removeAttr('hidden');
+                $("#EnterDomainId").removeAttr('hidden');
+            }
+            else if (!domainreg.test(suppvalue)) {
+                //alert('not a valid Domain');
+                 @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgInvalidDomain' + "", "warning");*@
+                $("#InvalidDomainErrorId").removeAttr('hidden');
+
+            }
+            else {
+                $("#InvalidDomainErrorId").attr('hidden', true);
+                $("#SelectDomainListErrorId").attr('hidden', true);
+                $("#EnterDomainId").attr('hidden', true);
+                AddSuppressionDB(true, suppvalue, listname, IsNewList);
+            }
+        }
+    }
+
+
+    function AddDomainsuppression() {
+        var rbtnval = $('input:radio[name=Domainlist]:checked').val();
+      //var files = $('#EmailFile')[0].files[0];
+            var optvalue = $("#domainsingle-list").val();
+
+
+        var listname = "";
+        var IsNewList = false;
+        if (optvalue == "New")
+        {
+            listname = $("#NewListIdDomain").val();
+            IsNewList = true;
+        }
+        else
+        {
+            listname = optvalue;
+
+        }
+
+        //var suppvalue=$("#singlesuppvalue").val();
+
+
+        //var rbtnval = $('input:radio[name=emaillist]:checked').val();
+        //if (rbtnval == "emailsingle") {
+        //    var emailReg = /^([\w-\.]+@@([\w-]+\.)+[\w-]{2,4})?$/;
+        //    var suppvalue = $("#singlesuppvalue").val();
+        //    if (!emailReg.test(suppvalue)) {
+        //        alert('not a valid e-mail address');
+        //    }
+        //    else {
+        //        AddSuppressionDB(false, suppvalue, listname, IsNewList);
+        //    }
+        //}
+        //else {
+        var domainreg = /^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9](?:\.[a-zA-Z]{2,})+$/;
+         var suppvalue = $.trim($("#DomainsuppValue").val());
+        if (optvalue == "Select An Option" && suppvalue == "") {
+            $("#SelectDomainListErrorId").removeAttr('hidden');
+            $("#EnterDomainId").removeAttr('hidden');
+            $("#InvalidDomainErrorId").attr('hidden', true);
+            $("#EnterListNameDomainId").attr('hidden', true);
+        }
+        else if (optvalue == "Select An Option" && suppvalue != "") {
+            $("#SelectDomainListErrorId").removeAttr('hidden');
+            $("#EnterDomainId").attr('hidden', true);
+            $("#InvalidDomainErrorId").attr('hidden', true);
+            $("#EnterListNameDomainId").attr('hidden', true);
+
+        }
+
+
+        else if (optvalue == "New" && listname == "" && suppvalue == "") {
+            $("#EnterListNameDomainId").removeAttr('hidden');
+            $("#EnterDomainId").removeAttr('hidden');
+            $("#InvalidDomainErrorId").attr('hidden', true);
+            $("#SelectDomainListErrorId").attr('hidden', true);
+
+
+        }
+        else if (optvalue == "New" && listname != "" && suppvalue == "") {
+            $("#EnterListNameDomainId").attr('hidden', true);
+            $("#EnterDomainId").removeAttr('hidden');
+            $("#InvalidDomainErrorId").attr('hidden', true);
+            $("#SelectDomainListErrorId").attr('hidden', true);
+
+
+        }
+        else if (optvalue == "New" && listname == "" && suppvalue != "") {
+            $("#EnterListNameDomainId").removeAttr('hidden');
+            $("#EnterDomainId").attr('hidden', true);
+            $("#SelectDomainListErrorId").attr('hidden', true);
+
+            if (!domainreg.test(suppvalue)) {
+                $("#InvalidDomainErrorId").removeAttr('hidden');
+            }
+            else {
+                $("#InvalidDomainErrorId").attr('hidden', true);
+
+            }
+        }
+        else if (optvalue != "New" && optvalue != "Select An Option" && suppvalue == "") {
+            $("#EnterDomainId").removeAttr('hidden');
+            $("#EnterListNameId").attr('hidden', true);
+            $("#InvalidDomainErrorId").attr('hidden', true);
+            $("#SelectDomainListErrorId").attr('hidden', true);
+        }
+
+        else if (!domainreg.test(suppvalue) ) {
+                //alert('not a valid Domain');
+                 @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgInvalidDomain' + "", "warning");*@
+            $("#InvalidDomainErrorId").removeAttr('hidden');
+            $("#EnterDomainId").attr('hidden', true);
+            $("#EnterListNameId").attr('hidden', true);
+            $("#SelectDomainListErrorId").attr('hidden', true);
+
+            }
+        else {
+            $("#InvalidDomainErrorId").attr('hidden', true);
+            $("#SelectDomainListErrorId").attr('hidden', true);
+            $("#EnterDomainId").attr('hidden', true);
+            $("#EnterListNameId").attr('hidden', true);
+
+
+            AddSuppressionDB(true, suppvalue, listname, IsNewList);
+            }
+        //}
+    }
+    $('#btnsubmitdomain').on('click', function () {
+
+        validateForm();
+    });
+
+     $('#btnsubmitemail').on('click', function () {
+
+        validateFormEmail();
+    });
+    function validateForm() {
+        var returnval = false;
+        var Newlistname = $("#Domain_newlistname").val();
+        var suppvalue = $("#domainmultiple-list").val();
+        var x = document.forms["formdomain"]["file"].value;
+
+        if ((x == null || x == "") && suppvalue == "Select An Option") {
+            $("#SelectDomaincsvId").removeAttr('hidden');
+            $("#SelectDomainListMulErrorId").removeAttr('hidden');
+            return false;
+        }
+        else if (suppvalue == "Select An Option" && (x != null || x != "")) {
+            $("#SelectDomainListMulErrorId").removeAttr('hidden');
+            $("#SelectDomaincsvId").attr('hidden', true);
+            $("#EnterListNameDomainMulId").attr('hidden', true);
+            return false;
+
+        }
+        else if (suppvalue != "Select An Option" && suppvalue != "New" && (x == null || x == "")) {
+            $("#SelectDomaincsvId").removeAttr('hidden');
+            $("#SelectDomainListMulErrorId").attr('hidden', true);
+            $("#EnterListNameDomainMulId").attr('hidden', true);
+            return false;
+
+
+        }
+        else if (suppvalue == "New" && Newlistname == "" && (x == null || x == "")) {
+            $("#SelectDomaincsvId").removeAttr('hidden');
+            $("#EnterListNameDomainMulId").removeAttr('hidden');
+            $("#SelectDomainListMulErrorId").attr('hidden', true);
+            return false;
+        }
+
+        else if (suppvalue == "New" && Newlistname != "" && (x == null || x == "")) {
+            $("#SelectDomaincsvId").removeAttr('hidden');
+            $("#EnterListNameDomainMulId").attr('hidden', true);
+            $("#SelectDomainListMulErrorId").attr('hidden', true);
+            return false;
+
+
+        }
+        else if (suppvalue == "New" && Newlistname == "" && (x != null || x != "")) {
+            $("#EnterListNameDomainMulId").removeAttr('hidden');
+            $("#SelectDomaincsvId").attr('hidden', true);
+            $("#SelectDomainListMulErrorId").attr('hidden', true);
+            return false;
+
+        }
+
+        @*if (suppvalue == "Select An Option") {
+            //alert("Select An Option ");
+            swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectOptionAlert' + "", "warning");
+            return false;
+        }
+        else if (suppvalue == "New" && Newlistname == "") {
+            //alert("Enter list name");
+              swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEnterListName' + "", "warning");
+            return false;
+        }*@
+
+        else {var form = $(this).parents('form');
+
+             return swal({
+                           title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProcessing' + "",
+                           text: ""+ " " + ' @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSuppressionUploadInProgress' + "",
+                           type: "warning"
+              }, function () {
+                      $("#domainformchk").submit();
+                  });
+
+
+        }
+}
+
+    function validateFormEmail() {
+        var suppvalue = $("#emailmultiple-list").val();
+        var Newlistname = $("#NewListIDEmailBulk").val();
+
+        var x = document.forms["form"]["file"].value;
+
+        if ((x == null || x == "") && suppvalue == "Select An Option") {
+            //alert("Please select file ");
+            $("#SelectEmailcsvId").removeAttr('hidden');
+            $("#SelectEListMultipleId").removeAttr('hidden');
+            $("#EnterListNameEMulId").attr('hidden', true);
+
+            return false;
+        }
+        else if (suppvalue == "Select An Option" && (x != null || x != "")) {
+            //alert("Select An Option ");
+            @*swal("" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgOops' + "", "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSelectOptionAlert' + "", "warning").delay(slow);*@
+            $("#SelectEListMultipleId").removeAttr('hidden');
+            $("#SelectEmailcsvId").attr('hidden', true);
+            $("#EnterListNameEMulId").attr('hidden', true);
+            return false;
+        }
+        else if (suppvalue != "Select An Option" && suppvalue != "New" && (x == null || x == "")) {
+            $("#SelectEmailcsvId").removeAttr('hidden');
+            $("#SelectEListMultipleId").attr('hidden', true);
+            $("#EnterListNameEMulId").attr('hidden', true);
+
+            return false;
+
+        }
+        else if (suppvalue == "New" && Newlistname == "" && (x == null || x == "")) {
+            $("#SelectEmailcsvId").removeAttr('hidden');
+            $("#EnterListNameEMulId").removeAttr('hidden');
+            $("#SelectEListMultipleId").attr('hidden', true);
+
+            return false;
+        }
+        else if (suppvalue == "New" && Newlistname != "" && (x == null || x == "")) {
+            $("#SelectEmailcsvId").removeAttr('hidden');
+            $("#EnterListNameEMulId").attr('hidden', true);
+            $("#SelectEListMultipleId").attr('hidden', true);
+            return false;
+
+
+        }
+        else if (suppvalue == "New" && Newlistname == "" && (x != null || x != "")) {
+            $("#EnterListNameEMulId").removeAttr('hidden');
+            $("#SelectEmailcsvId").attr('hidden', true);
+            $("#SelectEListMultipleId").attr('hidden', true);
+            return false;
+
+        }
+
+        else {
+
+             return swal({
+                           title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgProcessing' + "",
+                           text: ""+ " " + ' @InfoJoy.CommonUtility.InfoJoyResourceFile.MsgSuppressionUploadInProgress' + "",
+                           type: "warning"
+              }, function () {
+                     $("#formemailchk").submit();
+                  });
+
+
+        }
+
+
+}
+        function AddSuppressionDB(IsDomain,Value, listname, IsNewList)
+        {
+            var data = JSON.stringify({ IsDomain: IsDomain, DomainValue: Value, EmailValue: Value, listname:listname, IsNewList:IsNewList});
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("AddSuppression", "Suppression")',
+                traditional: true,
+                async: true,
+                contentType: "application/json; charset=utf-8",
+                data: data,
+                dataType: 'json',
+                success: function (resp)
+                {
+                    
+                //    if (IsDomain)
+                //    {
+                        swal({
+                            title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                            text: "" + 'Suppression uploaded' + "",
+                            type: "success"
+                        },
+                            function ()
+                            {
+                                location.reload();
+                            });
+                    @*}
+                    else
+                    {
+                        swal({
+                            title: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgGoodJob' + "",
+                            text: "" + '@InfoJoy.CommonUtility.InfoJoyResourceFile.MsgEmailAddedSuccess' + "",
+                            type: "success"
+                        },
+                            function ()
+                            {
+                                location.reload();
+                            });
+                    }*@
+                }
+            });
+        }
+</script>

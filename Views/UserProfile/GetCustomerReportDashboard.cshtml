@@ -1,0 +1,113 @@
+﻿@{
+    ViewBag.Title = "GetCustomerReportDashboard";
+}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="ibox ibox-custom">
+                <div class="ibox-content">
+
+                    <div>
+                        <div class="form-group">
+                            <b>
+                                Total earning last month : @Model.LastMonthAmount <br />
+
+                                Total earning till now : @Model.TotalAmount
+
+                            </b>
+
+                        </div>
+                    </div>
+                    <div class="table-responsive" id="ViewId">
+                        <table id="TenantTable" class="table table-bordered">
+                            <thead>
+                                <tr>
+
+                                    <th>
+                                        Tenant ID
+                                    </th>
+                                    <th>
+                                        Tenant name
+                                    </th>
+                                    <th>
+                                        Current plan
+                                    </th>
+                                    <th>
+                                        Plan status
+                                    </th>
+                                    <th>
+                                        Plan type
+                                    </th>
+                                    <th>
+                                        Last transaction date
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Payments)
+                                {
+                                    <tr>
+                                        <td>@item.TenantID</td>
+                                        <td>@item.TenantName</td>
+
+                                        <td>@item.SubscriptionName</td>
+                                        <td>@item.SubscriptionStatus</td>
+                                        @if (item.IsMonthlyPlan)
+                                        {
+                                            <td>Monthly</td>
+                                        }
+                                        else
+                                        {
+                                            <td>Yearly</td>
+                                        }
+                                        <td>@item.LastPaymentDate</td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="@Url.Action("CreateSchedulerForIndexer", "UserProfile")" hidden>
+            <i class="fa fa-building"></i>&nbsp;&nbsp;
+            Create Scheduler
+        </a>
+    </div>
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.22/css/jquery.dataTables.css">
+
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.js"></script>
+
+<script>
+
+
+    /*datatables start here*/
+    //$(document).ready(function () {
+        //$('#TenantTable').DataTable
+        //    ({
+        //        "pagingType": "simple",
+        //        "info": true,
+        //        "filter": true,
+        //        "orderMulti": true,
+        //        "searching": true,
+        //        "scrollCollapse": true,
+        //        "scrollX": true, //true
+        //        "scrollY": 'calc(100vh - 277px)',
+        //        "ordering": false
+        //    });
+        $(document).ready( function () {
+    $('#TenantTable').DataTable
+           ({
+               "pagingType": "simple",
+               "info": true,
+        //        "filter": true,
+        //        "orderMulti": true,
+        //        "searching": true,
+        //        "scrollCollapse": true,
+        //        "scrollX": true, //true
+        //        "scrollY": 'calc(100vh - 277px)',
+                "ordering": false
+           });
+} );
+    //});
+</script>
